@@ -31,7 +31,7 @@ No tienes que programar. Sí tienes que crear unas cuentas, pegar unas claves y 
 | `dist/motor-de-contenido.plugin` | Las 5 skills y todo lo de abajo, listo para subir a Claude |
 | `skills/` | instalar, orquestador, ideas, produccion, calendario |
 | `plantillas/` | Las 2 hojas de cálculo, vacías y con datos de relleno |
-| `marca/` | Una marca inventada: variables, personajes y logo |
+| `marca/` | **Marca Demo**, una marca inventada de referencia: variables, personajes y logo. No la borres: copia su forma para la tuya y úsala para ensayar |
 | `sistema/` | El motor: ideas, video, calendario |
 | `tareas/` | El texto de las 4 tareas automáticas |
 | `publicador/`, `disparador/` | Los programas de Google que publican y avisan |

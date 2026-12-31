@@ -1,6 +1,6 @@
 # Licencias
 
-El código propio de este repositorio **no tiene todavía una licencia pública**: es de uso interno de quien lo publica. Antes de abrirlo o venderlo, su dueño debe escoger una.
+El código propio de este repositorio es de Paguro Corp y **todavía no tiene una licencia de uso**. Que sea público permite verlo; para usarlo, modificarlo o venderlo, pide permiso a su dueño mientras se publica una licencia.
 
 ## De terceros
 | Pieza | Licencia | Qué implica |
