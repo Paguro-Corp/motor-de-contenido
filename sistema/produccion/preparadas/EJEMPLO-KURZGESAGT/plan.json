@@ -1,0 +1,235 @@
+{
+ "id": "DEMO-0001",
+ "estilo": "Kurzgesagt",
+ "avatar": "P1",
+ "produccion": "PROD-20261230-02",
+ "titulo": "¿Por qué la IA te responde lo mismo que a todos?",
+ "version": "1",
+ "direccion": "[energetic]",
+ "clave": [
+  "todos",
+  "negocio",
+  "palabra",
+  "encaja",
+  "muchos",
+  "común",
+  "tres",
+  "lino",
+  "oficina",
+  "whatsapp",
+  "cierran",
+  "tuyo",
+  "revisa",
+  "síguenos"
+ ],
+ "frases": [
+  {
+   "texto": "¿Por qué la IA te responde lo mismo que a todos?"
+  },
+  {
+   "texto": "Porque no conoce tu negocio."
+  },
+  {
+   "texto": "Por dentro, arma la respuesta palabra por palabra."
+  },
+  {
+   "texto": "Va escogiendo la que mejor encaja con lo que tú le escribes."
+  },
+  {
+   "texto": "Si le escribes poquito, hay muchos caminos."
+  },
+  {
+   "texto": "Y casi siempre se va por uno muy común."
+  },
+  {
+   "texto": "Ahora cuéntale tres cosas: qué vendes, a quién, y para qué."
+  },
+  {
+   "texto": "Camisas de lino. Para señores de oficina. Para tu estado de WhatsApp."
+  },
+  {
+   "texto": "Mira: los caminos se cierran."
+  },
+  {
+   "texto": "Es la misma máquina, pero ahora habla de lo tuyo."
+  },
+  {
+   "texto": "Eso sí, revisa precios y datos, porque también se equivoca."
+  },
+  {
+   "texto": "Síguenos para entender la IA sin enredos."
+  }
+ ],
+ "escenas": [
+  {
+   "desde": "f1",
+   "tipo": "iguales"
+  },
+  {
+   "desde": "f2",
+   "tipo": "dudas"
+  },
+  {
+   "desde": "f3",
+   "tipo": "taller"
+  },
+  {
+   "desde": "f5",
+   "tipo": "caminos"
+  },
+  {
+   "desde": "f7",
+   "tipo": "tres"
+  },
+  {
+   "desde": "f9",
+   "tipo": "cierran"
+  },
+  {
+   "desde": "f10",
+   "tipo": "tuya"
+  },
+  {
+   "desde": "f11",
+   "tipo": "revisa"
+  },
+  {
+   "desde": "f12",
+   "tipo": "cierre"
+  }
+ ],
+ "sfx": [
+  {
+   "f": "notification",
+   "en": "f1:IA"
+  },
+  {
+   "f": "notification",
+   "en": "f1:responde"
+  },
+  {
+   "f": "notification",
+   "en": "f1:mismo"
+  },
+  {
+   "f": "pop",
+   "en": "f2:Porque",
+   "mas": 0.15
+  },
+  {
+   "f": "pop",
+   "en": "f2:Porque",
+   "mas": 0.45
+  },
+  {
+   "f": "pop",
+   "en": "f2:conoce"
+  },
+  {
+   "f": "click",
+   "en": "f3:arma"
+  },
+  {
+   "f": "click",
+   "en": "f3:palabra"
+  },
+  {
+   "f": "click",
+   "en": "f4:escogiendo"
+  },
+  {
+   "f": "click",
+   "en": "f4:encaja"
+  },
+  {
+   "f": "typing",
+   "en": "f5:Si"
+  },
+  {
+   "f": "pop",
+   "en": "f5:muchos"
+  },
+  {
+   "f": "notification",
+   "en": "f6:común"
+  },
+  {
+   "f": "pop",
+   "en": "f7:vendes"
+  },
+  {
+   "f": "pop",
+   "en": "f7:quién"
+  },
+  {
+   "f": "pop",
+   "en": "f7:para"
+  },
+  {
+   "f": "click",
+   "en": "f8:lino"
+  },
+  {
+   "f": "click",
+   "en": "f8:señores"
+  },
+  {
+   "f": "click",
+   "en": "f8:estado"
+  },
+  {
+   "f": "pop",
+   "en": "f9:cierran"
+  },
+  {
+   "f": "typing",
+   "en": "f10:ahora"
+  },
+  {
+   "f": "pop",
+   "en": "f11:precios"
+  },
+  {
+   "f": "pop",
+   "en": "f11:datos"
+  },
+  {
+   "f": "click",
+   "en": "f11:equivoca",
+   "mas": -0.2
+  },
+  {
+   "f": "pop",
+   "en": "f12:Síguenos",
+   "vol": 0.4
+  }
+ ],
+ "pantalla": [
+  "¿Lo mismo a todos?",
+  "¡Calidad y buen precio!",
+  "¿Qué vendes? ¿A quién? ¿Para qué?",
+  "Palabra por palabra",
+  "Camisas de buena calidad",
+  "Un texto para vender camisas",
+  "Muchos caminos",
+  "Cuéntale tres cosas",
+  "Queda el tuyo",
+  "Lino fresco para tu día de oficina, ejemplo",
+  "Tú revisas",
+  "Síguenos"
+ ],
+ "accion": "seguir",
+ "portada": {
+  "en": "f1:todos",
+  "mas": 0.35,
+  "titulo": [
+   "¿Por qué la IA responde",
+   "lo mismo que a todos?"
+  ],
+  "y": 1330
+ },
+ "fuente": "Centro de ayuda de OpenAI, consultado el 30 de diciembre de 2026",
+ "cta": "Síguenos para entender la IA sin enredos",
+ "caption": "La IA no es bruta: es que no te conoce. Arma la respuesta palabra por palabra con lo que tú le cuentas.\n\nDile qué vendes, a quién y para qué, y vas a notar la diferencia. Después revisa siempre los precios y los datos, porque también se equivoca.\n\nSíguenos para entender la IA sin enredos.\n\nFuente: Centro de ayuda de OpenAI. Es una explicación simplificada. Voz e ilustraciones hechas con IA. Los textos de camisas y bolsos son de ejemplo.\n\n#TuMarca #IAFacil #IAParaNegocios #ComercioLocal #ChatGPT",
+ "hashtags": "#TuMarca #IAFacil #IAParaNegocios #ComercioLocal #ChatGPT"
+}

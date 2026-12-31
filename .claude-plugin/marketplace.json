@@ -1,0 +1,7 @@
+{
+ "name": "motor-de-contenido",
+ "owner": {"name": "Paguro Corp"},
+ "plugins": [
+  {"name": "motor-de-contenido", "source": "./", "description": "Sistema de contenido con variables, para cualquier marca."}
+ ]
+}

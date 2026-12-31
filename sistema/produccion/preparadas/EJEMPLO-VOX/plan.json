@@ -1,0 +1,240 @@
+{
+ "id": "DEMO-0001",
+ "estilo": "Vox",
+ "avatar": "P1",
+ "produccion": "PROD-20261230-03",
+ "titulo": "De cada 100 micronegocios, menos de 3 venden por internet",
+ "version": "1",
+ "direccion": "[energetic]",
+ "clave": [
+  "100",
+  "3",
+  "dane",
+  "internet",
+  "mensajería",
+  "39",
+  "2,4",
+  "espacio",
+  "tres",
+  "foto",
+  "precio",
+  "revisas",
+  "síguenos"
+ ],
+ "frases": [
+  {
+   "texto": "De cada [100|cien] micronegocios, menos de [3|tres] venden por internet."
+  },
+  {
+   "texto": "Lo dice la Cámara Colombiana de Comercio Electrónico, con datos del DANE de [2024|dos mil veinticuatro]."
+  },
+  {
+   "texto": "¿Y los demás? Mira lo que ya tienen."
+  },
+  {
+   "texto": "Casi la mitad usa internet."
+  },
+  {
+   "texto": "Casi la mitad usa mensajería para el negocio."
+  },
+  {
+   "texto": "Y [39|treinta y nueve] de cada [100|cien] reciben pagos digitales."
+  },
+  {
+   "texto": "Pero por comercio electrónico venden solo [2,4|dos coma cuatro]."
+  },
+  {
+   "texto": "O sea que no llegaste tarde: ¡hay espacio!"
+  },
+  {
+   "texto": "¿Por dónde empiezas? Por tres productos."
+  },
+  {
+   "texto": "Cada uno con foto clara, precio, y cómo pedir."
+  },
+  {
+   "texto": "La IA te ayuda a escribirlo, y tú revisas."
+  },
+  {
+   "texto": "Síguenos: los datos del comercio, explicados fácil."
+  }
+ ],
+ "escenas": [
+  {
+   "desde": "f1",
+   "tipo": "cien"
+  },
+  {
+   "desde": "f2",
+   "tipo": "fuente"
+  },
+  {
+   "desde": "f3",
+   "tipo": "barras"
+  },
+  {
+   "desde": "f7",
+   "tipo": "caida"
+  },
+  {
+   "desde": "f8",
+   "tipo": "espacio"
+  },
+  {
+   "desde": "f9",
+   "tipo": "ficha"
+  },
+  {
+   "desde": "f11",
+   "tipo": "ia"
+  },
+  {
+   "desde": "f12",
+   "tipo": "cierre"
+  }
+ ],
+ "sfx": [
+  {
+   "f": "marcador",
+   "en": "f1:100"
+  },
+  {
+   "f": "papel",
+   "en": "f1:3",
+   "mas": -0.35
+  },
+  {
+   "f": "golpe",
+   "en": "f1:3",
+   "mas": 0.15
+  },
+  {
+   "f": "papel",
+   "en": "f2:Lo"
+  },
+  {
+   "f": "golpe",
+   "en": "f2:Cámara"
+  },
+  {
+   "f": "marcador",
+   "en": "f2:DANE"
+  },
+  {
+   "f": "golpe",
+   "en": "f3:Mira"
+  },
+  {
+   "f": "papel",
+   "en": "f4:internet",
+   "mas": -0.4
+  },
+  {
+   "f": "papel",
+   "en": "f5:mensajería",
+   "mas": -0.4
+  },
+  {
+   "f": "papel",
+   "en": "f6:39",
+   "mas": -0.4
+  },
+  {
+   "f": "papel",
+   "en": "f7:Pero"
+  },
+  {
+   "f": "golpe",
+   "en": "f7:2,4",
+   "mas": 0.05
+  },
+  {
+   "f": "marcador",
+   "en": "f7:2,4",
+   "mas": 0.4
+  },
+  {
+   "f": "papel",
+   "en": "f8:O"
+  },
+  {
+   "f": "golpe",
+   "en": "f8:espacio"
+  },
+  {
+   "f": "papel",
+   "en": "f9:tres"
+  },
+  {
+   "f": "papel",
+   "en": "f9:tres",
+   "mas": 0.25
+  },
+  {
+   "f": "golpe",
+   "en": "f10:foto"
+  },
+  {
+   "f": "golpe",
+   "en": "f10:precio"
+  },
+  {
+   "f": "golpe",
+   "en": "f10:cómo"
+  },
+  {
+   "f": "typing",
+   "en": "f11:La",
+   "mas": 0.2
+  },
+  {
+   "f": "marcador",
+   "en": "f11:revisas"
+  },
+  {
+   "f": "papel",
+   "en": "f12:Síguenos"
+  },
+  {
+   "f": "golpe",
+   "en": "f12:Síguenos",
+   "mas": 0.4
+  }
+ ],
+ "pantalla": [
+  "De cada 100 micronegocios",
+  "MENOS DE 3",
+  "Informe de coyuntura 2 de 2026",
+  "Datos: EMICRON, DANE, 2024",
+  "5,3 millones de micronegocios",
+  "49,6 INTERNET",
+  "48,5 MENSAJERÍA",
+  "39 PAGOS DIGITALES",
+  "0 25 50 de cada 100",
+  "2,4 de cada 100 COMERCIO ELECTRÓNICO",
+  "HAY ESPACIO",
+  "FOTO CLARA",
+  "PRECIO",
+  "CÓMO PEDIR",
+  "BORRADOR DE LA IA, ejemplo",
+  "TÚ REVISAS",
+  "SÍGUENOS"
+ ],
+ "ejemplos": [
+  "25",
+  "50"
+ ],
+ "accion": "seguir",
+ "portada": {
+  "en": "f1:internet",
+  "mas": 0.35,
+  "titulo": [
+   "venden por internet"
+  ],
+  "y": 1400
+ },
+ "fuente": "Cámara Colombiana de Comercio Electrónico, Informe de coyuntura 2 de 2026, con datos de EMICRON del DANE, 2024",
+ "cta": "Síguenos: los datos del comercio, explicados fácil",
+ "caption": "De cada 100 micronegocios en Colombia, menos de 3 venden por comercio electrónico. Y casi la mitad ya usa internet. No llegaste tarde: hay espacio.\n\nEmpieza con tres productos: foto clara, precio y cómo pedir.\n\nSíguenos: los datos del comercio, explicados fácil.\n\nFuente: Cámara Colombiana de Comercio Electrónico, Informe de coyuntura 2 de 2026, con datos de EMICRON del DANE, 2024 (5,3 millones de micronegocios). El informe no dice si cuenta las ventas por WhatsApp. Voz y video hechos con IA. El texto de la chaqueta es de ejemplo.\n\n#TuMarca #ComercioLocal #VenderPorInternet #Micronegocios #IAParaNegocios",
+ "hashtags": "#TuMarca #ComercioLocal #VenderPorInternet #Micronegocios #IAParaNegocios"
+}

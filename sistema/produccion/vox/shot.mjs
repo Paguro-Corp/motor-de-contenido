@@ -1,0 +1,12 @@
+// node shot.mjs navegador pagina.html?query salida% t0,t1,...  |  a:b:fps  [tope de segundos]
+import { chromium } from 'playwright-core'; import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const [,, nav, url, out, ts, tope] = process.argv, RAIZ = path.dirname(fileURLToPath(import.meta.url)); const T = { '.html':'text/html','.js':'text/javascript','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp' };
+const sv = http.createServer((q, r) => { const f = path.join(RAIZ, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(RAIZ) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1');
+await new Promise((ok) => sv.once('listening', ok)); const ini = Date.now();
+const b = await chromium.launch({ executablePath: nav || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.setDefaultTimeout(0); let mal = 0; p.on('pageerror', (e) => { mal = 1; console.log('ERR', e.message); }); p.on('console', (m) => m.type() === 'error' && !/404/.test(m.text()) && console.log('CON', m.text().slice(0, 400)));
+await p.goto(`http://127.0.0.1:${sv.address().port}/${url}`); await p.waitForFunction(() => window.__built || window.__mal, null, { timeout: 300000 }).catch(() => { mal = 1; });
+if (!mal) { let L; if (ts.includes(':')) { const [a, z, f] = ts.split(':').map(Number); L = []; for (let i = Math.round(a * f); i < Math.round(z * f); i++) L.push([i, i / f]); } else L = ts.split(',').map((x, i) => [i, +x]);
+  const t0 = Date.now(); let n = 0; for (const [i, t] of L) { if (+tope && (Date.now() - ini) / 1000 > +tope) break; const o = out.replace('%', String(i).padStart(5, '0')); if (fs.existsSync(o) && ts.includes(':')) continue; const d = await p.evaluate((t) => { window.dispatchEvent(new CustomEvent('hf-seek', { detail: { time: t } })); return document.getElementById('c').toDataURL('image/jpeg', .95); }, t); fs.writeFileSync(o + '.t', Buffer.from(d.split(',')[1], 'base64')); fs.renameSync(o + '.t', o); n++; }
+  console.log(n, 'cuadros', ((Date.now() - t0) / 1000 / Math.max(1, n)).toFixed(2), 's c/u'); }
+await b.close(); sv.close(); process.exit(mal);

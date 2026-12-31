@@ -1,0 +1,17 @@
+{
+ "clave": "kurzgesagt",
+ "nombre": "Kurzgesagt",
+ "familia": "pieza",
+ "entrada": "src/kurz/entrada.jsx",
+ "pieza": "src/kurz/Pieza.jsx",
+ "archivo": "Pieza.jsx",
+ "personaje": "opcional",
+ "fuente_en_caption": false,
+ "transicion": "whoosh",
+ "margen_min": 90,
+ "fotos": 0,
+ "ssim": 0.97,
+ "cuenta_bien": "Cómo funciona algo, por qué pasa, una causa y su efecto, una metáfora que se pueda dibujar.",
+ "no_sirve": "Algo que solo convence si se ve una foto o un documento real.",
+ "pide": []
+}

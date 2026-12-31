@@ -1,0 +1,20 @@
+{
+ "clave": "vox",
+ "nombre": "Vox",
+ "familia": "cuadros3d",
+ "entrada": "src/vox/entrada.jsx",
+ "pieza": "vox/pieza.js",
+ "archivo": "pieza.js",
+ "personaje": "opcional",
+ "fuente_en_caption": true,
+ "transicion": "",
+ "margen_min": 120,
+ "fotos": 3,
+ "ssim": 0.86,
+ "cuenta_bien": "Una cifra real y lo que significa, una comparación, un cambio en el tiempo, un contexto documental.",
+ "no_sirve": "Una idea sin ninguna cifra ni hecho con fuente.",
+ "pide": [
+  "cifra",
+  "fuente"
+ ]
+}

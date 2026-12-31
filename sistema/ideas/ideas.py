@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""V1, ideas de la marca. No se conecta a nada: lee respuestas guardadas y dice qué escribir.
+Aquí no se decide cómo se verá una idea ni quién la presenta: eso lo resuelve producción cuando la idea ya está aprobada (DEC-004).
+RUTAS = respuestas guardadas (_save_result_to_file) de get_values, en cualquier orden.
+ candado AHORA tomar|confirmar|soltar CLAVE RUTAS   evita dos corridas a la vez. Sin candado no se escribe nada
+ memoria RUTAS                                      ideas anteriores, resultados y aprendizajes que sirven para pensar ideas nuevas
+ huecos AHORA RUTAS                                 qué fechas de los próximos 14 días no tienen idea
+ proponer AHORA ideas.json RUTAS                    registra ideas nuevas, siempre en PENDIENTE
+ aprobar-ideas AHORA decisiones.json RUTAS          registra la respuesta que el responsable dio en un chat
+decisiones.json = [{"idea":"IDEA-...","decision":"Aprobada|Rechazada|Cambios","cita":"palabras exactas del responsable"}]
+"""
+import sys
+from nucleo import *
+# Columnas que llena producción. Si V1 las trae, se devuelven: la idea no debe nacer atada a una forma de producirla.
+DE_PRODUCCION=['Estilo','Personaje','Presentador','Formato','Duración','Recursos visuales','Demostración en pantalla','Costo máximo']
+OBLIGATORIAS=['Hook principal','Idea general','CTA','Caption','Objetivo de campaña','Contexto','Perfil del ICP','Dolor']
+HOOKS=['Dato','Pregunta','Contradicción','Situación','Demostración']
+def memoria(rutas):
+    """Lo que V1 necesita recordar. Deja por fuera cómo se produjo cada pieza: eso no debe inclinar la idea siguiente."""
+    x={}
+    for r in rutas:
+        j=json.load(open(r,encoding='utf-8'));h=str(j.get('range','')).split('!')[0].strip("'")
+        if h: x[h]=nombres(j.get('values',[]))
+    c=['ID','Idea general','Hook principal','Tipo de hook','Solución con IA','CTA','Objetivo de campaña','Territorio','Perfil del ICP','Dolor','Dato clave','Vigencia','Puntaje','Estado','Comentario del aprobador','Likes','Seguidores nuevos','Compartidos','Fecha de publicación','Avance']
+    d={'ideas':[{k:f[k] for k in c if f.get(k)} for f in tabla(x,'Ideas')]}
+    if x.get('Reportes'): d['aprendizajes']=[{k:f.get(k,'') for k in('Fecha','Muestra','Para V1: idea y hook','Confianza')} for f in tabla(x,'Reportes') if f.get('Para V1: idea y hook')][-6:]
+    if x.get('Parámetros'): d['parametros']=next((f[1] for f in x['Parámetros'] if len(f)>1 and f[0]=='V1'),'')
+    print(json.dumps(d,ensure_ascii=False,indent=1))
+def huecos(ahora,rutas):
+    e,x=leer(rutas,ahora);hoy=e.ahora.date();ps=[p for p in tabla(x,'Plan semanal',PLAN) if not prueba(p['ID idea']) and p['Decisión'] not in('Rechazada','Retirada')];oc={p['Fecha de publicación'] for p in ps}
+    d=[f'{hoy+timedelta(k):%Y-%m-%d}' for k in range(1,HORIZONTE+1)]
+    print(json.dumps({'huecos':[q for q in d if q not in oc],'pendientes_de_color':[[p['Fecha de publicación'],p['ID idea']] for p in ps if p['Decisión'] in('','Pendiente') and p['Fecha de publicación']>=f'{hoy:%Y-%m-%d}']},ensure_ascii=False,indent=1))
+def tope(x):
+    P={p['Concepto']:p['Valor'] for p in tabla(x,'Presupuesto')} if 'Presupuesto' in x else {}
+    n=lambda s:str(P.get(s,'')).replace(',','.')
+    return f"{n('ElevenLabs por video')} ElevenLabs y {n('Magnific por video')} Magnific" if n('ElevenLabs por video') and n('Magnific por video') else ''
+def proponer(ahora,arch,rutas):
+    """ideas.json = lista de ideas con las columnas de Ideas. «Fecha de publicación» vacía = va solo a la base, sin fecha."""
+    e,x=leer(rutas,ahora);h,ids=hoja_ideas(x);ps=tabla(x,'Plan semanal',PLAN);v=x.get(PANEL);panel(x);cs=[];fo=[];hechas=[];costo=tope(x)
+    oc={p['Fecha de publicación'] for p in ps if p['Decisión'] not in('Rechazada','Retirada')};hooks={K.sin_tildes(f['Hook principal']) for z in ids.values() for f in z}
+    ui=max([f['_f'] for z in ids.values() for f in z] or [1]);up=max([p['_f'] for p in ps] or [1]);hoy=f'{e.ahora:%Y-%m-%d}'
+    pub={p['ID idea'] for p in ps if p['Fecha de publicación']<hoy}
+    g=lambda f:(v[f-1][0] if len(v)>=f and v[f-1] else '')
+    libres=[f for f in range(8,FIN_PANEL+1) if not g(f) or g(f) in pub]
+    for i in json.load(open(arch,encoding='utf-8')):
+        k=i.get('ID','');d=i.get('Fecha de publicación','')
+        if not re.fullmatch(r'IDEA-\d{8}-(P?\d\d)',k) or k in ids: raise Alto(f'ID no válido o repetido: {k}')
+        sobra=[c for c in DE_PRODUCCION if str(i.get(c,'')).strip()]
+        if sobra: raise Alto(f'{k}: {", ".join(sobra)} lo decide producción. Quitarlo de la idea')
+        falta=[c for c in OBLIGATORIAS if not str(i.get(c,'')).strip()]
+        if falta: raise Alto(f'{k}: falta {", ".join(falta)}')
+        if re.search(r'\d',i['Hook principal']+str(i.get('Dato clave',''))):
+            falta=[c for c in('Dato clave','Fuente','Enlace') if not str(i.get(c,'')).strip()]
+            if falta: raise Alto(f'{k}: usa una cifra y falta {", ".join(falta)}')
+            if 'fuente' not in K.sin_tildes(i['Caption']): raise Alto(f'{k}: usa una cifra, así que el caption dice la fuente')
+        if i.get('Tipo de hook') and i['Tipo de hook'] not in HOOKS: raise Alto(f'{k}: Tipo de hook es {", ".join(HOOKS)}')
+        if K.sin_tildes(i['CTA']).strip(' .') not in K.sin_tildes(i['Caption']): raise Alto(f'{k}: el CTA debe estar tal cual en el caption')
+        if '—' in json.dumps(i,ensure_ascii=False): raise Alto(f'{k}: hay un guion largo')
+        if any(str(z).lstrip()[:1] in('=','+','-') for z in i.values()): raise Alto(f'{k}: ningún texto empieza con =, + o -')
+        if len(i['Hook principal'].split())>14: raise Alto(f'{k}: el hook es muy largo')
+        if K.sin_tildes(i['Hook principal']) in hooks: raise Alto(f'{k}: ese hook ya existe')
+        if d:
+            if d in oc: raise Alto(f'{k}: el {d} ya tiene idea')
+            if d<=hoy: raise Alto(f'{k}: la fecha ya pasó')
+        ids[k]=[1];hooks.add(K.sin_tildes(i['Hook principal']));ui+=1
+        r={**dict.fromkeys(h,''),**{c:z for c,z in i.items() if c in h},'Fecha':i.get('Fecha') or hoy,'Estado':VALOR['PENDIENTE'],'Costo máximo':costo,'Avance':'🟡 Pendiente de aprobación'}
+        cs.append(celda('Ideas',f'A{ui}:{K.letra(len(h))}{ui}',[[r[c] for c in h]]))
+        if d:
+            oc.add(d);up+=1;cs.append(celda('Plan semanal',f'A{up}:U{up}',[[d,k,i['Hook principal'],i.get('Mensaje') or f"{i['Idea general']} {i.get('Solución con IA','')}".strip(),i.get('Dato clave',''),i.get('Fuente',''),'',i['CTA'],i['Caption'],i.get('Advertencias',''),'Pendiente','','','','','','Idea nueva. Falta tu color','','',costo,HORA]]))
+            if not libres: raise Alto('No quedan filas en Aprobar semana')
+            f=libres.pop(0);w=g(f)
+            if w and w in ids and ids[w]!=[1]: cs.append(en_ideas(h,ids[w][0],'Estado',ids[w][0]['Estado']))
+            cs+=[celda(PANEL,f'A{f}',[[k]]),celda(PANEL,f'E{f}',[[VALOR['PENDIENTE']]])]
+            fo.append({**celda('Ideas',f"{K.letra(h.index('Estado')+1)}{ui}",[[f"=IFERROR(INDEX('{PANEL}'!$E$8:$E$60,MATCH($A{ui},'{PANEL}'!$A$8:$A$60,0)),\"{VALOR['PENDIENTE']}\")"]])})
+        hechas.append([k,d])
+    salida(cs,registradas=hechas,formulas_despues=fo,nota='Escribir primero todo lo de escribir_en_este_orden con update_values y después las fórmulas con update_formulas. Releer Aprobar semana antes de tocarla: no pisar un color que el responsable cambió')
+if __name__=='__main__':
+    a=sys.argv[1:]
+    try:
+        if not a: print(__doc__)
+        elif a[0]=='candado': candado(a[1],a[2],a[3],a[4:])
+        elif a[0]=='memoria': memoria(a[1:])
+        elif a[0]=='huecos': huecos(a[1],a[2:])
+        elif a[0]=='proponer': proponer(a[1],a[2],a[3:])
+        elif a[0]=='aprobar-ideas': aprobar(a[1],a[2],a[3:])
+        else: print(__doc__)
+    except (Alto,K.Alto) as z: print('ALTO:',z);sys.exit(2)

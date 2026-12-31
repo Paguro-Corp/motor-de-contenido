@@ -1,0 +1,326 @@
+{
+ "id": "DEMO-0000",
+ "clave": [
+  "52 mil",
+  "440 mil",
+  "11",
+  "marca",
+  "tres",
+  "chatgpt",
+  "sumas",
+  "whatsapp",
+  "síguenos"
+ ],
+ "frases": [
+  {
+   "texto": "La misma lista escolar puede costar [52 mil|cincuenta y dos mil], o [440 mil|cuatrocientos cuarenta mil].",
+   "gesto": "sorpresa"
+  },
+  {
+   "texto": "A mí me preguntan cuánto vale la lista, dicen que está cara y se van.",
+   "gesto": "duda",
+   "quien": "CLIENTE"
+  },
+  {
+   "texto": "Es normal: la gente compara antes de comprar.",
+   "gesto": "guino"
+  },
+  {
+   "texto": "Un sondeo de ejemplo sumó [11|once] útiles, y el total cambia mucho según la marca.",
+   "gesto": "neutral"
+  },
+  {
+   "texto": "Entonces no des un solo precio.",
+   "gesto": "duda"
+  },
+  {
+   "texto": "¡Muestra tres opciones!",
+   "gesto": "feliz"
+  },
+  {
+   "texto": "Abre ChatGPT y díctale lo que tienes, con tus precios.",
+   "gesto": "neutral"
+  },
+  {
+   "texto": "Pídele tres paquetes: básico, intermedio y completo.",
+   "gesto": "sorpresa"
+  },
+  {
+   "texto": "Que en cada uno escriba qué trae y cuánto vale.",
+   "gesto": "feliz"
+  },
+  {
+   "texto": "Revisa las sumas, porque la IA también se equivoca.",
+   "gesto": "duda"
+  },
+  {
+   "texto": "Y cuando te pregunten, mandas las tres por WhatsApp.",
+   "gesto": "feliz"
+  },
+  {
+   "texto": "Así el cliente escoge la que le sirve.",
+   "gesto": "guino"
+  },
+  {
+   "texto": "Síguenos para más ideas de la temporada escolar.",
+   "gesto": "riendo"
+  }
+ ],
+ "escenas": [
+  {
+   "desde": "f1",
+   "tipo": "dos_cuentas",
+   "titulo": "Lista básica de útiles",
+   "izq": {
+    "etiqueta": "La más económica",
+    "valor": "$52.625"
+   },
+   "der": {
+    "etiqueta": "La más costosa",
+    "valor": "$440.180",
+    "en": "440 mil"
+   },
+   "fuente": "Sondeo de ejemplo, cifras inventadas",
+   "enfasis": "440 mil"
+  },
+  {
+   "desde": "f2",
+   "tipo": "chat_nota",
+   "titulo": "Cliente",
+   "mensajes": [
+    {
+     "yo": false,
+     "texto": "¿Cuánto vale la lista?",
+     "en": "mí"
+    },
+    {
+     "yo": true,
+     "texto": "$130.000",
+     "en": "cuánto"
+    },
+    {
+     "yo": false,
+     "texto": "Uy, está cara",
+     "en": "cara",
+     "son": "notification"
+    }
+   ],
+   "fin": {
+    "texto": "No volvió a escribir",
+    "en": "van"
+   }
+  },
+  {
+   "desde": "f3",
+   "tipo": "notificaciones",
+   "hora": "6:40",
+   "items": [
+    {
+     "titulo": "Grupo del curso",
+     "texto": "¿Dónde sale mejor la lista?",
+     "en": "gente",
+     "son": "notification"
+    },
+    {
+     "titulo": "Mamá de Sofi",
+     "texto": "Yo ya pregunté en tres locales",
+     "en": "comprar",
+     "mas": -0.45,
+     "son": "notification"
+    }
+   ]
+  },
+  {
+   "desde": "f4",
+   "tipo": "foto_dato",
+   "src": "fotos/utiles.jpg",
+   "chips": [
+    {
+     "texto": "11 útiles",
+     "en": "11"
+    },
+    {
+     "texto": "Cambia la marca, cambia el total",
+     "en": "cambia"
+    }
+   ],
+   "fuente": "Sondeo de ejemplo, cifras inventadas",
+   "enfasis": "mucho"
+  },
+  {
+   "desde": "f5",
+   "tipo": "precio_opciones",
+   "uno": {
+    "titulo": "Un solo precio",
+    "valor": "$130.000",
+    "en": "no",
+    "mas": -0.35
+   },
+   "tachar": {
+    "en": "precio",
+    "mas": 0.1
+   },
+   "tres": {
+    "titulo": "Tres opciones",
+    "items": [
+     "Básico",
+     "Intermedio",
+     "Completo"
+    ],
+    "en": "muestra"
+   },
+   "enfasis": "opciones"
+  },
+  {
+   "desde": "f7",
+   "tipo": "asistente",
+   "titulo": "ChatGPT",
+   "paso": 1,
+   "pedido": "Tengo cuadernos, lápices, colores, borradores, tijeras, reglas y pegante. Estos son mis precios…",
+   "en": "díctale",
+   "son": "typing",
+   "tEscritoEn": "con",
+   "respuestas": [
+    {
+     "texto": "Listo. ¿Cuántos paquetes armo?",
+     "en": "tus"
+    }
+   ]
+  },
+  {
+   "desde": "f8",
+   "tipo": "paquetes",
+   "paso": 2,
+   "titulo": "Arma tres paquetes",
+   "items": [
+    {
+     "nombre": "Básico",
+     "trae": [
+      "Cuadernos",
+      "Lápices"
+     ],
+     "precio": "$50.000",
+     "en": "básico"
+    },
+    {
+     "nombre": "Intermedio",
+     "trae": [
+      "Cuadernos",
+      "Lápices",
+      "Colores",
+      "Borrador"
+     ],
+     "precio": "$80.000",
+     "en": "intermedio"
+    },
+    {
+     "nombre": "Completo",
+     "trae": [
+      "Cuadernos",
+      "Lápices",
+      "Colores",
+      "Borrador",
+      "Tijeras",
+      "Regla",
+      "Pegante"
+     ],
+     "precio": "$130.000",
+     "en": "completo"
+    }
+   ],
+   "trae": {
+    "en": "uno"
+   },
+   "vale": {
+    "en": "trae",
+    "mas": 0.1
+   },
+   "enfasis": "trae",
+   "nota": "Precios de ejemplo. Usa los tuyos."
+  },
+  {
+   "desde": "f10",
+   "tipo": "suma",
+   "paso": 3,
+   "titulo": "Revisa: paquete básico",
+   "lineas": [
+    {
+     "texto": "Cuadernos",
+     "valor": "$45.000",
+     "en": "revisa",
+     "mas": 0.1
+    },
+    {
+     "texto": "Lápices",
+     "valor": "$5.000",
+     "en": "sumas"
+    }
+   ],
+   "total": {
+    "texto": "Total",
+    "valor": "$50.000",
+    "en": "porque"
+   },
+   "sello": {
+    "texto": "La suma está bien ✓",
+    "en": "también"
+   },
+   "nota": "Precios de ejemplo"
+  },
+  {
+   "desde": "f11",
+   "tipo": "chat_foto",
+   "titulo": "Cliente",
+   "pregunta": {
+    "texto": "¿Cuánto vale la lista?",
+    "en": "pregunten",
+    "mas": -0.15,
+    "son": "notification"
+   },
+   "foto": {
+    "src": "fotos/paquetes.jpg",
+    "texto": "Tengo estas tres:",
+    "en": "mandas"
+   },
+   "precios": {
+    "texto": "Básico $50.000\nIntermedio $80.000\nCompleto $130.000",
+    "en": "tres#3"
+   },
+   "respuesta": {
+    "texto": "Quiero el intermedio 🙌",
+    "en": "escoge",
+    "son": "notification"
+   }
+  },
+  {
+   "desde": "f13",
+   "tipo": "cierre",
+   "accion": "seguir",
+   "texto": "Más ideas para la temporada escolar",
+   "en": "síguenos",
+   "son": "click"
+  }
+ ],
+ "avatar": "P1",
+ "portada": {
+  "linea": "La misma lista escolar",
+  "chico": "52 mil",
+  "grande": "440 mil",
+  "gesto": "sorpresa",
+  "fuente": "Sondeo de ejemplo, cifras inventadas"
+ },
+ "titulo": "La misma lista escolar: 52 mil o 440 mil",
+ "produccion": "PROD-20261228-01",
+ "cta": "Síguenos para más ideas de la temporada escolar",
+ "hashtags": "#TuMarca #UtilesEscolares #NegociosPequenos",
+ "fuente": "Sondeo de ejemplo, cifras inventadas",
+ "enlace": "https://example.com",
+ "ejemplos": [
+  "45.000",
+  "5.000",
+  "50.000",
+  "80.000",
+  "130.000"
+ ],
+ "caption": "La misma lista escolar puede costar 52.625 o 440.180 pesos, según la marca. Es un sondeo de ejemplo con 11 útiles: las cifras son inventadas.\n\n¿Vendes útiles? No des un solo precio. Arma tres opciones con lo que ya tienes: básica, intermedia y completa. La IA te ayuda a ordenarlas y tú revisas las sumas.\n\nSíguenos para más ideas de la temporada escolar.\n\nLos precios de los paquetes son de ejemplo. Voces y fotos hechas con IA.\n\n#TuMarca #UtilesEscolares #NegociosPequenos"
+}

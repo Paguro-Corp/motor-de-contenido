@@ -1,0 +1,17 @@
+{
+ "clave": "stickers",
+ "nombre": "Stickers hablando",
+ "familia": "escenas",
+ "entrada": "src/index.jsx",
+ "pieza": "",
+ "archivo": "",
+ "personaje": "obligatorio",
+ "fuente_en_caption": false,
+ "transicion": "",
+ "margen_min": 90,
+ "fotos": 3,
+ "ssim": 0.97,
+ "cuenta_bien": "Una situación u objeción del día a día, una conversación, cómo hacer algo paso a paso en pantallas conocidas.",
+ "no_sirve": "Un mecanismo invisible que hay que imaginar, o una comparación de muchas cifras.",
+ "pide": []
+}

@@ -1,0 +1,13 @@
+entregas/
+node_modules/
+salida/
+bundle/
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+marca.json
+marca/*
+!marca/marca.ejemplo.json
+!marca/identidad.ejemplo
+sistema/produccion/src/data/
