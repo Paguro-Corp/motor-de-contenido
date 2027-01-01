@@ -19,6 +19,9 @@
 - Un estilo con menos de 5 de 10 se descarta.
 - Aviso si el guion pierde el mensaje aprobado.
 
+**Reglas de la plantilla**
+- DEC-003 ya no da por hecho tres estilos. DEC-006 separa lo obligatorio de lo creativo.
+
 **Pruebas**
 - Los 21 puntos del diagnóstico, 40 pruebas editoriales y toda la regresión de la 1.0.
 

@@ -24,6 +24,8 @@ La idea escoge el formato y el estilo. Nunca al revés.
 
 **Ninguno muestra producto real, espacios reales ni personas.** Una marca que dependa de eso no debe adaptarse a ellos: pausa los estilos y suma el suyo.
 
+Vox trae sus propias letras de periódico: no usa la fuente de títulos de la marca. Si el color de acento es oscuro, el resaltado sobre el titular pierde contraste: revísalo en el ensayo.
+
 ## Sumar un estilo
 1. Carpeta en `sistema/produccion/modulos/<clave>/` con `modulo.json` y `GUIA.md`.
 2. En `modulo.json`: `familia` («escenas», «pieza» o «cuadros3d»), `personaje` (obligatorio u opcional), `cuenta_bien`, `no_sirve`, `pide` (cifra, fuente) y `fotos` (máximo por pieza).

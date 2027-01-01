@@ -43,7 +43,7 @@ flowchart TB
 |---|---|
 | DEC-001 | Aprobar una idea autoriza producirla, programarla y publicarla |
 | DEC-002 | El color basta, idea por idea |
-| DEC-003 | Tres estilos: Stickers, Kurzgesagt y Vox. Uno nuevo entra como experimento |
+| DEC-003 | Se usan los estilos activos en la pestaña Estilos, el que mejor cuenta cada idea. Uno nuevo entra como experimento |
 | DEC-004 | Idea y producción están separadas |
 | DEC-006 | Lo comprobable es obligatorio y detiene. Lo creativo orienta y avisa |
 | DEC-005 | Solo Instagram, solo la cuenta autorizada, máximo 2 horas de retraso, sin claves en las hojas |
