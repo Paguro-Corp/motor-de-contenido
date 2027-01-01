@@ -19,8 +19,10 @@ aptitud.json = {"IDEA-...":{"estilos":{"<cada estilo de la orden estilos>":{"sir
 import sys
 from nucleo import *
 import modulos,planificador
+C=CTA
 from marca import clave
 MOD=modulos.todos()
+FORMATOS=('','Reel','Educational Motion')   # los que producción sabe hacer. Ver docs/FORMATOS.md para sumar otro
 EXTRA=['Estilo','Personaje','Costo máximo','Hora','Asignación']   # columnas R a V de Plan semanal. Las llena V2
 CONGELA=PLAN[:9]
 V31='Stickers hablando'                              # así se leía un estilo vacío hasta la V3.1
@@ -149,13 +151,13 @@ def aprobaciones(ahora,rutas):
         if len(fs)!=1: av.append(f'{i} está repetida en Ideas: no se toca');continue
         f=fs[0]
         if en_calendario(e,i): av.append(f'{i} ya tiene una pieza en el Calendario: no se repite');continue
-        if f['Formato'] not in('','Educational Motion'): av.append(f"{i} es {f['Formato']}: el publicador todavía no lo envía. El responsable decide si se adapta a video");continue
+        if f['Formato'] not in FORMATOS: av.append(f"{i} es {f['Formato']}: el publicador todavía no lo envía. El responsable decide si se adapta a video");continue
         k=1
         while f'{e.ahora+timedelta(k):%Y-%m-%d}' in ocupadas or k==1 and e.ahora.hour>=20: k+=1
         d=f'{e.ahora+timedelta(k):%Y-%m-%d}'
         if f['Vigencia'] and d>f['Vigencia']: av.append(f"{i} vence el {f['Vigencia']} y la primera fecha libre es {d}: El responsable decide");continue
         if not prueba(i): ocupadas.add(d)
-        ult+=1;p=dict.fromkeys(PLAN+EXTRA,'');p.update({'Estilo':estilo(f),'Personaje':f.get('Personaje') or f['Presentador'],'Costo máximo':f.get('Costo máximo',''),'Hora':HORA,'_f':ult,'Fecha de publicación':d,'ID idea':i,'Hook':f['Hook principal'],'Mensaje':f"{f['Idea general']} {f['Solución con IA']}".strip(),'Dato aprobado':f['Dato clave'],'Fuente':f['Fuente'],'Presentador':f['Presentador'],'CTA':f['CTA'],'Caption propuesto':f['Caption'],'Advertencias':f.get('Advertencias') or f['Recursos visuales']})
+        ult+=1;p=dict.fromkeys(PLAN+EXTRA,'');p.update({'Estilo':estilo(f),'Personaje':f.get('Personaje') or f['Presentador'],'Costo máximo':f.get('Costo máximo',''),'Hora':HORA,'_f':ult,'Fecha de publicación':d,'ID idea':i,'Hook':f['Hook principal'],'Mensaje':f"{f['Idea general']} {f['Solución']}".strip(),'Dato aprobado':f['Dato clave'],'Fuente':f['Fuente'],'Presentador':f['Presentador'],'CTA':f['CTA'],'Caption propuesto':f['Caption'],'Advertencias':f.get('Advertencias') or f['Recursos visuales']})
         registrar(p,f"Ideas, celda {K.letra(h.index('Estado')+1)}{f['_f']}",f);p['Nota']='Aprobada fuera de la semana: tomó la primera fecha libre';ps.append(p);en_plan[i]=p
         C.append(celda('Plan semanal',f'A{ult}:V{ult}',[[p[c] for c in PLAN+EXTRA]]))
     n=sum(map(len,hecho.values()))
@@ -179,6 +181,8 @@ def aprobaciones(ahora,rutas):
 def usables(x):
     lab=tabla(x,'Laboratorio') if x.get('Laboratorio') else [];fi=tabla(x,'Estilos') if x.get('Estilos') else []
     d,fuera=planificador.distribucion(fi,MOD,lab,K.sin_tildes)
+    if M.sin_personajes:
+        for n in [n for n in d if MOD[n]['personaje']=='obligatorio']: del d[n];fuera.append(f'{n}: necesita un personaje y la marca no usa')
     if not d: raise Alto('No hay ningún estilo disponible: revisar la pestaña Estilos')
     return d,fuera
 def estilos(ahora,rutas):
@@ -272,8 +276,9 @@ def cambios(p,f):
     q=f.get('Personaje') or f['Presentador']
     if q in M.personajes and p['avatar']!=clave(q): mal.append(f"el personaje asignado es {q} y el plan dice {p['avatar']}")
     if p.get('estilo',V31)!=(estilo(f) or V31): mal.append(f"el estilo asignado es {estilo(f)} y el plan dice {p.get('estilo',V31)}")
-    ac=accion(p);cta=K.sin_tildes(f['CTA'])
-    if ac!=('like' if 'like' in cta else 'seguir'): mal.append('cambió la acción del CTA')
+    ac=C.llano(accion(p));pide=C.accion(f)
+    if not pide: mal.append('no se entiende qué acción pide el CTA aprobado: llenar «Acción del CTA» en Plan semanal')
+    elif ac!=pide: mal.append(f'cambió la acción del CTA: la idea pide {pide} y el plan dice {ac}')
     g=re.sub(r'\[([^|\]]+)\|[^\]]+\]',r'\1',' '.join(q['texto'] for q in p['frases'][:3]));h=set(re.findall(r'\w+',K.sin_tildes(f['Hook'])));u=set(re.findall(r'\w+',K.sin_tildes(g)))
     if h and len(h&u)/len(h)<.6: mal.append('el arranque ya no es el hook aprobado')
     if ej and 'ejemplo' not in json.dumps([p.get('escenas'),p.get('pantalla')],ensure_ascii=False).lower(): mal.append('hay cifras de ejemplo sin el aviso en pantalla')
@@ -281,6 +286,10 @@ def cambios(p,f):
     if MOD.get(estilo(f),{}).get('fuente_en_caption') and 'fuente' not in K.sin_tildes(p.get('caption','')): mal.append('en este estilo la fuente también va en el caption')
     if '—' in json.dumps(p,ensure_ascii=False): mal.append('hay un guion largo')
     return mal
+def cobertura(p,f):
+    """Qué parte de las palabras con contenido del mensaje aprobado se oye o se ve en la pieza. Es una pista para revisar, no una condena."""
+    w=lambda t:{z[:5] for z in re.findall(r'[a-z0-9ñ]{4,}',K.sin_tildes(t).lower())}-{'para','como','este','esta','pero','porqu','cuand','donde','todos','tiene','puede','desde','entre','sobre'}
+    a=w(f['Mensaje']);return 1 if not a else len(a&w(' '.join(visibles(p))+' '+' '.join(q['texto'] for q in p['frases'])))/len(a)
 def paquete(ahora,plan,idea,rutas):
     e,x=leer(rutas,ahora);p=json.load(open(plan,encoding='utf-8'));f=fila(x,idea);d=vigente(e,x,f);m=cambios(p,f)
     if m: raise Alto('No respeta la idea aprobada: '+'; '.join(m)+'. Corregir la pieza. Si la idea no se puede contar sin cambiarla, poner Estado «Reautorizar» en Plan semanal y pedir autorización')
@@ -298,7 +307,7 @@ def paquete(ahora,plan,idea,rutas):
         print(json.dumps({'paso':'1 de 3','carpeta':K.carpeta(r),'subir_en_esa_carpeta':'caption_v1.txt','repetir':'agregando las respuestas guardadas de la carpeta del día, la carpeta del paquete y caption_v1.txt'},ensure_ascii=False,indent=1));return
     if A[pk].get('parentId')!=fd: raise Alto('La carpeta del paquete no está dentro de la del día')
     if p['cta'] not in p['caption']: raise Alto('El CTA debe estar tal cual en el caption')
-    json.dump({'Content ID':p['id'],'Título':p['titulo'],'Idea de origen':idea,'ID producción':p['produccion'],'Campaña':M.get('campana') or 'Reconocimiento de marca','Objetivo':'Likes' if accion(p)=='like' else 'Seguidores','Guía interactiva':'No lleva','Archivo multimedia':u(v),'Portada':u(po),'CTA':p['cta'],'Hashtags':p['hashtags']},open('datos.json','w'),ensure_ascii=False)
+    json.dump({'Content ID':p['id'],'Título':p['titulo'],'Idea de origen':idea,'ID producción':p['produccion'],'Campaña':M.get('campana') or 'Reconocimiento de marca','Objetivo':next((q.get('Objetivo de campaña','') for q in hoja_ideas(x)[1].get(idea,[]) if isinstance(q,dict)),'') or ('Likes' if accion(p)=='like' else 'Seguidores'),'Guía interactiva':'No lleva','Archivo multimedia':u(v),'Portada':u(po),'CTA':p['cta'],'Hashtags':p['hashtags']},open('datos.json','w'),ensure_ascii=False)
     o=K.o_programar(e,N(desde_pub=None,datos='datos.json',caption='caption_v1.txt',plataforma=RED,formato='Reel',cuenta=CUENTA,fecha=dia,hora=hh,carpeta=pk,caption_id=ca,metadata_id='x'*25,repetir=False));P=o['publicacion'];r=e.pub(P)
     a=K.o_aprobar(e,N(pub=P,modo='REAL',cita='-'));y=a['drive'][0]
     if not mt:
@@ -327,7 +336,9 @@ if __name__=='__main__':
         elif a[0]=='planificar': planificar(a[1],a[2],a[3:])
         elif a[0]=='avance': avance(a[1],a[2],a[3],a[4:])
         elif a[0]=='cambios':
-            m=cambios(json.load(open(a[1],encoding='utf-8')),fila(leer_x(a[3:]),a[2]));print('No respeta la idea aprobada: '+'; '.join(m) if m else 'Respeta la idea aprobada.');sys.exit(2 if m else 0)
+            P=json.load(open(a[1],encoding='utf-8'));F=fila(leer_x(a[3:]),a[2]);m=cambios(P,F);z=cobertura(P,F)
+            if z<.5: print(f'AVISO: en la pieza solo está el {z:.0%} de las palabras del mensaje aprobado. Releer la idea y confirmar que se cuenta completa.')
+            print('No respeta la idea aprobada: '+'; '.join(m) if m else 'Respeta la idea aprobada.');sys.exit(2 if m else 0)
         elif a[0]=='paquete': paquete(a[1],a[2],a[3],a[4:])
         else: print(__doc__)
     except (Alto,K.Alto) as z: print('ALTO:',z);sys.exit(2)

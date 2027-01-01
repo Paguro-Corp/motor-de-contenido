@@ -11,7 +11,6 @@ for l in('Base_de_ideas','Calendario_Editorial'):
 def rutas():
     d=tempfile.mkdtemp();r=[]
     for k,v in H.items():
-        if k=='Listas': continue
         p=f'{d}/{len(r)}.json';json.dump({'range':f"'{k.replace('C:','')}'!A1:Z9",'values':v},open(p,'w'));r.append(p)
     return r
 def corre(d,*a,escribe=True):
@@ -30,7 +29,7 @@ for d in('i','m'): q=subprocess.run([sys.executable,'marca.py','actualizar',T+'/
 A='2027-01-04T09:00'
 o=corre('i','ideas.py','huecos',A);ver('14 fechas libres',isinstance(o,dict) and len(o['huecos'])==14,o)
 ver('Toma el candado',isinstance(corre('i','ideas.py','candado',A,'tomar','ideas-prueba-1'),dict))
-idea={'ID':'IDEA-20270104-01','Idea general':'Muestra tres opciones','Hook principal':'¿Por qué te piden el precio y se van?','Tipo de hook':'Pregunta','CTA':'Síguenos para más ideas','Caption':'Muestra opciones. Síguenos para más ideas.','Objetivo de campaña':'Seguidores','Contexto':'La gente compara','Perfil del ICP':'Perfil 1','Dolor':'Piden precio y se van','Fecha de publicación':'2027-01-06'}
+idea={'ID':'IDEA-20270104-01','Idea general':'Muestra tres opciones','Hook principal':'¿Por qué te piden el precio y se van?','Tipo de hook':'Pregunta','CTA':'Síguenos para más ideas','Caption':'Muestra opciones. Síguenos para más ideas.','Objetivo de campaña':'Seguidores','Contexto':'La gente compara','Perfil del ICP':'Perfil 1','Notas':dict(gancho=8,dolor=8,utilidad=6,novedad=5,claridad=8,confianza=5,accion=7,oferta=5),'Evidencia':dict(gancho='¿Por qué te piden el precio',dolor='te piden el precio y se van',claridad='Muestra tres opciones'),'Dolor':'Piden precio y se van','Fecha de publicación':'2027-01-06'}
 json.dump([idea],open(T+'/ideas.json','w'));o=corre('i','ideas.py','proponer',A,T+'/ideas.json');ver('Propone una idea en pendiente',isinstance(o,dict) and H['Aprobar semana'][7][0]==idea['ID'] and 'PENDIENTE' in H['Aprobar semana'][7][4],o)
 H['Ideas'][1][31]='🟡 PENDIENTE';H['Aprobar semana'][7][4]='🟢 APROBADO';H['Ideas'][1][31]='🟢 APROBADO'
 o=corre('m','registrar.py','aprobaciones',A);ver('Lee el verde y lo registra',isinstance(o,dict) and len(o['aprobadas'])==1,o)

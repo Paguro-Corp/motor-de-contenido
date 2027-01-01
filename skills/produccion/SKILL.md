@@ -14,9 +14,9 @@ La idea manda: hook, mensaje, dato, fuente y CTA no se tocan. Lo tuyo es la form
 5. Primero ensayo y fotogramas, sin gastar. Después voz, video y control de calidad.
 6. Guarda, programa y registra con `registrar.py`.
 
-Si ningún estilo sirve o hay que cambiar el mensaje: Reautorizar y preguntar. Sin 🟢 no se gasta un crédito.
+Califica cada estilo por cómo cuenta la idea y por cómo respeta la identidad de la marca. Si ninguno llega a 5 de 10 o hay que cambiar el mensaje: Reautorizar y preguntar. Sin 🟢 no se gasta un crédito.
 
 ## Sumar un estilo
-1. Carpeta nueva en `sistema/produccion/modulos/` con `modulo.json` y `GUIA.md`. Los campos se ven en los tres que ya existen: familia «escenas» (plan.json), «pieza» (Remotion propio) o «cuadros3d».
+1. Lee `docs/FORMATOS.md`. Carpeta nueva en `sistema/produccion/modulos/` con `modulo.json` y `GUIA.md`. Los campos se ven en los tres que ya existen: familia «escenas» (plan.json), «pieza» (Remotion propio) o «cuadros3d».
 2. Una muestra con `motor.py ensayo`, su fila en Laboratorio y el 🟢 de quien aprueba.
 3. Fila en la pestaña Estilos, como Experimento. Reconstruir y subir el motor. La skill y la tarea de ideas no se tocan.

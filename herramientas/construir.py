@@ -23,7 +23,7 @@ def comprimir(c,z):
             i=zipfile.ZipInfo(os.path.relpath(f,c),(2026,1,1,0,0,0));i.compress_type=zipfile.ZIP_DEFLATED;i.external_attr=0o644<<16;s.writestr(i,open(f,'rb').read())
     return hashlib.sha256(open(z,'rb').read()).hexdigest()
 def identidad(de,a,M):
-    os.makedirs(a+'/stickers',exist_ok=True);quiero=list(dict.fromkeys(MA.clave(x) for x in M.personajes+[M.cliente]));falta=[]
+    os.makedirs(a+'/stickers',exist_ok=True);quiero=list(dict.fromkeys(MA.clave(x) for x in M.personajes+([M['personaje_cliente']] if M.get('personaje_cliente') else [])));falta=[]
     def pasar(f,b):
         if f.endswith('.webp'): return shutil.copy(f,b)
         from PIL import Image
@@ -40,10 +40,11 @@ def identidad(de,a,M):
     if os.path.isdir(de+'/fotos'): shutil.copytree(de+'/fotos',a+'/fotos',dirs_exist_ok=True)
 def derivados(M,paq,tarea,sha):
     d=dict(M);p=M.personajes;c=[MA.clave(x) for x in p]
-    d.update(personajes=' y '.join(p) or 'Sin personajes',personajes_claves=' o '.join(c),cliente=M.cliente,cliente_clave=MA.clave(M.cliente),alterna=(' y '.join(p)+' se alternan de forma pareja.') if len(p)>1 else (f'Presenta {p[0]}.' if p else ''),
+    d.update(personajes=' y '.join(p) or 'Sin personajes',personajes_claves=' o '.join(c) or 'narrador',cliente=M.cliente,cliente_clave=MA.clave(M.cliente),alterna=(' y '.join(p)+' se alternan de forma pareja.') if len(p)>1 else (f'Presenta {p[0]}.' if p else 'La marca no usa personajes: narra una voz, sin nadie en pantalla.'),
       zip_ideas=paq[0] or 'PENDIENTE: subir agente_ideas.zip',zip_produccion=paq[1] or 'PENDIENTE: subir motor.zip',sha_ideas=sha[0],sha_produccion=sha[1],tarea_produccion=tarea or 'PENDIENTE: ID de la tarea Producción',
       hora_archivo=M['red_hora'].replace(':',''))
-    for k in MA.IDEAS+MA.PRODUCIR+MA.PUBLICAR+['marca_web','icp_2','icp_3','icp_excluido','campana','palabras_prohibidas','visual_referencias','identidad_carpeta','personaje_2','id_carpeta_principal']: d[k]=d.get(k) or 'Por definir'
+    for k,v in MA.DEFECTO.items(): d[k]=d.get(k) or v
+    for k in MA.IDEAS+MA.PRODUCIR+MA.PUBLICAR+['marca_web','icp_2','icp_3','icp_excluido','campana','palabras_prohibidas','visual_referencias','identidad_carpeta','personaje_1','personaje_2','voz_narrador','id_carpeta_principal','geografia','temas_prioritarios','temas_excluidos','fuentes_autorizadas','fuentes_vetadas']: d[k]=d.get(k) or 'Por definir'
     return d
 def main():
     a=argparse.ArgumentParser();a.add_argument('marca');a.add_argument('--identidad');a.add_argument('--salida');a.add_argument('--paquetes',nargs=2,default=['','']);a.add_argument('--tarea-produccion',default='');a=a.parse_args()

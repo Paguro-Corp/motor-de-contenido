@@ -5,7 +5,7 @@ from datetime import datetime,timedelta
 from types import SimpleNamespace as N
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import calendario as K
-from marca import M
+from marca import M,llano
 APR=M["aprobador"];CUENTA=M["red_cuenta"];RED=M.red;HORA=M["red_hora"]
 CAL=M['id_calendario'];BASE=M['id_base']
 PLAN=['Fecha de publicación','ID idea','Hook','Mensaje','Dato aprobado','Fuente','Presentador','CTA','Caption propuesto','Advertencias','Decisión','Palabras del aprobador','Fecha de la decisión','ID decisión','Content ID','Estado','Nota']
@@ -16,14 +16,15 @@ HORIZONTE=14  # días hacia adelante
 CANDADO='Candado de producción';MINUTOS=150
 class Alto(Exception): pass
 # Encabezados que cada marca puede haber escrito con sus palabras: «Palabras de Ana» se lee como «Palabras del aprobador».
-ALIAS=[(r'Palabras de .+','Palabras del aprobador'),(r'Comentario de .+','Comentario del aprobador'),(r'Servicio de .+','Servicio'),(r'Objeción del .+','Objeción del cliente'),(r'Por qué le sirve al .+','Por qué le sirve al cliente'),(r'Guía \(.+\)','Guía')]
+ALIAS=[(r'Palabras de .+','Palabras del aprobador'),(r'Comentario de .+','Comentario del aprobador'),(r'Servicio de .+','Servicio'),(r'Objeción del .+','Objeción del cliente'),(r'Por qué le sirve al .+','Por qué le sirve al cliente'),(r'Guía \(.+\)','Guía'),(r'Solución con .+','Solución'),(r'Adaptación a tendencias','Actualidad')]
 def nombre(c): return next((b for a,b in ALIAS if re.fullmatch(a,str(c))),c)
 def nombres(v): return [[nombre(c) for c in v[0]]]+v[1:] if v else v
 def leer(rutas,ahora):
     d={'ahora':ahora,'archivos':[]};x={};m={'Calendario':'calendario','Ejecuciones':'ejecuciones','Decisiones':'decisiones','Listas':'listas','Estado del proyecto':'proyecto'}
     for r in rutas:
         j=json.load(open(r,encoding='utf-8'));h=str(j.get('range','')).split('!')[0].strip("'")
-        if h in m: d[m[h]]=j
+        if h=='Listas' and 'Objetivo de campaña' in (j.get('values') or [[]])[0]: x[h]=j['values']      # la de la Base de ideas; la del Calendario se llama igual
+        elif h in m: d[m[h]]=j
         elif h: x[h]=nombres(j.get('values',[]))
         elif 'id' in j or 'files' in j: d['archivos'].append(j)
         else: raise Alto('No reconozco '+r)
@@ -109,3 +110,28 @@ def aprobar(ahora,dec,rutas,margen=120):
         w=panel(x).get(d['idea']);cs.insert(0,(lambda v:celda(PANEL,f'E{w[0]}',[[v]]) if w else en_ideas(h,ids[d['idea']][0],'Estado',v))(VALOR[{'Aprobada':'APROBADO','Rechazada':'RECHAZADO','Cambios':'PENDIENTE'}[d['decision']]]))
         cs.append(celda('Plan semanal',f"K{f['_f']}:P{f['_f']}",[[d['decision'],d['cita'],e.sello(),i,'','Por producir' if i else 'No producir']]))
     salida(cs)
+
+# ---- Llamados a la acción. Ideas y producción deben entender lo mismo por «guardar», «comprar» o «escribir».
+# Manda la pestaña CTA de la marca. Sin ella (hojas de la 1.0) valen las acciones que no necesitan nada más.
+# clave: (palabras que la delatan, intención comercial mínima, qué necesita)
+CTA_BASE={'seguir':(r'siguenos|sigueme|sigue (la|esta|nuestra) cuenta|\bsigue\b',1,''),'like':(r'\blike\b|corazon|me gusta',1,''),'guardar':(r'\bguarda(lo|la|los|las|te)?\b',1,''),
+ 'compartir':(r'\bcompart\w+|manda(se)?lo a|mandaselo|enviaselo|pasaselo|etiqueta a',1,''),'comentar':(r'\bcoment\w+|cuentanos|dinos|dejanos tu',1,''),
+ 'visitar':(r'\bvisita\w*|entra a|pasa por|ven a|conoce (la|el|los|las|nuestr\w+)|enlace|\blink\b',4,'enlace o dirección'),'escribir':(r'escribenos|escribeme|hablanos|contactanos|whatsapp|mandanos un mensaje',6,'número o enlace de contacto'),
+ 'agendar':(r'\bagenda\w*|\breserva\w*|aparta tu|separa tu',6,'enlace o número para agendar'),'comprar':(r'\bcompra\w*|llevate|pidel[oa]|haz tu pedido|ordena',7,'enlace de compra o tienda')}
+def _acciones(t):
+    """Acciones que nombra un texto, en el orden en que aparecen."""
+    t=llano(t);r=[(m.start(),k) for k,(p,_,_) in CTA_BASE.items() for m in [re.search(p,t)] if m];return [k for _,k in sorted(r)]
+def _accion(f):
+    """La que trae la ficha en «Acción del CTA»; si no, la primera que nombra el texto."""
+    k=llano(f.get('Acción del CTA','')).strip()
+    return k if k in CTA_BASE else (_acciones(f.get('CTA','')) or [''])[0]
+def _catalogo(filas):
+    """{acción: {minimo, necesita, dato, activo}} de la pestaña CTA."""
+    if not filas: return {k:dict(minimo=m,necesita=n,dato='',activo=True) for k,(_,m,n) in CTA_BASE.items() if not n}
+    r={}
+    for f in filas:
+        k=llano(f.get('Acción','')).strip()
+        if k in CTA_BASE:
+            d=str(f.get('Dato','')).strip();mi=str(f.get('Intención comercial mínima','')).strip();r[k]=dict(minimo=int(mi) if mi.isdigit() else CTA_BASE[k][1],necesita=str(f.get('Necesita','')).strip(),dato='' if llano(d) in('por definir','pendiente') else d,activo=llano(f.get('Activo','')).startswith('s'))
+    return r
+CTA=N(llano=llano,acciones=_acciones,accion=_accion,catalogo=_catalogo,BASE=CTA_BASE)

@@ -1,5 +1,5 @@
 # Operación automática de {{marca_nombre}}: guía de producción
-Versión de plantilla 1.0. Es la guía de V2. Mandan las reglas DEC-001 a DEC-004. Responsable: {{aprobador}}.
+Versión de plantilla 1.1. Es la guía de V2. Mandan las reglas DEC-001 a DEC-004. Responsable: {{aprobador}}.
 
 ## Variables de la marca
 Antes que nada: leer `Variables!A1:G80` de la Base de ideas con `_save_result_to_file` y ejecutar `python3 marca.py actualizar RESPUESTA`. Así un cambio de tono, colores, personajes u hora vale desde esta corrida. Si dice ALTO, no seguir: explica qué falta o qué dato exige reconstruir los paquetes.
@@ -16,13 +16,13 @@ Antes que nada: leer `Variables!A1:G80` de la Base de ideas con `_save_result_to
 
 ## Cambio sustancial: obliga a pedir otra autorización
 Cambiar el tema o mensaje, el hook, una cifra o su fuente, la acción del CTA, el caption en su sentido, agregar una persona, marca, promesa, precio o tema sensible, o usar otro formato, cuenta o fecha.
-No es sustancial: el estilo y el personaje (los decide V2), agregar al final del caption la fuente que ya está en la ficha, pulir palabras, el orden o tipo de escenas, las fotos de apoyo, la duración entre 26 y 62 s, los hashtags o la música.
+No es sustancial: el estilo y el personaje (los decide V2), agregar al final del caption la fuente que ya está en la ficha, pulir palabras, el orden o tipo de escenas, las fotos de apoyo, la duración entre {{duracion_min}} y {{duracion_max}} s, los hashtags o la música.
 Si al verificar la fuente la cifra ya no es cierta, eso es sustancial.
 Qué hacer: no producir o no programar, poner «Reautorizar» en la columna Estado de Plan semanal con el motivo en Nota, y pedir la decisión en el mensaje final.
 
 ## Archivos y hojas
 - Calendario Editorial: {{id_calendario}} (Calendario A1:AP400, Ejecuciones A1:N2000, Decisiones A1:N600, Listas A1:L30, Estado del proyecto A1:F60).
-- Base de ideas: {{id_base}} (Aprobar semana A1:N40, Ideas A1:AS1000, Plan semanal A1:V400, Estilos A1:H30, Laboratorio A1:I100, Parámetros A1:F40, Presupuesto A1:D20, Créditos A1:H1000, Producción A1:AF400, Ajustes A1:D100, Reglas de producción A1:B40).
+- Base de ideas: {{id_base}} (Aprobar semana A1:N40, Ideas A1:AZ1000, Plan semanal A1:W400, Estilos A1:H30, Laboratorio A1:I100, Parámetros A1:F40, Presupuesto A1:D20, Créditos A1:H1000, Producción A1:AF400, Ajustes A1:D100, Reglas de producción A1:B40).
 - 02_Produccion: {{id_carpeta_produccion}}. 03_Calendario: {{id_carpeta_publicaciones}}, con una carpeta por año, mes (01_Enero) y día.
 - Leer las pestañas con `_save_result_to_file: true` y pasar esas rutas (RUTAS) a `registrar.py`. Leerlas de nuevo justo antes de cada orden que vaya a escribir.
 - Escribir con update_values en el rango exacto que da el script y en su orden. Después, releer.
@@ -50,7 +50,7 @@ Si `agenda` trae ideas en «simulacro» (empiezan por TEST-), son pruebas: no se
 2. `registrar.py asignar AHORA IDEA RUTAS`. Escribir lo que diga. Si ya tenía Content ID, buscar su carpeta y sus filas en Ejecuciones y retomar desde la última etapa con OK. Las voces y fotos ya pagadas están en Créditos: se recuperan por su ID, no se generan otra vez.
 3. Si una nota visual pide grabar una pantalla real o probar algo en un celular, no es obligación: contarlo ilustrado, sin imitar la pantalla real, sin decir que se probó y sin afirmar más que la fuente. Solo si el mensaje mismo depende de una prueba que no existe, Reautorizar. Abrir la fuente original y confirmar cada cifra hoy. Si no se puede abrir o no coincide: Reautorizar.
 4. Si existe `preparadas/IDEA`, usar `motor.py preparada IDEA {{marca_prefijo}}-NNNN`: deja el plan y las escenas listos con su Content ID. Si no, escribir `plan.json` y las escenas según el Estilo asignado, con `modulos/<clave>/GUIA.md`. En los estilos con escenas propias hacer primero `motor.py ensayo plan.json` y `motor.py fotogramas`, y corregir hasta que quede bien: no gasta. Solo después generar la voz. `motor.py voces plan.json` da los textos exactos.
-5. `registrar.py cambios plan.json IDEA RUTAS`. Debe decir «Respeta la idea aprobada».
+5. `registrar.py cambios plan.json IDEA RUTAS`. Debe decir «Respeta la idea aprobada». Si avisa que se oye menos de la mitad del mensaje, releer la idea y completar el guion.
 6. `registrar.py presupuesto AHORA IDEA PROD-AAAAMMDD-NN letras magnific RUTAS`: letras = suma de letras de las voces (costo sin descuento); magnific = 50 por foto. Tres fotos llegan al tope; lo normal son dos o menos, y cero en los estilos dibujados. No se pasa del Costo máximo de la ficha.
 7. Voces: creative_generate_speech, modelo eleven_v4, generations_count 1, una llamada por personaje, texto exacto. Anotar YA cada gasto real en Créditos con su ID de generación. Luego creative_get_flow_run_status con `_save_result_to_file: true`.
 8. Fotos, si hacen falta: images_generate, modo imagen-nano-banana-3, resolution 1k, count 1. Sin texto, logos ni marcas. Cómo deben ser: {{visual_imagenes}} Mirarlas con creations_read. Descargarlas con curl a `public/fotos/`, llamar creations_register_download y anotar el gasto.
@@ -73,6 +73,7 @@ V1 entrega la idea sin estilo, personaje ni recursos visuales. V2 decide la form
 4. `registrar.py planificar AHORA aptitud.json RUTAS` reparte solo entre los estilos que mejor cuentan cada idea (hasta 2 puntos menos que el mejor), y ahí pesan el cupo semanal, el día preferido, el nivel de diversidad audiovisual y los experimentos. Escribir lo que diga. Alterna los personajes; `"personaje":"Sin personaje"` se pide solo si la pieza se entiende mejor así y el estilo lo permite.
 5. Cargar la guía del estilo asignado: `modulos/<clave>/GUIA.md`. Trae su formato de plan, sus componentes y su control de calidad.
 - Si al escribir las escenas se ve que el estilo no la cuenta bien: volver a planificar con `"reasignar":true` y `"sirve":false` en ese estilo. No pide otra aprobación. No se deforma la idea.
+- Un estilo con menos de 5 de 10 no representa la idea: `planificar` lo descarta. Calificar también si respeta la identidad de la marca, no solo si se puede hacer.
 - Si ningún estilo sirve, o si solo se puede contar cambiando el mensaje: Reautorizar.
 - Las notas visuales de la ficha (columna Advertencias) son sugerencias. Lo que sí obliga: los avisos sobre el contenido, como «no decir que la entrada es libre» o «aclarar que es un cálculo».
 - Un estilo nuevo es una carpeta en `modulos/` con `modulo.json` y `GUIA.md`, más una fila en la pestaña Estilos. No se toca V1. Entra como Experimento y solo se usa con su muestra en 🟢 en Laboratorio.
@@ -82,7 +83,10 @@ Ver `ejemplo_plan.json`. En los ejemplos, P1 y P2 son los personajes y CLIENTE e
 - `avatar`: {{personajes_claves}}. Uno por video. {{cliente}} solo habla en una frase con `"quien":"{{cliente_clave}}"` y dice la objeción.
 - `en`: la palabra que dispara un elemento, tal como se ve. `f7:precios` la busca en la frase 7. `precios#2` es la segunda vez. `mas` suma o resta segundos. `son`: pop, notification, typing o click.
 - `portada`: ver la guía del estilo.
-- No regañar al cliente ideal. Tuteo cercano, sin tecnicismos. El hook aprobado va en las primeras tres frases.
+- `accion`: la misma «Acción del CTA» de la idea: seguir, like, guardar, compartir, comentar, visitar, escribir, agendar o comprar.
+- Si la marca no usa personajes, `avatar` es `narrador`: habla una voz y nadie aparece en pantalla.
+- Los ejemplos del paquete enseñan la mecánica, no el tema. No copiar sus temas ni sus aplicaciones.
+- No regañar al cliente ideal. Tono de la marca: {{tono}} El hook aprobado va en las primeras tres frases.
 - Lo demás (frases, escenas, componentes) está en `modulos/<clave>/GUIA.md`.
 
 ## Mejora progresiva

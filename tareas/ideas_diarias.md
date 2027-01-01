@@ -14,21 +14,22 @@ PASO 0. PREPARACIÓN
 2. Descarga agente_ideas.zip de Drive, ID {{zip_ideas}}. Su sha256 debe ser {{sha_ideas}}; si no coincide, no lo ejecutes y dilo. Descomprímelo en una carpeta vacía y lee GUIA_IDEAS.md completo: es tu procedimiento. Las respuestas cortas de las hojas que no queden en archivo guárdalas tú en un .json, completas y sin cambiar nada.
 3. Actualiza las variables como dice la guía.
 4. ideas.py memoria. Aplica tus niveles de control desde la investigación.
-5. Cuenta las ideas con fecha de hoy en su ID, sin contar las P. Si ya están todas, termina. Si hay algunas, completa las que faltan.
-6. ideas.py huecos: las fechas vacías de los próximos 14 días van primero.
+5. Si hoy ya hubo una corrida de ideas y no hay fechas vacías, termina.
+6. ideas.py huecos: las fechas vacías de los próximos 14 días van primero. «crear_como_maximo» es el tope de hoy: si es 0, termina y dilo.
+7. ideas.py mezcla: lo que hay en el ciclo y lo que se pidió.
 
 PASO 1. INVESTIGADOR
-Entre 6 y 10 búsquedas variadas con la fecha actual sobre «Agente 1: qué investiga». Mira las fechas comerciales de las próximas 6 semanas. Abre la página de origen para verificar cifra, fecha, alcance y límites. Tope: 30 llamadas web. Si hay poco material bueno, agrega menos ideas.
+Entre 6 y 10 búsquedas con la fecha actual, partiendo de las preguntas del cliente ideal como dice «Investigar» en GUIA_IDEAS.md: su vida, su decisión, el calendario, el oficio y lo reciente. El tema no tiene que ser de tecnología. Abre la página de origen para verificar cifra, fecha, alcance y límites. Tope: 30 llamadas web. Si hay poco material bueno, agrega menos ideas.
 
 PASO 2. GENERADOR
-Trabaja solo con hallazgos verificados o dolores documentados en Variables. Crea ideas completas con lo que pide GUIA_IDEAS.md. Con fecha: 85 puntos o más y vigentes ese día. Los temas sensibles (impuestos, leyes, personas reales, marcas de terceros, denuncias) van solo si valen la pena y señalados en Advertencias. Antes de guardar: ¿sigue siendo buena sin imaginar ninguna imagen?, ¿la entiende un niño de 10 años?, ¿la cifra coincide con la fuente?, ¿respeta los prohibidos?, ¿hay un solo CTA, literal en el caption?
+Trabaja con hallazgos verificados o con situaciones, dolores y deseos de la pestaña Público. Crea el doble de las que vas a guardar, califícalas aparte con ideas.py puntuar y guarda las mejores. Crea ideas completas con lo que pide GUIA_IDEAS.md. Con fecha: {{puntaje_minimo}} puntos o más y vigentes ese día. Los temas sensibles (impuestos, leyes, personas reales, marcas de terceros, denuncias) van solo si valen la pena y señalados en Advertencias. Antes de guardar: ¿sigue siendo buena sin imaginar ninguna imagen?, ¿la entiende un niño de 10 años?, ¿la cifra coincide con la fuente?, ¿respeta los prohibidos?, ¿hay un solo CTA, literal en el caption?
 
 PASO 3. GUARDAR
 Sigue «Órdenes, en su orden» de GUIA_IDEAS.md. Clave del candado: ideas- más fecha, hora y 4 letras. Si está ocupado, espera 10 minutos y prueba hasta 4 veces; si sigue ocupado, termina sin escribir y muestra las ideas en el mensaje.
 - Investigación (A:K), en la primera fila vacía, con ID INV-AAAAMMDD-01.
-- Ideas con ideas.py proponer. Si dice ALTO, corrige la idea; no escribas a mano.
+- Ideas con ideas.py proponer. Si dice ALTO, corrige la idea; no escribas a mano. Los avisos creativos se leen y se decide: no empeores una buena idea para quitar un aviso.
 - Vuelve a leer lo agregado. Si algo falló, corrige solo tus filas de hoy.
-- Corridas (A:E), con el Código de Parámetros que aplicaste. Suelta el candado siempre.
+- Corridas (A:E), con la mezcla lograda frente a la pedida, qué se buscó si faltó actualidad y el Código de Parámetros que aplicaste. Suelta el candado siempre.
 
 CIERRE
 Máximo 10 líneas: cuántas ideas, fecha, hook y puntaje de cada una, qué fechas de los próximos 5 días siguen sin aprobar y el enlace https://docs.google.com/spreadsheets/d/{{id_base}}/edit. Si no pudiste escribir, dilo con el error y muestra las ideas.

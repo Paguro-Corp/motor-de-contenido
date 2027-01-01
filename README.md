@@ -42,12 +42,21 @@ No tienes que programar. Sí tienes que crear unas cuentas, pegar unas claves y 
 
 Un plan de Claude con tareas programadas y conectores, Google Drive y Sheets, ElevenLabs para las voces, Magnific para las fotos, y Supabase y Meta para publicar. Detalle y costos en [docs/CONEXIONES.md](docs/CONEXIONES.md).
 
+## Qué decide y qué no
+
+- **La idea manda.** Un agente piensa qué decir sin saber cómo se verá. Otro le busca la forma cuando ya la aprobaste.
+- **Lo obligatorio detiene; lo creativo avisa.** Una idea vencida no pasa. Una idea distinta, sí.
+- **Cada marca pone sus reglas:** público, acciones, pesos, objetivos, estilos y personajes, o ninguno.
+
+Novedades de la 1.1: [CAMBIOS.md](CAMBIOS.md).
+
 ## Qué no hace todavía
 
 - Publica solo en Instagram, y solo Imagen y Reel. En `redes` puedes anotar otras, pero no se envían.
 - Las métricas de Instagram se anotan a mano en la pestaña Métricas.
 - No incluye guías interactivas, ManyChat ni un panel web.
-- Está escrito en español y revisa las voces en español.
+- Está probado en español. Otro idioma es experimental.
+- Trae tres estilos animados. Una marca que necesite fotografía o espacios reales debe sumar el suyo: [docs/FORMATOS.md](docs/FORMATOS.md).
 
 ## Licencias
 

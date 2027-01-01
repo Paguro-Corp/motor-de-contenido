@@ -199,11 +199,11 @@ const EditorVideo = ({ e, a }) => (
   <Tarjeta y={240} h={680} op={a.opacity} dy={a.y} fondo="#16181D"><Editor t0={e.t0} tFin={e.t1} clips={e.clips} tCorte={e.corte.t} tSubs={e.subtitulos.t} tListo={e.listo.t} sub={e.sub} sello={e.sello} /></Tarjeta>
 );
 
-// cierre según el objetivo: {accion: "seguir" | "like" | "compartir" | "guardar" | "comentar", t, palabra?, texto}
+// cierre según el objetivo: {accion: "seguir" | "like" | "compartir" | "guardar" | "comentar" | "escribir" | "visitar" | "agendar" | "comprar", t, palabra?, texto}
 const Cierre = ({ e, a }) => {
   const t = useT();
   const hecho = t >= e.t + 0.45;
-  const boton = { seguir: ["Seguir", "Siguiendo ✓"], like: ["♡ Me gusta", "♥ Me gusta"], compartir: ["➤ Compartir", "➤ Enviado"], guardar: ["Guardar", "Guardado ✓"] }[e.accion];
+  const boton = { seguir: ["Seguir", "Siguiendo ✓"], like: ["♡ Me gusta", "♥ Me gusta"], compartir: ["➤ Compartir", "➤ Enviado"], guardar: ["Guardar", "Guardado ✓"], escribir: ["Escribir", "Mensaje enviado ✓"], visitar: ["Visitar", "Abriendo…"], agendar: ["Agendar", "Agendado ✓"], comprar: ["Comprar", "En tu carrito ✓"] }[e.accion];
   return (
     <div style={{ opacity: a.opacity }}>
       <Img src={staticFile("logo_dark.webp")} style={{ position: "absolute", left: 390, top: 215, width: 300 }} />

@@ -38,10 +38,11 @@ Si tienes manual de marca, sitio web o documentos, adjúntalos.
 
 ```text
 Paso 3: hazme la entrevista de marca. Lee primero lo que te adjunté y pregúntame solo lo que falte.
-Si dudo, propón tú una opción. Al final muéstrame la tabla completa para aprobarla.
+Si dudo, propón tú una opción. Incluye mi público, qué le puedo pedir a la gente, mis objetivos y si uso personajes.
+Al final muéstrame la tabla completa para aprobarla.
 ```
 
-✅ Listo cuando apruebes la tabla. Qué significa cada dato: [docs/VARIABLES.md](docs/VARIABLES.md).
+✅ Listo cuando apruebes la tabla. Qué significa cada dato: [docs/VARIABLES.md](docs/VARIABLES.md). Cómo se deciden las ideas: [docs/EDITORIAL.md](docs/EDITORIAL.md).
 
 ## Paso 4. Crear las carpetas y las hojas
 
@@ -61,13 +62,13 @@ Paso 5: revisa mi carpeta 01_Identidad y dime qué falta. Si no tengo personajes
 dime cuántos créditos cuesta crearlos y espera mi sí. Ayúdame también a escoger las voces.
 ```
 
-✅ Listo cuando estén los gestos de cada personaje, las voces y el logo en claro y oscuro. ¿Sin personajes todavía? Di «usa la identidad de ejemplo» y sigue: sirve para ensayar, no para publicar.
+✅ Listo cuando estén los gestos de cada personaje, las voces y el logo en claro y oscuro. ¿Tu marca no usa personajes? Basta el logo y una voz. ¿Todavía no los tienes? Di «usa la identidad de ejemplo» y sigue: sirve para ensayar, no para publicar.
 
 ## Paso 6. Armar tu versión
 
 ```text
 Paso 6: construye los paquetes de mi marca, haz un ensayo sin gastar y muéstrame las imágenes.
-Cuando me gusten, súbelos a 04_Paquetes y dame el archivo instrucciones_del_proyecto.md.
+Dime también qué estilos respetan mi marca y cuáles no. Cuando me gusten, súbelos a 04_Paquetes y dame el archivo instrucciones_del_proyecto.md.
 ```
 
 **Ahora tú:** abre tu proyecto en Claude, busca las **instrucciones del proyecto** y pega ahí todo el texto de ese archivo. Es el system prompt de tu marca: con él, cualquier chat del proyecto sabe qué hacer.
@@ -120,6 +121,10 @@ Sigue la instalación donde quedamos. Mira el Paso actual en Estado del proyecto
 ## Para montar otra marca
 
 Repite todo en **otro proyecto de Claude**. Cada marca tiene sus hojas, sus carpetas, sus tareas, su Supabase y su cuenta. Nada se comparte, salvo este repositorio.
+
+## ¿Vienes de la 1.0?
+
+Lee [docs/ACTUALIZAR.md](docs/ACTUALIZAR.md). Nada se actualiza solo.
 
 ## Con Claude Code
 

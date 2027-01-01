@@ -1,37 +1,41 @@
 #!/usr/bin/env python3
-"""Brechas de la 1.0 que la 1.1 debe cerrar. No es parte de la regresión: mientras digan PENDIENTE, la función no existe.
-No se conecta a nada y no gasta. python3 pruebas/brechas_v1_1.py"""
-import json,os,re,subprocess,sys,tempfile,types,zipfile,hashlib
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));T=tempfile.mkdtemp();pend=0
-def ver(t,ok,nota=''):
-    global pend
-    pend+=not ok;print('CERRADA  ' if ok else 'PENDIENTE',t,('| '+nota) if nota else '')
-def construir(cambios,n):
-    m=json.load(open(R+'/marca/marca.ejemplo.json',encoding='utf-8'));m.update(cambios);f=f'{T}/{n}.json';json.dump(m,open(f,'w',encoding='utf-8'),ensure_ascii=False)
-    r=subprocess.run([sys.executable,R+'/herramientas/construir.py',f,'--salida',f'{T}/{n}'],capture_output=True,text=True);assert r.returncode==0,r.stdout
-    return f'{T}/{n}/paquetes/'
-h=lambda f:hashlib.sha256(open(f,'rb').read()).hexdigest()
-a=construir({},'a');b=construir({'color_principal':'#004488','fuente_titulos':'Poppins','visual_imagenes':'Otra cosa','personaje_1_voz':'OTRA_VOZ'},'b')
-ver('Cambiar colores, fuentes, fotos y voces no cambia ni un byte del paquete de ideas',h(a+'agente_ideas.zip')==h(b+'agente_ideas.zip'));assert h(a+'motor.zip')!=h(b+'motor.zip')
-I,V=T+'/i',T+'/v';zipfile.ZipFile(a+'agente_ideas.zip').extractall(I);zipfile.ZipFile(a+'motor.zip').extractall(V)
-s=open(R+'/pruebas/ideas.py',encoding='utf-8').read();s=re.sub(r"(?m)^(ver\(|for c in V|o=prop|f=next|h=hojas\(\);h|o=corre|print\(f).*$",'',s);open(I+'/base.py','w',encoding='utf-8').write(s)
-CASOS=[('una idea con fecha y 10 puntos de 100',{'Puntaje':'10'}),('una idea con la vigencia vencida',{'Vigencia':'2024-01-01'}),('un enlace que no es un enlace',{'Enlace':'no se'}),('un perfil de cliente que no existe',{'Perfil del ICP':'Marcianos'}),('un objetivo que no está en Listas',{'Objetivo de campaña':'Otra cosa'}),('una palabra prohibida en el hook',{'Hook principal':'Dinero fácil garantizado','Dato clave':''}),('un CTA de venta con intención comercial 2 de 10',{'CTA':'Compra ya','Caption':'Compra ya. Fuente: DANE.'}),('un hallazgo de investigación que no existe',{'ID investigación':'INV-20990101-01'}),('una idea que pide cómo verse en el contexto',{'Contexto':'Hacerlo con el personaje Luz en dibujos animados'})]
-open(I+'/sonda.py','w',encoding='utf-8').write("import json,sys\nfrom base import *\nr=[]\nfor t,x in json.load(open(sys.argv[1],encoding='utf-8')): r.append([t,isinstance(prop(nueva(**x)),dict)])\nz=[nueva(**{'ID':f'IDEA-20261229-{40+k}','Hook principal':f'De 100 ventas, caso {k}','Fecha de publicación':f'2027-01-{6+k:02d}','Territorio':'A'}) for k in range(5)]\njson.dump(z,open('/tmp/_i.json','w'));r.append(['cinco ideas del mismo tema en una corrida',isinstance(corre(hojas(),'proponer',T,'/tmp/_i.json'),dict)])\nprint('@@'+json.dumps([isinstance(prop(nueva()),dict),r]))\n")
-json.dump(CASOS,open(T+'/c.json','w',encoding='utf-8'),ensure_ascii=False)
-q=subprocess.run([sys.executable,'sonda.py',T+'/c.json'],cwd=I,capture_output=True,text=True);assert '@@' in q.stdout,q.stderr
-normal,r=json.loads(q.stdout.split('@@')[1]);assert normal,'La idea correcta debe entrar'
-for t,entra in r: ver('Se devuelve '+t,not entra)
-g=open(I+'/GUIA_IDEAS.md',encoding='utf-8').read()+open(I+'/ideas.py',encoding='utf-8').read()
-ver('El código mide la mezcla de actualidad y contenido atemporal','atemporal' in g.lower())
-open(V+'/sonda.py','w',encoding='utf-8').write("""import json,sys
-import registrar as X
+"""Los 21 puntos del diagnóstico de la 1.0, sobre las hojas plantilla. CERRADA: resuelta. AVISO: se decidió que oriente y no detenga. No se conecta a nada y no gasta."""
+import hashlib,json,os,subprocess,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from hojas import *
+pend=0;k=0;A='2027-01-04T09:00'
+def ver(t,ok,tipo='CERRADA'):
+    global pend,k
+    k+=1;pend+=not ok;print(f'{k:2d}',(tipo if ok else 'PENDIENTE').ljust(9),t)
+a=Marca();b=Marca(color_principal='#004488',fuente_titulos='Poppins',visual_imagenes='Otra cosa',personaje_1_voz='OTRA',personaje_1='Teo',personaje_2='',duracion_max='50');h=lambda m:hashlib.sha256(open(m.T+'/e/paquetes/agente_ideas.zip','rb').read()).hexdigest()
+ver('Cambiar colores, fuentes, fotos, voces, personajes y duración no cambia ni un byte del paquete de ideas',h(a)==h(b))
+a.H['Investigación'][1][:3]=['INV-20270104-01','2027-01-04','2027-01-02']
+pr=lambda m=a,**x:m.corre('i','ideas.py','proponer',A,m.ideas([idea(**x)]))
+assert isinstance(pr(),dict),pr()
+F={'Fecha de publicación':'2027-01-06'};alto=lambda o,t:'ALTO' in str(o) and t in str(o)
+bajas=dict.fromkeys(NOTAS,1)
+ver('Se devuelve una idea con fecha y 10 puntos de 100',alto(pr(Notas=bajas,**F),'10 puntos'))
+ver('Se devuelve una idea con la vigencia vencida',alto(pr(Vigencia='2027-01-05',**F),'vigencia'))
+ver('Se devuelve un enlace que no es un enlace',alto(pr(Enlace='no se'),'dirección web'))
+ver('Se devuelve un perfil de cliente que no existe',alto(pr(**{'Perfil del ICP':'Marcianos'}),'no existe'))
+ver('Se devuelve un objetivo que no está en Listas',alto(pr(**{'Objetivo de campaña':'Otra cosa'}),'Listas'))
+ver('Se devuelve una palabra prohibida en el hook',alto(pr(**{'Hook principal':'Dinero fácil garantizado'}),'prohibidas'))
+v=Marca();v.pone('CTA','comprar',6,'Sí');v.pone('CTA','comprar',5,'https://tienda.example.com');v.pone('Parámetros','Intención comercial',1,2)
+c=dict(CTA='Cómpralo en la tienda',Caption='Cómpralo en la tienda')
+ver('Se devuelve un CTA de venta con intención comercial 2 de 10',alto(pr(v,**c),'intención comercial'))
+ver('Se devuelve un hallazgo de investigación que no existe',alto(pr(**{'ID investigación':'INV-20990101-01'}),'Investigación'))
+ver('Se devuelve una idea que pide cómo verse',alto(pr(Contexto='Contarlo con un personaje en dibujos animados'),'producción'))
+o=a.corre('i','ideas.py','proponer',A,a.ideas([idea(n,**{'Fecha de publicación':f'2027-01-{5+n:02d}'}) for n in range(1,6)]))
+ver('Cinco ideas del mismo tema entran con aviso: la variedad es un criterio creativo',isinstance(o,dict) and any('comparten tema' in z for z in o['mezcla']['avisos']),'AVISO')
+ver('El código mide la mezcla de actualidad, estacional y evergreen',isinstance(o,dict) and o['mezcla']['por_origen']=={'Evergreen':5} and o['mezcla']['actualidad']['meta']==4)
+open(a.T+'/m/sonda.py','w',encoding='utf-8').write("""import json,registrar as X
 p=json.load(open('ejemplo_plan.json',encoding='utf-8'));o=[]
-for cta,ac in(('Síguenos','seguir'),('Dale like','like'),('Guárdalo para mañana','guardar'),('Mándaselo a un amigo','compartir'),('Cuéntanos en los comentarios','comentar'),('Escríbenos por WhatsApp','whatsapp'),('Compra en la tienda','comprar')):
-    q={**p,'accion':ac};f={**{c:'' for c in list(X.PLAN)+list(X.CONGELA)+['Estilo','Personaje']},'CTA':cta,'Estilo':p.get('estilo',X.V31)};o.append([cta,'cambió la acción del CTA' not in X.cambios(q,f)])
-print('@@'+json.dumps(o))
-""")
-q=subprocess.run([sys.executable,'sonda.py'],cwd=V,capture_output=True,text=True);assert '@@' in q.stdout,q.stderr
-for c,ok in json.loads(q.stdout.split('@@')[1]): ver(f'Producción respeta el CTA «{c}»',ok)
-t=open(V+'/motor.py',encoding='utf-8').read()
-ver('El idioma sale de Variables',"language='es'" not in t);ver('La duración sale de Variables o del formato','26<=dur<=62' not in t)
-print(pend,'pendientes')
+for cta,ac in(('Síguenos','seguir'),('Dale like','like'),('Guárdalo para mañana','guardar'),('Mándaselo a un amigo','compartir'),('Cuéntanos en los comentarios','comentar'),('Escríbenos por WhatsApp','escribir'),('Compra en la tienda','comprar')):
+    m=lambda z:[q for q in X.cambios({**p,'accion':z},{**{c:'' for c in list(X.PLAN)+['Estilo','Personaje']},'CTA':cta,'Estilo':p.get('estilo',X.V31)}) if 'CTA' in q]
+    o.append([cta,not m(ac) and bool(m('seguir' if ac!='seguir' else 'like'))])
+print('@@'+json.dumps(o))""")
+q=subprocess.run([sys.executable,'sonda.py'],cwd=a.T+'/m',capture_output=True,text=True);assert '@@' in q.stdout,q.stderr
+for c,ok in json.loads(q.stdout.split('@@')[1]): ver(f'Producción respeta el CTA «{c}» y detecta si se cambia',ok)
+e=Marca(idioma='en',duracion_min='15',duracion_max='40');q=subprocess.run([sys.executable,'-c','import motor as X;print(X.M.idioma,X.DMIN,X.DMAX)'],cwd=e.T+'/m',capture_output=True,text=True).stdout.split()
+ver('El idioma sale de Variables',q[:1]==['en'] and "language='es'" not in open(e.T+'/m/motor.py').read());ver('La duración sale de Variables',q[1:]==['15','40'])
+print(f'{k-pend} de {k}');sys.exit(bool(pend))

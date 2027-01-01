@@ -20,7 +20,7 @@ Comprueba qué conectores hay: Google Drive, Google Sheets, ElevenLabs y Magnifi
 `pip install --break-system-packages -r requirements.txt` y `python3 pruebas/correr.py` en la copia. Debe decir TODO BIEN. Si falla, no sigas.
 
 ## 3. Entrevista de marca
-Parte de `marca/marca.ejemplo.json` y guarda la copia como `marca.json` en la carpeta de trabajo, no en el repositorio. Si la persona tiene sitio web, manual de marca o documentos, léelos primero y muéstrale lo que entendiste para que corrija. Pregunta solo lo que falte, en bloques cortos: marca y oferta; cliente ideal y qué le duele; objetivo; tono y prohibidos; colores, fuentes y referencias; personajes; cuenta, hora y quién aprueba. Propón un valor cuando dude y dilo. El detalle de cada variable está en `docs/VARIABLES.md`.
+Parte de `marca/marca.ejemplo.json` y guarda la copia como `marca.json` en la carpeta de trabajo, no en el repositorio. Si la persona tiene sitio web, manual de marca o documentos, léelos primero y muéstrale lo que entendiste para que corrija. Pregunta solo lo que falte, en bloques cortos: marca y oferta; cliente ideal y qué le duele; objetivo; tono y prohibidos; colores, fuentes y referencias; personajes; cuenta, hora y quién aprueba. Después llena con ella Público (una columna por perfil), CTA (qué acciones se activan y con qué enlace o número), Puntaje (pesos por objetivo) y Parámetros. Explica `docs/EDITORIAL.md` en palabras simples. Pregunta si la marca usa personajes: puede no usarlos, y entonces solo hace falta `voz_narrador`. Propón un valor cuando dude y dilo. El detalle de cada variable está en `docs/VARIABLES.md`.
 Muestra la tabla final y espera su visto bueno.
 
 ## 4. Carpeta y hojas
@@ -30,11 +30,11 @@ En Drive, con el conector:
 3. Poner los 5 ID (id_base, id_calendario, id_carpeta_principal, id_carpeta_produccion, id_carpeta_publicaciones) en `marca.json`.
 4. Escribir la columna Valor de Variables con los de `marca.json`, clave por clave, y releer. Vacío donde no haya valor: nunca dejar el dato de relleno.
 5. En el Calendario: «Próximo Content ID» en `<PREFIJO>-0001`; en Listas, la cuenta de Instagram en «Cuenta autorizada». La conexión sigue en «Sin conectar».
-6. Ajustar en Listas de la Base los territorios y servicios a los dolores y ofertas de la marca.
+6. Ajustar Listas (territorios, servicios y cómo se puntúa cada objetivo), Público, CTA, Puntaje, Parámetros y Estilos. Pausar en Estilos los que no respeten la identidad de la marca. Si no queda ninguno, decirlo: no adaptar la marca al estilo.
 7. Proteger con `addProtectedRange` la pestaña Variables, 'Aprobar semana' y la columna Estado de Ideas (AF), con los correos de quienes aprueban en `editors.users`. Leer antes los sheetId. Recordar que el dueño de la hoja siempre puede editar.
 
 ## 5. Identidad y voces
-Sigue `docs/IDENTIDAD.md`. Necesitas por personaje los stickers por gesto y el voice_id de ElevenLabs, más `logo` y `logo_dark`. Si no hay personajes, propón crearlos con Magnific: di antes cuántos créditos cuesta y espera el sí. No imites personajes famosos ni la cara o la voz de una persona real sin su permiso. Mientras tanto se puede seguir con la identidad de ejemplo, solo para ensayar.
+Sigue `docs/IDENTIDAD.md`. Si la marca no usa personajes, basta `logo`, `logo_dark` y la voz que narra. Si los usa, necesitas por personaje los stickers por gesto y el voice_id de ElevenLabs, más `logo` y `logo_dark`. Si no hay personajes, propón crearlos con Magnific: di antes cuántos créditos cuesta y espera el sí. No imites personajes famosos ni la cara o la voz de una persona real sin su permiso. Mientras tanto se puede seguir con la identidad de ejemplo, solo para ensayar.
 
 ## 6. Construir y subir
 1. `python3 herramientas/construir.py marca.json --identidad CARPETA`.

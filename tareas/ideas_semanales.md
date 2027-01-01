@@ -14,7 +14,7 @@ PARTE 2. APRENDER
 Con ideas.py memoria revisa comentarios, rechazos, resultados y lo que el analista dejó para V1. Si no hay métricas, dilo. Propón como máximo una mejora por semana, sobre las ideas. Un cambio de identidad, presupuesto, ritmo o reglas se pregunta.
 
 PARTE 3. COMPLETAR
-ideas.py huecos da las fechas vacías. Para cada una, investiga y crea una idea siguiendo GUIA_IDEAS.md: 85 puntos o más, vigente en su fecha, sin repetir. Abre hoy la fuente de cada cifra. Máximo 40 llamadas web y no más de 2 ideas del mismo tema. Guarda como dice «Órdenes, en su orden». Si el candado está ocupado, espera 10 minutos y prueba hasta 6 veces.
+ideas.py huecos da las fechas vacías. Para cada una, investiga, crea al menos dos candidatas, califícalas con ideas.py puntuar y guarda la mejor, siguiendo GUIA_IDEAS.md: {{puntaje_minimo}} puntos o más, vigente en su fecha, sin repetir. Abre hoy la fuente de cada cifra. Máximo 40 llamadas web y mira los avisos de variedad. Guarda como dice «Órdenes, en su orden». Si el candado está ocupado, espera 10 minutos y prueba hasta 6 veces.
 
 PARTE 4. AVISAR
 Un solo PushNotification: «Tus ideas de la semana están listas», con cuántas esperan color, las fechas más urgentes y https://docs.google.com/spreadsheets/d/{{id_base}}/edit. Mensaje final: tabla con fecha, hook, mensaje, dato con fuente, CTA y estado, y las advertencias.

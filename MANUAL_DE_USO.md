@@ -41,6 +41,7 @@ Abre un chat en el proyecto de tu marca y escribe:
 | `Produce IDEA-20270105-02` | Hace ese video ya, si está en 🟢 |
 | `Reproduce DEMO-0007: la voz va muy rápido` | Lo corrige, sin pagar otra vez lo que sirve |
 | `Ajusta: menos humor en los hooks` | Lo aplica desde la próxima corrida |
+| `Mezcla` | Te dice cuánta actualidad y qué temas hay en las próximas fechas |
 | `Estado` | Te dice cómo va todo |
 | `Créditos` | Te dice cuánto has gastado |
 
@@ -52,6 +53,19 @@ Pestaña **Variables**, columna **Valor**.
 - **Pídeselo a Claude:** nombre, cuenta, quién aprueba, personajes, logo, zona horaria. Hay que volver a armar los archivos. Escribe: «Cambié el personaje 2 en Variables. Reconstruye y actualiza lo que haga falta».
 
 No cambies el **prefijo**: numera todas tus piezas.
+
+## Dirigir las ideas
+
+| Quieres | Cambia |
+|---|---|
+| Más o menos noticias | **Parámetros**, Actualidad |
+| Que venda más, o menos | **Parámetros**, Intención comercial, y las acciones activas en **CTA** |
+| Que hable más sencillo | **Parámetros**, Complejidad del lenguaje |
+| Que entienda mejor a tu cliente | **Público**: escribe sus dolores y deseos con sus palabras |
+| Que premie otra cosa al calificar | **Puntaje**. Los pesos de cada objetivo suman 100 |
+| Que no toque un tema | **Variables**, Temas excluidos |
+
+El puntaje sirve para comparar ideas: 80 o más es excelente, 65 buena, 50 regular. **No promete resultados.** Detalle en [docs/EDITORIAL.md](docs/EDITORIAL.md).
 
 ## El dinero
 

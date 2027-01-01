@@ -7,6 +7,7 @@ DIAS=['lunes','martes','miercoles','jueves','viernes','sabado','domingo']
 HABITUAL={'Stickers hablando':(2,'lunes, jueves'),'Kurzgesagt':(3,'martes, viernes, domingo'),'Vox':(2,'miercoles, sabado')}
 PERSONAJES=tuple(M.personajes) or ('Sin personaje',)
 CERCA=2   # la distribución y los días solo escogen entre estilos que cuentan la idea casi igual de bien: hasta 2 puntos menos que el mejor
+MINIMO=5  # por debajo de esto el estilo no representa la idea: es mejor no producirla que deformarla
 class NoCabe(Exception): pass
 def dia(d): return DIAS[datetime.strptime(d,'%Y-%m-%d').weekday()]
 def distribucion(filas,mods,laboratorio,llano):
@@ -24,6 +25,7 @@ def distribucion(filas,mods,laboratorio,llano):
 def sirve(m,a,f):
     """Requisitos objetivos del módulo, además del juicio de V2."""
     if not a.get('sirve'): return a.get('motivo') or 'V2 dice que no cuenta bien la idea'
+    if isinstance(a.get('puntaje'),(int,float)) and 1<=a['puntaje']<MINIMO: return f"solo llega a {a['puntaje']} de 10"
     if 'cifra' in m['pide'] and not re.search(r'\d',str(f['Dato aprobado'])+str(f['Hook'])): return 'el estilo pide una cifra y la idea no la tiene'
     if 'fuente' in m['pide'] and not str(f['Fuente']).strip(): return 'el estilo pide una fuente y la idea no la tiene'
     return ''

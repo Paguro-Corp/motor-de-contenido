@@ -18,7 +18,7 @@ R=os.path.dirname(os.path.abspath(__file__)); S=R+'/salida/'; sr=48000; VEL=1.1
 sys.path.insert(0,R)
 import modulos
 from marca import M,clave
-VOZ=M.voces;PRESENTA=[clave(q) for q in M.personajes];CLIENTE=clave(M.cliente)
+VOZ=M.voces;PRESENTA=[clave(q) for q in M.personajes] or ['narrador'];CLIENTE=clave(M.cliente);DMIN,DMAX=M.num('duracion_min'),M.num('duracion_max')
 def gestos(k): return {os.path.basename(f)[len(k)+1:-5] for f in glob.glob(f'{R}/public/stickers/{k}_*.webp')}
 GESTOS={k:gestos(k) for k in PRESENTA}
 MOD=modulos.todos();BASE='Stickers hablando'
@@ -63,7 +63,7 @@ def revisar_plan(p):
         if quien(p,f) not in (CLIENTE,p['avatar']): mal.append(f'f{i}: solo habla el avatar o {CLIENTE}')
         if fam(p)=='escenas' and f.get('gesto') not in GESTOS.get(p['avatar'],()): mal.append(f"f{i}: gesto {f.get('gesto')} no existe para {p['avatar']}")
     if fam(p)!='escenas':
-        for k in('accion','fuente','cta','caption','portada','pantalla'):
+        for k in('accion','cta','caption','portada','pantalla')+(('fuente',) if mod(p)['fuente_en_caption'] else ()):
             if not p.get(k): mal.append(f'falta «{k}»')
         a=R+'/'+mod(p)['pieza']
         if not os.path.exists(a): mal.append(f'falta {a}')
@@ -206,12 +206,12 @@ def tiempos(p,fr,dur):
         for i,e in enumerate(esc): e['t1']=esc[i+1]['t0'] if i+1<len(esc) else dur
         V=dict(pop=.26,notification=.26,typing=.2,whoosh=.26,click=.45,papel=.34,golpe=.42,marcador=.36);sf=[dict(f=x['f'],t=max(0,round(T(x['en'])+x.get('mas',0),3)),vol=x.get('vol',V[x['f']]),dur=1.0) for x in p.get('sfx',[])]
         if mod(p)['transicion']: sf+=[dict(f=mod(p)['transicion'],t=round(e['t0']-.25,3),vol=.26,dur=.6) for e in esc[1:]]
-        po=p['portada'];guardar(R+'/src/data/reel.json',dict(id=p['id'],estilo=est(p),avatar=p['avatar'],clave=[norma(c) for c in p.get('clave',[])],escenas=esc,portada={**po,'t':round(T(po['en'])+po.get('mas',0),2)},fuente=p['fuente'],duracion=dur,sfx=sorted(sf,key=lambda x:x['t'])))
+        po=p['portada'];guardar(R+'/src/data/reel.json',dict(id=p['id'],estilo=est(p),avatar=p['avatar'],clave=[norma(c) for c in p.get('clave',[])],escenas=esc,portada={**po,'t':round(T(po['en'])+po.get('mas',0),2)},fuente=p.get('fuente',''),duracion=dur,sfx=sorted(sf,key=lambda x:x['t'])))
         if fam(p)=='cuadros3d': guardar(R+'/vox/tiempos.json',dict(caps=caps,escenas=esc,dur=dur));shutil.rmtree(R+'/vox/f',ignore_errors=True)
         sonido(dur,sum(map(ord,p['id'])));av=[]
         for e in esc:
             if e['t1']-e['t0']>7.5: av.append(f"la escena {e['tipo']} dura {e['t1']-e['t0']:.1f} s: que cambie algo dentro o partirla")
-        if not 26<=dur<=62: av.append(f'dura {dur} s; debe estar entre 26 y 62')
+        if not DMIN<=dur<=DMAX: av.append(f'dura {dur} s; debe estar entre {DMIN} y {DMAX}')
         print(f'Listo: {dur} s, {len(esc)} escenas:',', '.join(f"{e['tipo']} {e['t0']:.1f} a {e['t1']:.1f}" for e in esc));[print('AVISO',a) for a in av] or print('Sin avisos.');return
     esc=[]
     for e in p['escenas']:
@@ -242,7 +242,7 @@ def tiempos(p,fr,dur):
       golpes=[e['enfasis'] for e in esc if 'enfasis' in e],fondos=[dict(tipo='cuadricula',t0=0,t1=esc[1]['t0']),dict(tipo='navy',t0=esc[1]['t0'],t1=esc[-1]['t0']),dict(tipo='cuadricula',t0=esc[-1]['t0'],t1=dur)],
       duracion=dur,volumenMusica=1.0,sfx=sf,prueba=bool(p.get('prueba'))))
     sonido(dur,sum(map(ord,p['id'])))
-    if not 26<=dur<=62: av.append(f'dura {dur} s; debe estar entre 26 y 62')
+    if not DMIN<=dur<=DMAX: av.append(f'dura {dur} s; debe estar entre {DMIN} y {DMAX}')
     print(f'Listo: {dur} s, {len(esc)} escenas.'); [print('AVISO',a) for a in av] or print('Sin avisos.')
 
 def sonido(dur,seed):
@@ -364,7 +364,7 @@ def medir():
         s+=x['text']
         if x['pageBreakAfter']: ln.append(s.strip());s=''
     Q=[('Tamaño',f"{v['width']}x{v['height']}",(v['width'],v['height'])==(1080,1920)),('Fotogramas por segundo',v['r_frame_rate'],v['r_frame_rate']=='30/1'),('Formato de color',v['pix_fmt'],v['pix_fmt']=='yuv420p'),('Audio',a['codec_name'],a['codec_name']=='aac'),
-     ('Duración s',round(d,2),26<=d<=62),('Volumen LUFS',L,abs(L+14)<=.6),('Pico dBFS',pk,pk<-.5),('Música bajo la voz dB',round(voz-mus,1),11<=voz-mus<=13),('Peso MB',round(mb,2),mb<=6.6),('Parecido con el maestro',round(ss,4),ss>=mod()['ssim']),
+     ('Duración s',round(d,2),DMIN<=d<=DMAX),('Volumen LUFS',L,abs(L+14)<=.6),('Pico dBFS',pk,pk<-.5),('Música bajo la voz dB',round(voz-mus,1),11<=voz-mus<=13),('Peso MB',round(mb,2),mb<=6.6),('Parecido con el maestro',round(ss,4),ss>=mod()['ssim']),
      ('Fotogramas negros',bl,bl==0),('Congelados de más de 2 s',fz,fz==0),('Silencios de más de 0,8 s',gap,gap<=1),('Gestos',len({t[2] for t in r['tramos']}),len({t[2] for t in r['tramos']})>=3) if fam()=='escenas' else ('Escenas distintas',len(r['escenas']),len({e['tipo'] for e in r['escenas']})==len(r['escenas'])>=5),('Avatar',r['avatar'],r['avatar'] in GESTOS),('Subtítulo más largo',max(map(len,ln)),max(map(len,ln))<=30)]
     for n,x,ok in Q: print('OK ' if ok else 'MAL',n,x)
     guardar(S+'calidad.json',[[n,str(x),bool(ok)] for n,x,ok in Q]);b=sum(o for *_,o in Q);print(f'{b} de 16');return b==16
@@ -377,7 +377,7 @@ def oir():
         r=sh('curl -sfL -m 280 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C /tmp/asr',shell=True)
         if r.returncode: raise Alto('No se pudo bajar el reconocedor. Registrar que la voz quedó sin comprobar.')
     import sherpa_onnx,numpy as np,difflib
-    rec=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=d+'encoder.int8.onnx',decoder=d+'decoder.int8.onnx',tokens=d+'tokens.txt',language='es',num_threads=2)
+    rec=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=d+'encoder.int8.onnx',decoder=d+'decoder.int8.onnx',tokens=d+'tokens.txt',language=M.idioma[:2],num_threads=2)
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',R+'/public/voz.wav','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,np.float32)
     c=leer(R+'/src/data/captions.json');fin=[k['endMs']/1000 for k in c if k['text'].strip()[-1] in '.!?'];cor=[0]
     for i,t in enumerate(fin):

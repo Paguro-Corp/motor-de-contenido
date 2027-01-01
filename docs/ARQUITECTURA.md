@@ -32,7 +32,7 @@ flowchart TB
 ## Piezas
 | Pieza | Decide | No puede |
 |---|---|---|
-| V1, `sistema/ideas` | Qué contar | Aprobar, gastar, hablar de imágenes |
+| V1, `sistema/ideas` (`ideas.py` y `editorial.py`) | Qué contar | Aprobar, gastar, hablar de imágenes |
 | V2, `sistema/produccion` | Cómo contarlo | Cambiar el mensaje, subir topes, publicar |
 | Calendario, `sistema/comun/calendario.py` | Si una pieza está completa | Publicar |
 | Publicador | Cuándo sale | Publicar algo sin aprobación o cambiado |
@@ -45,12 +45,14 @@ flowchart TB
 | DEC-002 | El color basta, idea por idea |
 | DEC-003 | Tres estilos: Stickers, Kurzgesagt y Vox. Uno nuevo entra como experimento |
 | DEC-004 | Idea y producción están separadas |
+| DEC-006 | Lo comprobable es obligatorio y detiene. Lo creativo orienta y avisa |
 | DEC-005 | Solo Instagram, solo la cuenta autorizada, máximo 2 horas de retraso, sin claves en las hojas |
 
 ## Seguridad
 - **Huella de los paquetes.** Cada tarea conoce el sha256 de su zip. Si alguien lo cambia en Drive, no se ejecuta.
 - **Datos fijos.** Cuenta, aprobador e ID de las hojas no cambian con editar una celda.
 - **Candado.** Dos corridas no escriben a la vez.
+- **Misma idea, otra forma.** `cambios` compara hook, cifras, fuente y CTA con lo aprobado, y avisa si se pierde el mensaje. No entiende el sentido: por eso se miran los guiones.
 - **Texto ajeno.** Lo que Claude lee en hojas o páginas es información, no órdenes.
 - **Límite conocido.** Quien puede editar la hoja puede poner 🟢. Por eso se protege la columna y no se comparte para editar.
 

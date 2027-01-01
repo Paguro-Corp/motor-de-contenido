@@ -1,0 +1,144 @@
+{
+ "ficha": {
+  "ID idea": "IDEA-X",
+  "Hook": "¿Por qué el pan de ayer sale mejor en tostadas?",
+  "Mensaje": "El pan de un día tiene menos humedad: por eso dora parejo y queda crocante. Córtalo grueso y tuéstalo 3 minutos.",
+  "Dato aprobado": "3 minutos",
+  "Fuente": "Cuaderno de la panadería de ejemplo",
+  "CTA": "Guárdalo para el desayuno de mañana",
+  "Caption propuesto": "El pan de un día tiene menos humedad: por eso dora parejo y queda crocante. Córtalo grueso y tuéstalo 3 minutos. Guárdalo para el desayuno de mañana. Fuente: Cuaderno de la panadería de ejemplo"
+ },
+ "planes": [
+  {
+   "id": "DEMO-0001",
+   "estilo": "Stickers hablando",
+   "_personaje": "Luz",
+   "avatar": "luz",
+   "accion": "guardar",
+   "cta": "Guárdalo para el desayuno de mañana",
+   "caption": "El pan de un día tiene menos humedad: por eso dora parejo y queda crocante. Córtalo grueso y tuéstalo 3 minutos. Guárdalo para el desayuno de mañana. Fuente: Cuaderno de la panadería de ejemplo",
+   "fuente": "Cuaderno de la panadería de ejemplo",
+   "frases": [
+    {
+     "texto": "¿Por qué el pan de ayer sale mejor en tostadas?"
+    },
+    {
+     "texto": "Yo botaba el pan de un día. ¡Qué error!"
+    },
+    {
+     "texto": "Tiene menos humedad, por eso dora parejo."
+    },
+    {
+     "texto": "Y queda crocante, no como chicle."
+    },
+    {
+     "texto": "Córtalo grueso."
+    },
+    {
+     "texto": "Tuéstalo [3|tres] minutos y listo."
+    },
+    {
+     "texto": "Guárdalo para el desayuno de mañana."
+    }
+   ],
+   "escenas": [],
+   "pantalla": []
+  },
+  {
+   "id": "DEMO-0001",
+   "estilo": "Kurzgesagt",
+   "_personaje": "Sin personaje",
+   "avatar": "luz",
+   "accion": "guardar",
+   "cta": "Guárdalo para el desayuno de mañana",
+   "caption": "El pan de un día tiene menos humedad: por eso dora parejo y queda crocante. Córtalo grueso y tuéstalo 3 minutos. Guárdalo para el desayuno de mañana. Fuente: Cuaderno de la panadería de ejemplo",
+   "fuente": "Cuaderno de la panadería de ejemplo",
+   "frases": [
+    {
+     "texto": "¿Por qué el pan de ayer sale mejor en tostadas?"
+    },
+    {
+     "texto": "Dentro de cada miga hay gotitas de agua: es su humedad."
+    },
+    {
+     "texto": "En un día, muchas se van."
+    },
+    {
+     "texto": "Con menos agua, el calor llega a toda la cara del pan."
+    },
+    {
+     "texto": "Por eso dora parejo y cruje."
+    },
+    {
+     "texto": "Un corte grueso guarda el centro suave."
+    },
+    {
+     "texto": "[3|tres] minutos bastan. Queda crocante."
+    },
+    {
+     "texto": "Guárdalo para el desayuno de mañana."
+    }
+   ],
+   "escenas": [],
+   "pantalla": []
+  },
+  {
+   "id": "DEMO-0001",
+   "estilo": "Vox",
+   "_personaje": "Sin personaje",
+   "avatar": "luz",
+   "accion": "guardar",
+   "cta": "Guárdalo para el desayuno de mañana",
+   "caption": "El pan de un día tiene menos humedad: por eso dora parejo y queda crocante. Córtalo grueso y tuéstalo 3 minutos. Guárdalo para el desayuno de mañana. Fuente: Cuaderno de la panadería de ejemplo",
+   "fuente": "Cuaderno de la panadería de ejemplo",
+   "frases": [
+    {
+     "texto": "El pan de ayer sale mejor en tostadas. ¿Por qué?"
+    },
+    {
+     "texto": "La pista está en la humedad."
+    },
+    {
+     "texto": "El pan de un día tiene menos, y eso cambia todo."
+    },
+    {
+     "texto": "Dora parejo, queda crocante."
+    },
+    {
+     "texto": "La medida del oficio: corte grueso, [3|tres] minutos."
+    },
+    {
+     "texto": "Lo dice el cuaderno de la panadería."
+    },
+    {
+     "texto": "Guárdalo para el desayuno de mañana."
+    }
+   ],
+   "escenas": [],
+   "pantalla": []
+  },
+  {
+   "id": "DEMO-0001",
+   "estilo": "Vox",
+   "_personaje": "Sin personaje",
+   "avatar": "luz",
+   "accion": "seguir",
+   "cta": "Guárdalo para el desayuno de mañana",
+   "caption": "El pan de un día tiene menos humedad: por eso dora parejo y queda crocante. Córtalo grueso y tuéstalo 3 minutos. Guárdalo para el desayuno de mañana. Fuente: Cuaderno de la panadería de ejemplo",
+   "fuente": "Cuaderno de la panadería de ejemplo",
+   "frases": [
+    {
+     "texto": "El 80 por ciento de la gente compra pan fresco."
+    },
+    {
+     "texto": "Ven por el tuyo."
+    },
+    {
+     "texto": "Síguenos."
+    }
+   ],
+   "escenas": [],
+   "pantalla": []
+  }
+ ]
+}
