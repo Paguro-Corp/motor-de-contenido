@@ -30,7 +30,7 @@
 - `VERSION`, `migraciones/`, `herramientas/versiones.py` y [docs/VERSIONES.md](docs/VERSIONES.md): saber qué tiene cada marca, actualizar sin perder datos y volver atrás.
 
 **Video**
-- Escena `montones`, chat grande, música propia de la marca, Vox con las letras de la marca y ejemplo para marcas sin personajes.
+- Escena `montones`, chat grande, música propia de la marca, Vox con las letras de la marca y ejemplo para marcas sin personajes. El subtítulo y la portada de Vox escriben en blanco sobre acentos oscuros.
 
 **Pruebas**
 - Los 21 puntos del diagnóstico, 48 pruebas editoriales, 16 de actualización y toda la regresión de la 1.0.
