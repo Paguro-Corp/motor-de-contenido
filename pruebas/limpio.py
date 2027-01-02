@@ -25,4 +25,9 @@ for d,ds,fs in os.walk(R):
 for f in glob.glob(R+'/skills/*/SKILL.md'):
     c=open(f,encoding='utf-8').read();k=os.path.basename(os.path.dirname(f));m=re.match(r'---\nname: (\S+)\ndescription: (.+)\n---\n',c)
     if not m or m[1]!=k or len(m[2])>1024 or '{{' in c or re.search('[<>]',m[2]): mal.append('cabecera o marcadores mal en '+f)
+import subprocess
+q=subprocess.run(['git','-C',R,'status','--ignored','--porcelain'],capture_output=True,text=True)   # un archivo del motor que git no sube rompe la copia de los demás
+for l in q.stdout.splitlines() if not q.returncode else []:
+    f=l[3:].strip('"')
+    if l.startswith('!!') and not re.search(r'__pycache__|node_modules|entregas|marca\.json$|\.env|salida|bundle|src/data|DS_Store',f): mal.append('git no sube '+f+': revisar .gitignore')
 print('\n'.join('MAL '+x for x in mal) or 'Sin rastros');sys.exit(bool(mal))

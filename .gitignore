@@ -11,3 +11,4 @@ marca/*
 !marca/marca.ejemplo.json
 !marca/identidad.ejemplo
 sistema/produccion/src/data/
+!marca/puntos_de_partida.json
