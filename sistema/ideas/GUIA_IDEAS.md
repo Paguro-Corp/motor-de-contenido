@@ -1,5 +1,5 @@
 # V1, ideas de {{marca_nombre}}: guía
-Versión de plantilla 1.1. Mandan DEC-002 y DEC-004. Responsable: {{aprobador}}.
+Motor {{version_motor}}. Mandan DEC-002 y DEC-004. Responsable: {{aprobador}}.
 
 ## Variables de la marca
 Antes que nada: leer `Variables!A1:G80` de la Base de ideas con `_save_result_to_file` y ejecutar `python3 marca.py actualizar RESPUESTA`. Así un cambio de tono, colores, personajes u hora vale desde esta corrida. Si dice ALTO, no seguir: explica qué falta o qué dato exige reconstruir los paquetes.
@@ -63,15 +63,16 @@ El nivel de Actualidad es la proporción del ciclo de {{ciclo_dias}} días que p
 Vacías siempre: Presentador, Formato, Duración, Recursos visuales, Demostración en pantalla, Estilo, Personaje y Costo máximo.
 
 ## Calificar para decidir
+Quien escribe la idea no la califica. Lo hace un evaluador aparte, que no sabe de quién es ni qué nota esperas.
 1. Crear al menos el doble de candidatas de las que se van a guardar, de orígenes distintos.
-2. Dejarlas quietas y calificarlas aparte, como si fueran de otra persona. Leer solo la idea, no la intención.
-3. Usar las descripciones de la pestaña Puntaje. **Un 5 es lo normal.** Un 9 es raro.
-4. Para 8 o más, copiar en Evidencia la frase exacta de la idea que lo demuestra. Sin ella cuenta como 7.
-5. Escribir en Debilidad lo peor de cada idea. Si no aparece ninguna, no se ha mirado bien.
-6. `ideas.py puntuar` calcula el total con los pesos del objetivo de cada idea. Si dice que no separa, comparar de a dos y repetir.
-7. Guardar las mejores. Las demás se descartan o se reescriben una sola vez.
+2. `ideas.py ciegas ideas.json eval`. Deja `eval/para_evaluar.json` sin ID, fecha ni notas, en otro orden.
+3. Lanzar un agente nuevo, sin esta conversación, con una sola instrucción: «Sigue GUIA_EVALUADOR.md y deja evaluacion.json». Darle solo esa guía, `para_evaluar.json` y las pestañas Público y Puntaje. No contarle cuál te gusta.
+   Si no se puede lanzar otro agente, calificar con esa misma guía después de terminar todas las ideas y decirlo en Corridas: sale con aviso.
+4. `ideas.py juntar ideas.json eval evaluacion.json` y `ideas.py puntuar ideas.json RUTAS`. Si dice que no separa, pedirle al evaluador que compare de a dos.
+5. Guardar las mejores. Con «Corregir», reescribir una sola vez según la Debilidad y volver a evaluar. No discutir la nota ni buscar otro evaluador.
+6. Una vez por semana, `ideas.py contrastar RUTAS`, con Ideas y Evaluación humana: dice si el puntaje ordena las ideas como las ordenan las personas. Si no coinciden, mandan las personas.
+**Hablar de IA no es mejor ni peor.** Se habla de ella cuando le sirve a la audiencia, a la oferta y al mensaje.
 El puntaje ordena ideas. No predice resultados: eso lo dirán las métricas.
-Formato: `"Notas":{"gancho":7,…}`, `"Evidencia":{"gancho":"frase literal"}`, `"Debilidad":"…"`, con las claves de la pestaña Puntaje.
 
 ## Prueba antes de guardar
 ¿Sigue siendo buena sin imaginar ninguna imagen? ¿Esa persona se la contaría a alguien? ¿Podría ser de la competencia? Si podría, le falta la marca.
@@ -85,7 +86,7 @@ Formato: `"Notas":{"gancho":7,…}`, `"Evidencia":{"gancho":"frase literal"}`, `
 
 ## Órdenes, en su orden
 1. `ideas.py memoria RUTAS`, `ideas.py huecos AHORA RUTAS` e `ideas.py mezcla AHORA RUTAS`. AHORA = AAAA-MM-DDTHH:MM, hora real de {{marca_zona}}. `crear_como_maximo` es el tope de ideas nuevas: si es 0, no se crean.
-2. Investigar, crear y calificar: `ideas.py puntuar ideas.json RUTAS`.
+2. Investigar, crear, evaluar aparte y puntuar, como dice «Calificar para decidir».
 3. `ideas.py candado AHORA tomar CLAVE RUTAS`. Escribir lo que diga, esperar 20 segundos, releer Estado del proyecto y `candado AHORA confirmar CLAVE RUTAS`. Si dice ALTO porque otra corrida trabaja, esperar.
 4. Leer otra vez las hojas de los scripts. `ideas.py proponer AHORA ideas.json RUTAS`. Leer `avisos_creativos` y `mezcla`. Escribir en su orden y en su rango exacto con update_values; las de «formulas_despues» con update_formulas. Releer.
 5. `candado AHORA soltar CLAVE RUTAS`, siempre, también si algo falló.

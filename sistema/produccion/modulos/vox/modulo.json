@@ -1,6 +1,7 @@
 {
  "clave": "vox",
  "nombre": "Vox",
+ "version": "1.1",
  "familia": "cuadros3d",
  "entrada": "src/vox/entrada.jsx",
  "pieza": "vox/pieza.js",

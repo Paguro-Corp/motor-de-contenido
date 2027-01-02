@@ -7,7 +7,8 @@ Una carpeta con esta forma. El ejemplo completo está en `marca/identidad.ejempl
 ├── logo.png          para fondos claros
 ├── logo_dark.png     para fondos oscuros
 ├── stickers/         luz_neutral.png, luz_feliz.png, teo_neutral.png ...
-└── fotos/            opcional, .jpg propias para reutilizar
+├── fotos/            opcional, .jpg propias para reutilizar
+└── musica.mp3        opcional, base instrumental propia o con licencia. Sin ella, el motor compone una
 ```
 
 ## Personajes

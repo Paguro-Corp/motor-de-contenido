@@ -33,14 +33,26 @@ L=[idea(k) for k in range(1,7)];ver('Una evaluación donde todo saca lo mismo se
 ver('Si de verdad son parejas, se acepta con motivo',isinstance(punt(m,L,'--plana','Son variantes de una misma idea'),dict))
 buena=idea(1,**{'Notas':dict(gancho=9,dolor=9,utilidad=9,novedad=7,claridad=9,confianza=7,accion=8,oferta=5),'Evidencia':dict(gancho='¿Cuántos encargos se te olvidaron',dolor='anota en papelitos',utilidad='una fila por encargo',claridad='Un cuaderno, una fila por encargo',accion='Guárdalo para mañana temprano')})
 media=idea(2,Notas=dict.fromkeys(NOTAS,5));mala=idea(3,Notas=dict.fromkeys(NOTAS,2));o=punt(m,[mala,buena,media]);r=[(z['id'][-2:],z['banda']) for z in o['orden']];ver('Separa excelente, regular y débil',r==[('01','Excelente'),('02','Regular'),('03','Débil')],r)
-sin={**buena,'Evidencia':{}};o=punt(m,[sin]);ver('Un 9 sin una frase de la idea que lo demuestre cuenta como 7',o['orden'][0]['puntaje']<80 and len(o['orden'][0]['bajaron_a_7_por_falta_de_evidencia'])==4,o)
-inv={**buena,'Evidencia':{k:'frase que no está en la idea' for k in NOTAS}};ver('Y la evidencia inventada tampoco vale',len(punt(m,[inv])['orden'][0]['bajaron_a_7_por_falta_de_evidencia'])==4)
+sin={**buena,'Evidencia':{}};o=punt(m,[sin]);ver('Un 9 sin una frase de la idea que lo demuestre cuenta como 7',o['orden'][0]['puntaje']<80 and len(o['orden'][0]['bajaron_a_7_por_falta_de_evidencia'])==5,o)
+inv={**buena,'Evidencia':{k:'frase que no está en la idea' for k in NOTAS}};ver('Y la evidencia inventada tampoco vale',len(punt(m,[inv])['orden'][0]['bajaron_a_7_por_falta_de_evidencia'])==5)
 g=dict(Notas=dict(gancho=10,dolor=6,utilidad=3,novedad=10,claridad=8,confianza=2,accion=3,oferta=1),Evidencia={k:'¿Cuántos encargos se te olvidaron' for k in NOTAS});w=dict(Notas=dict(gancho=6,dolor=9,utilidad=6,novedad=4,claridad=8,confianza=9,accion=9,oferta=9),Evidencia={k:'¿Cuántos encargos se te olvidaron' for k in NOTAS})
 f=lambda ob:[z['id'][-2:] for z in punt(m,[idea(1,**g,**{'Objetivo de campaña':ob}),idea(2,**w,**{'Objetivo de campaña':ob})])['orden']]
 d=lambda ob:{z['id'][-2:]:z['puntaje'] for z in punt(m,[idea(1,**g,**{'Objetivo de campaña':ob}),idea(2,**w,**{'Objetivo de campaña':ob})])['orden']}
-ver('La idea llamativa pesa más para reconocimiento que para ventas',d('Reconocimiento')['01']-d('Ventas')['01']>=20,(d('Reconocimiento'),d('Ventas')));ver('Para ventas gana la que resuelve la duda de compra',f('Ventas')[0]=='02' and d('Ventas')['02']-d('Ventas')['01']>=25,d('Ventas'))
+ver('La idea llamativa pesa más para reconocimiento que para ventas',d('Reconocimiento')['01']-d('Ventas')['01']>=15,(d('Reconocimiento'),d('Ventas')));ver('Para ventas gana la que resuelve la duda de compra',f('Ventas')[0]=='02' and d('Ventas')['02']-d('Ventas')['01']>=25,d('Ventas'))
 z=Marca();z.pone('Puntaje','Claridad',7,40);ver('Pesos que no suman 100 se detienen',alto(punt(z,[idea()]),'suman 100'))
 o=m.corre('i','ideas.py','proponer',A,m.ideas([idea(Puntaje='99',**{'Fecha de publicación':'2027-01-06'})]));fila=next(c for c in o['escribir_en_este_orden'] if c['range'].startswith("'Ideas'!A"))['values'][0] if isinstance(o,dict) else [];ver('Nadie pone el puntaje a mano: lo calcula el sistema','99' not in fila and '69' in fila or '68' in fila or '67' in fila,o if not fila else fila[30])
+# Evaluador separado
+import os,json as J
+L=[idea(k,Puntaje='95',Debilidad='ninguna') for k in range(1,7)];r=m.ideas(L);o=m.corre('i','ideas.py','ciegas',r,m.T+'/ev');z=J.load(open(m.T+'/ev/para_evaluar.json'));cl=J.load(open(m.T+'/ev/clave.json'))
+ver('El evaluador no ve ID, puntaje, notas ni debilidad',not any(k in x for x in z for k in('ID','Puntaje','Notas','Evidencia','Debilidad','Fecha de publicación')) and 'IDEA-' not in J.dumps(z),z[0])
+ver('Las recibe en otro orden',list(cl.values())!=[i['ID'] for i in L],cl)
+J.dump([dict(codigo=c,Notas=dict.fromkeys(NOTAS,3+k),Evidencia={},Debilidad='floja') for k,c in enumerate(cl)][:5],open(m.T+'/ev/e.json','w'));ver('Si falta calificar una, se devuelve',alto(m.corre('i','ideas.py','juntar',r,m.T+'/ev',m.T+'/ev/e.json'),'no calificó'))
+J.dump([dict(codigo=c,Notas=dict.fromkeys(NOTAS,2+k),Evidencia={},Debilidad='floja') for k,c in enumerate(cl)],open(m.T+'/ev/e.json','w'));o=m.corre('i','ideas.py','juntar',r,m.T+'/ev',m.T+'/ev/e.json');q=J.load(open(r));ver('Mandan las notas del evaluador y se ven las diferencias',all(i['Evaluada']=='aparte' and i['Debilidad']=='floja' for i in q) and len(o['diferencias_de_3_o_mas'])>=1,o)
+o=m.corre('i','ideas.py','proponer',A,m.ideas([idea()]));ver('Una idea calificada por quien la escribió entra con aviso',any('evaluador' in a for v in o['avisos_creativos'].values() for a in v),o['avisos_creativos'])
+h=Marca();cab=h.H['Ideas'][0];h.H['Ideas']=[cab]+[[{'ID':f'I{k}','Puntaje':str(50+5*k),'Estado':'🟢 APROBADO' if k>3 else '🟡 PENDIENTE'}.get(c,'') for c in cab] for k in range(7)]
+h.H['Evaluación humana']=h.H['Evaluación humana'][:1]+[[f'I{k}','','Ana',str(9-k),'Sí','',''] for k in range(7)];o=h.corre('i','ideas.py','contrastar');ver('Detecta cuando el puntaje va al revés que las personas',o['acuerdo_de_orden']==-1 and 'No coinciden' in o['lectura'],o)
+h.H['Evaluación humana']=h.H['Evaluación humana'][:4];ver('Con pocas notas humanas no concluye',h.corre('i','ideas.py','contrastar')['lectura']=='Faltan datos')
+a=idea(1,Notas=dict.fromkeys(NOTAS,6));b=idea(2,Notas=dict.fromkeys(NOTAS,6),**{'Idea general':'Dictarle los encargos a una IA evita que se pierdan'});o=punt(m,[a,b]);ver('Hablar de IA no suma ni resta puntos',o['orden'][0]['puntaje']==o['orden'][1]['puntaje'])
 # Mezcla por ciclo
 def ciclo(niv,noticias,total=10):
     q=Marca();q.pone('Parámetros','Actualidad',1,niv);q.pone('Variables','Editorial',0,'Editorial')

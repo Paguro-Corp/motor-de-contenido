@@ -206,7 +206,7 @@ def tiempos(p,fr,dur):
         for i,e in enumerate(esc): e['t1']=esc[i+1]['t0'] if i+1<len(esc) else dur
         V=dict(pop=.26,notification=.26,typing=.2,whoosh=.26,click=.45,papel=.34,golpe=.42,marcador=.36);sf=[dict(f=x['f'],t=max(0,round(T(x['en'])+x.get('mas',0),3)),vol=x.get('vol',V[x['f']]),dur=1.0) for x in p.get('sfx',[])]
         if mod(p)['transicion']: sf+=[dict(f=mod(p)['transicion'],t=round(e['t0']-.25,3),vol=.26,dur=.6) for e in esc[1:]]
-        po=p['portada'];guardar(R+'/src/data/reel.json',dict(id=p['id'],estilo=est(p),avatar=p['avatar'],clave=[norma(c) for c in p.get('clave',[])],escenas=esc,portada={**po,'t':round(T(po['en'])+po.get('mas',0),2)},fuente=p.get('fuente',''),duracion=dur,sfx=sorted(sf,key=lambda x:x['t'])))
+        po=p['portada'];guardar(R+'/src/data/reel.json',dict(id=p['id'],estilo=est(p),letras=p.get('letras',''),avatar=p['avatar'],clave=[norma(c) for c in p.get('clave',[])],escenas=esc,portada={**po,'t':round(T(po['en'])+po.get('mas',0),2)},fuente=p.get('fuente',''),duracion=dur,sfx=sorted(sf,key=lambda x:x['t'])))
         if fam(p)=='cuadros3d': guardar(R+'/vox/tiempos.json',dict(caps=caps,escenas=esc,dur=dur));shutil.rmtree(R+'/vox/f',ignore_errors=True)
         sonido(dur,sum(map(ord,p['id'])));av=[]
         for e in esc:
@@ -263,6 +263,11 @@ def sonido(dur,seed):
         for s in(0,2):
             td=np.arange(int(.25*sr))/sr;add(t+s*beat,(np.sin(2*np.pi*(52*td+3.6*(1-np.exp(-td*30))))*np.exp(-td*14)*.16).astype(np.float32))
         t+=bar;k+=1
+    propia=R+'/public/musica/marca.mp3'
+    if os.path.exists(propia):   # la base instrumental de la marca, en bucle con cruce de medio segundo
+        x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',propia,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True).stdout,np.float32).copy();c=int(.5*sr);r=np.linspace(0,1,c,dtype=np.float32);y=x
+        while len(y)<N: y=np.concatenate([y[:-c],y[-c:]*(1-r)+x[:c]*r,x[c:]])
+        m=y[:N].copy()
     wav(R+'/public/musica/base.wav',nivel(m,-28))
     def ef(n,x):
         q=R+f'/public/sfx/{n}.wav';wav(q,x/np.max(np.abs(x))*.6);sh(['ffmpeg','-v','error','-y','-i',q,q[:-3]+'mp3'])
@@ -293,10 +298,17 @@ def identidad():
 def pesos(n,quiero):
     return [w for w in quiero if os.path.exists(f"{R}/public/fonts/{clave(n).replace('_','-')}-latin-{w}-normal.woff2")]
 def bundle(): identidad();corre(['npx','remotion','bundle',mod()['entrada'],'--out-dir=bundle','--log=error'])
+def letras(h):
+    """Con "letras": "marca" en plan.json, Vox escribe titulares y rótulos con la fuente de títulos de la marca."""
+    if leer(R+'/src/data/reel.json').get('letras')!='marca': return h
+    n=clave(M['fuente_titulos']).replace('_','-');w=max(pesos(M['fuente_titulos'],(600,700,800)) or [0]);f=f'{n}-latin-{w}-normal.woff2'
+    if not w: raise Alto('No está la fuente de títulos de la marca: motor.py preparar')
+    shutil.copy(f'{R}/public/fonts/{f}',R+'/vox/fonts/marca.woff2')
+    return h.replace('<style>','<style>\n'+''.join("@font-face{font-family:'Marca';font-weight:%d;src:url(fonts/marca.woff2) format('woff2')}\n"%q for q in(400,500)),1).replace("black: '\"Archivo Black\"', serif: '\"Newsreader\"'","black: '\"Marca\"', serif: '\"Marca\"'")
 def paginas():
     identidad();os.makedirs(R+'/vox/img',exist_ok=True)
     for f in glob.glob(R+'/public/stickers/*.webp')+glob.glob(R+'/public/logo*.webp'): shutil.copy(f,R+'/vox/img/')
-    c=leer(R+'/src/data/marca.json')['colores'];h=open(R+'/vox/kit_head.html',encoding='utf-8').read().rstrip().replace('__ACENTO3__',c['naranja']).replace('__ACENTO__',c['fucsia']);cola="\n</script>\n</div>\n</body></html>\n";x=''.join('\n'+open(R+'/vox/'+f,encoding='utf-8').read().replace('__ACENTO3__',c['naranja']).replace('__ACENTO2__',c['rosa']).replace('__ACENTO__',c['fucsia']).replace('__PRINCIPAL__',c['azul']) for f in('utiles.js','graficas.js','pieza.js','arranque.js'))
+    c=leer(R+'/src/data/marca.json')['colores'];h=letras(open(R+'/vox/kit_head.html',encoding='utf-8').read().rstrip()).replace('__ACENTO3__',c['naranja']).replace('__ACENTO__',c['fucsia']);cola="\n</script>\n</div>\n</body></html>\n";x=''.join('\n'+open(R+'/vox/'+f,encoding='utf-8').read().replace('__ACENTO3__',c['naranja']).replace('__ACENTO2__',c['rosa']).replace('__ACENTO__',c['fucsia']).replace('__PRINCIPAL__',c['azul']) for f in('utiles.js','graficas.js','pieza.js','arranque.js'))
     open(R+'/vox/vox.html','w',encoding='utf-8').write(h+x+cola);open(R+'/vox/borr.html','w',encoding='utf-8').write(h.replace('const W = 1080, H = 1920','const W = 540, H = 960').replace('<canvas id="c" width="1080" height="1920"','<canvas id="c" width="540" height="960"')+x+cola)
 def shot(pag,sal,ts,tope=0):
     r=sh(['node','vox/shot.mjs',navegador() or '',pag,sal,ts,str(tope)])

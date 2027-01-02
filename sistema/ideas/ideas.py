@@ -7,6 +7,9 @@ RUTAS = respuestas guardadas (_save_result_to_file) de get_values, en cualquier 
  huecos AHORA RUTAS                                 qué fechas de los próximos 14 días no tienen idea
  mezcla AHORA RUTAS                                 cuánta actualidad, qué enfoques y qué temas hay en el ciclo, contra lo pedido
  puntuar ideas.json RUTAS [--plana MOTIVO]          calcula el puntaje con los pesos del objetivo y dice si la evaluación sirve para decidir
+ ciegas ideas.json CARPETA                          deja para_evaluar.json sin autor, fecha, notas ni ID, en orden mezclado, y aparte clave.json. El evaluador solo ve el primero
+ juntar ideas.json CARPETA evaluacion.json          pone las notas del evaluador en cada idea y muestra dónde no coincidió con quien la escribió
+ contrastar RUTAS                                   compara el puntaje con las notas humanas (Evaluación humana) y con lo que se aprobó
  proponer AHORA ideas.json RUTAS                    registra ideas nuevas, siempre en PENDIENTE. Devuelve las que incumplen algo obligatorio; lo creativo solo lo avisa
  aprobar-ideas AHORA decisiones.json RUTAS          registra la respuesta que el responsable dio en un chat
 decisiones.json = [{"idea":"IDEA-...","decision":"Aprobada|Rechazada|Cambios","cita":"palabras exactas del responsable"}]
@@ -49,6 +52,33 @@ def puntuar(arch,rutas):
     p=ED.plana([z['puntaje'] for z in r])
     if p and not motivo: raise Alto(f'La evaluación no separa: {p}. Comparar las ideas de a dos, criterio por criterio, y volver a calificar. Si de verdad son parejas, repetir con --plana y el motivo')
     json.dump(ids,open(arch,'w',encoding='utf-8'),ensure_ascii=False,indent=1);print(json.dumps({'orden':sorted(r,key=lambda z:-z['puntaje']),'nota':'Es una estimación para comparar ideas entre sí. No predice resultados'+(f'. Evaluación pareja: {motivo}' if motivo else '')},ensure_ascii=False,indent=1))
+def ciegas(arch,d):
+    import hashlib
+    ids=json.load(open(arch,encoding='utf-8'));os.makedirs(d,exist_ok=True)
+    o=sorted(ids,key=lambda i:hashlib.sha256((i['ID']+i.get('Hook principal','')).encode()).hexdigest());cl={f'E{k:02d}':i['ID'] for k,i in enumerate(o,1)}
+    json.dump([{'codigo':c,**{k:i[k] for k in ED.VISIBLE if str(i.get(k,'')).strip()}} for c,i in zip(cl,o)],open(d+'/para_evaluar.json','w',encoding='utf-8'),ensure_ascii=False,indent=1);json.dump(cl,open(d+'/clave.json','w',encoding='utf-8'),indent=1)
+    print(json.dumps({'para_el_evaluador':d+'/para_evaluar.json','no_mostrarle':[d+'/clave.json',arch],'ideas':len(ids)},ensure_ascii=False,indent=1))
+def juntar(arch,d,ev):
+    ids=json.load(open(arch,encoding='utf-8'));cl=json.load(open(d+'/clave.json'));E={cl[e['codigo']]:e for e in json.load(open(ev,encoding='utf-8')) if e.get('codigo') in cl};falta=[i['ID'] for i in ids if i['ID'] not in E]
+    if falta: raise Alto('El evaluador no calificó: '+', '.join(falta))
+    dif=[]
+    for i in ids:
+        e=E[i['ID']];p=i.get('Notas') or {};q={k:[p[k],v] for k,v in e['Notas'].items() if isinstance(p.get(k),(int,float)) and abs(p[k]-v)>=3}
+        if q: dif.append({'id':i['ID'],'quien_escribio_y_evaluador':q})
+        i.update(Notas=e['Notas'],Evidencia=e.get('Evidencia',{}),Debilidad=e.get('Debilidad',''),Evaluada='aparte')
+    json.dump(ids,open(arch,'w',encoding='utf-8'),ensure_ascii=False,indent=1);print(json.dumps({'calificadas_aparte':len(ids),'diferencias_de_3_o_mas':dif,'nota':'Mandan las notas del evaluador. Sigue: ideas.py puntuar'},ensure_ascii=False,indent=1))
+def contrastar(rutas):
+    x={}
+    for r in rutas:
+        j=json.load(open(r,encoding='utf-8'));h=str(j.get('range','')).split('!')[0].strip("'")
+        if h: x[h]=nombres(j.get('values',[]))
+    P={f['ID']:f for f in tabla(x,'Ideas') if str(f.get('Puntaje','')).replace('.','',1).isdigit()};n={};so={}
+    for f in (tabla(x,'Evaluación humana') if x.get('Evaluación humana') else []):
+        v=str(f.get('Nota (0 a 10)','')).replace(',','.')
+        if f['ID idea'] in P and v.replace('.','',1).isdigit(): n.setdefault(f['ID idea'],[]).append(float(v)*10)
+    a=[float(P[k]['Puntaje']) for k in n];b=[sum(v)/len(v) for v in n.values()];r=ED.acuerdo(a,b)
+    for f in P.values(): so.setdefault('aprobadas' if 'APROB' in f.get('Estado','') else 'rechazadas' if 'RECHAZ' in f.get('Estado','') else 'pendientes',[]).append(float(f['Puntaje']))
+    print(json.dumps({'ideas_con_nota_humana':len(n),'acuerdo_de_orden':r,'lectura':ED.lectura(r),'las_mas_distintas':sorted(({'id':k,'sistema':float(P[k]['Puntaje']),'personas':round(sum(v)/len(v))} for k,v in n.items()),key=lambda z:-abs(z['sistema']-z['personas']))[:5],'puntaje_medio_segun_decision':{k:round(sum(v)/len(v),1) for k,v in so.items()},'nota':'Una idea pendiente no es una idea rechazada. Con menos de 20 notas humanas esto es una pista'},ensure_ascii=False,indent=1))
 def mezcla(ahora,rutas):
     e,x=leer(rutas,ahora);print(json.dumps(ED.mezcla(tabla(x,'Ideas'),ED.Hoja(x,tabla),e.ahora.date()),ensure_ascii=False,indent=1))
 def tope(x):
@@ -90,7 +120,7 @@ def proponer(ahora,arch,rutas):
             i['Puntaje']=str(t);i['Notas del puntaje']=f"{ED.banda(t)}. "+', '.join(f'{c} {v:g}' for c,v in i['Notas'].items())+(f". Debilidad: {i['Debilidad']}" if i.get('Debilidad') else '')
         pj=str(i.get('Puntaje','')).strip();mi=ED.num('puntaje_minimo',65)
         if d and pj.replace('.','',1).isdigit() and float(pj)<mi: raise Alto(f'{k}: tiene {pj} puntos y el mínimo para ponerle fecha es {mi}')
-        i['Origen']=ED.origen(i,H,e.ahora.date());i['Papel de la IA']=ED.papel_ia(i);i['Acción del CTA']=ED.C.accion(i);a=ED.creativas(i,H)
+        i['Origen']=ED.origen(i,H,e.ahora.date());i['Papel de la IA']=ED.papel_ia(i);i['Acción del CTA']=ED.C.accion(i);a=ED.creativas(i,H)+([] if i.get('Evaluada')=='aparte' or not H.pesos else ['la calificó quien la escribió: falta pasarla por el evaluador'])
         if a: avisos[k]=a
         if not d and '-P' not in k:
             gu+=1
@@ -121,6 +151,9 @@ if __name__=='__main__':
         elif a[0]=='huecos': huecos(a[1],a[2:])
         elif a[0]=='mezcla': mezcla(a[1],a[2:])
         elif a[0]=='puntuar': puntuar(a[1],a[2:])
+        elif a[0]=='ciegas': ciegas(a[1],a[2])
+        elif a[0]=='juntar': juntar(a[1],a[2],a[3])
+        elif a[0]=='contrastar': contrastar(a[1:])
         elif a[0]=='proponer': proponer(a[1],a[2],a[3:])
         elif a[0]=='aprobar-ideas': aprobar(a[1],a[2],a[3:])
         else: print(__doc__)

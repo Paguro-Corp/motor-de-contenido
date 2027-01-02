@@ -1,0 +1,55 @@
+{
+ "de": "1.0.0",
+ "a": "1.1.0",
+ "resumen": "Público, CTA y Puntaje en pestañas propias, ocho parámetros, mezcla de actualidad y marcas sin personajes.",
+ "pestanas_nuevas": {
+  "base": [
+   "Público",
+   "CTA",
+   "Puntaje",
+   "Evaluación humana"
+  ]
+ },
+ "columnas_al_final": {
+  "base": {
+   "Ideas": [
+    "Origen",
+    "Enfoque",
+    "Temporada",
+    "Ángulo",
+    "Acción del CTA",
+    "Papel de la IA",
+    "Notas del puntaje"
+   ],
+   "Plan semanal": [
+    "Acción del CTA"
+   ],
+   "Listas": [
+    "Se puntúa como"
+   ]
+  }
+ },
+ "filas_por_clave": {
+  "base": {
+   "Variables": 2,
+   "Parámetros": 0
+  },
+  "calendario": {
+   "Decisiones": 0,
+   "Estado del proyecto": 1
+  }
+ },
+ "nombres_nuevos": {
+  "base": {
+   "Parámetros": {
+    "Adaptación a tendencias": "Actualidad"
+   }
+  }
+ },
+ "revisar_a_mano": [
+  "Público: pasar ahí el detalle de los clientes ideales. Variables conserva el resumen.",
+  "CTA: activar solo las acciones que la marca puede atender hoy.",
+  "Listas, columna «Se puntúa como»: escribirla junto a cada objetivo propio de la marca."
+ ],
+ "volver": "Las pestañas, filas y columnas nuevas no estorban a la 1.0. Basta volver a los paquetes anteriores. «Actualidad» recupera su nombre anterior."
+}

@@ -1,6 +1,7 @@
 {
  "clave": "kurzgesagt",
  "nombre": "Kurzgesagt",
+ "version": "1.1",
  "familia": "pieza",
  "entrada": "src/kurz/entrada.jsx",
  "pieza": "src/kurz/Pieza.jsx",

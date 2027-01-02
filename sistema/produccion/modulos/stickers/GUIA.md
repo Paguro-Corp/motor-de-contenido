@@ -19,14 +19,15 @@ Ver `ejemplo_plan.json`. Además de lo que trae, son obligatorios: `titulo`, `pr
 |---|---|---|
 | dos_cuentas | titulo, izq{etiqueta,valor}, der{etiqueta,valor,en}, fuente | valor hasta 9 letras |
 | cifra | valor, etiqueta, fuente, en | fuente obligatoria |
-| chat_nota | titulo, mensajes[{yo,texto,en}], fin{texto,en}, nombre | hasta 3 mensajes de 24 letras; para la frase de {{cliente}} |
+| chat_nota | titulo, mensajes[{yo,texto,en}], fin{texto,en}, nombre | hasta 3 mensajes de 24 letras; para la frase de {{cliente}}. Con `sin_nota`, chat grande de hasta 4 mensajes |
 | chat | nombre, mensajes[{yo,texto,en}] | hasta 5 mensajes cortos |
 | chat_foto | titulo, pregunta{texto,en}, foto{src,en}, precios{texto con \n,en}, respuesta{texto,en} | 3 renglones de 24 letras |
 | notificaciones | hora, items[{titulo,texto,en}] | hasta 3, texto de 34 letras |
 | nota_voz | sticker, nombre, titulo, lineas[{texto,en}] | hasta 3 líneas |
 | foto | src, rotulo, en, paso | foto cuadrada |
-| foto_dato | src, chips[{texto,en}], fuente | 2 fichas; la segunda hasta 32 letras |
+| foto_dato | src, chips[{texto,en}], fuente | 2 fichas; la segunda hasta 32 letras. `ya` muestra la ficha desde el primer fotograma |
 | precio_opciones | uno{titulo,valor,en}, tachar{en}, tres{titulo,items[],en} | 3 opciones |
+| montones | titulo, paso, src, items[3 {texto,en,decision{texto,en}}]; `ya` = ya salió, `espera` = todavía no | foto con tres grupos separados; se enciende uno a la vez |
 | comparacion | izq{titulo,texto,en,foto}, der{igual} | con texto corto queda vacía: usar foto |
 | asistente (solo si la idea habla de un asistente de IA) | titulo, paso, pedido, en, tEscritoEn, respuestas[{texto,en}] | pedido hasta 110 letras, 1 a 3 respuestas |
 | paquetes | titulo, paso, items[{nombre,trae[],precio,en}], trae{en}, vale{en}, nota | 3 columnas; palabras de 10 letras |
@@ -41,7 +42,7 @@ Ver `ejemplo_plan.json`. Además de lo que trae, son obligatorios: `titulo`, `pr
 | cajas | titulo, antes{valor,etiqueta}, despues{valor,etiqueta,en}, quedan, fuente | 40 cajas en proporción: quedan = despues / antes por 40 |
 | capas | titulo, paso, globo, abrir{en}, partes[4 {nombre,texto,en}], nota | zapato dibujado; siempre con aviso de ilustración |
 | post_comentarios | foto, pie, comentarios[{usuario,texto,en}] | hasta 3; avisar que son de ejemplo |
-| cierre | accion (la de la idea), texto, en; con comentar, `palabra` es lo que se escribe | texto hasta 45 letras |
+| cierre | accion (la de la idea), texto, en, color (`acento` pinta el botón con color_acento); con comentar, `palabra` es lo que se escribe | texto hasta 45 letras |
 En chat y chat_nota cada mensaje acepta `hora` y, en chat, `foto`. No repetir la misma secuencia de escenas de la pieza anterior. Si una idea necesita una escena que no existe, se agrega en src/Escenas.jsx sin cambiar colores, tipografías ni posiciones, y se anota en Ejecuciones para sumarla al motor.
 
 ## Identidad visual de Stickers hablando, fija

@@ -18,6 +18,7 @@ corre('Variables: lectura, errores y claves secretas',P+['pruebas/variables.py']
 corre('Recorrido completo sobre las hojas plantilla',P+['pruebas/plantillas.py'],R)
 corre('Los 21 puntos del diagnóstico de la 1.0',P+['pruebas/brechas_v1_1.py'],R)
 corre('Criterio editorial y universalidad',P+['pruebas/editorial.py'],R)
+corre('Actualizar y volver atrás, sin perder datos',P+['pruebas/versiones.py'],R)
 if shutil.which('node'):
     corre('Publicador, con Google e Instagram simulados',['node','pruebas.js'],T+'/e/publicador');corre('Disparador',['node','pruebas.js'],T+'/e/disparador')
 if '--todo' in sys.argv: corre('Rastros de otra marca o claves',P+['pruebas/limpio.py'],R)

@@ -1,0 +1,1958 @@
+{
+"base": {
+"Aprobar semana": [
+[
+"Aprobar la semana"
+],
+[
+"Elige el color de cada idea en la columna Estado. 🟢 APROBADO: se produce y sale en su fecha y hora. 🔴 RECHAZADO: no se hace. 🟡 PENDIENTE: no pasa nada. Apruebas la idea: el hook, el mensaje, el dato y el CTA. El estilo y el personaje los elige producción."
+],
+[
+"Calendario",
+"Una publicación al día."
+],
+[
+"Última revisión del sistema"
+],
+[
+"Para hoy",
+"Todavía no hay ideas. La primera corrida de Ideas las trae."
+],
+[],
+[
+"ID idea",
+"Fecha",
+"Hook",
+"Mensaje",
+"Estado",
+"Avance",
+"Video final",
+"Instagram",
+"Estilo",
+"Personaje",
+"CTA",
+"Costo máximo",
+"Hora",
+"Dato y fuente"
+],
+[
+"",
+"=IF($A8=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A8=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A8=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A8=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A8,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A8=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A8,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A8,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A8=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A8,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A8,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A8=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A8=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A8=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A8=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A8=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A8=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A8,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A9=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A9=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A9=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A9=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A9,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A9=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A9,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A9,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A9=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A9,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A9,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A9=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A9=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A9=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A9=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A9=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A9=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A9,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A10=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A10=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A10=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A10=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A10,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A10=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A10,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A10,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A10=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A10,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A10,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A10=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A10=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A10=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A10=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A10=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A10=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A10,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A11=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A11=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A11=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A11=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A11,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A11=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A11,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A11,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A11=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A11,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A11,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A11=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A11=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A11=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A11=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A11=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A11=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A11,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A12=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A12=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A12=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A12=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A12,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A12=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A12,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A12,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A12=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A12,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A12,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A12=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A12=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A12=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A12=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A12=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A12=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A12,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A13=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A13=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A13=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A13=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A13,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A13=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A13,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A13,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A13=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A13,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A13,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A13=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A13=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A13=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A13=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A13=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A13=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A13,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A14=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A14=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A14=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A14=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A14,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A14=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A14,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A14,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A14=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A14,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A14,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A14=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A14=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A14=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A14=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A14=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A14=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A14,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A15=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A15=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A15=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A15=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A15,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A15=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A15,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A15,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A15=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A15,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A15,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A15=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A15=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A15=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A15=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A15=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A15=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A15,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A16=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A16=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A16=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A16=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A16,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A16=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A16,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A16,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A16=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A16,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A16,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A16=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A16=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A16=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A16=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A16=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A16=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A16,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A17=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A17=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A17=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A17=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A17,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A17=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A17,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A17,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A17=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A17,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A17,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A17=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A17=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A17=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A17=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A17=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A17=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A17,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A18=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A18=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A18=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A18=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A18,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A18=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A18,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A18,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A18=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A18,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A18,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A18=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A18=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A18=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A18=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A18=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A18=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A18,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A19=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A19=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A19=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A19=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A19,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A19=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A19,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A19,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A19=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A19,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A19,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A19=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A19=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A19=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A19=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A19=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A19=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A19,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A20=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A20=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A20=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A20=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A20,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A20=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A20,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A20,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A20=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A20,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A20,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A20=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A20=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A20=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A20=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A20=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A20=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A20,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A21=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A21=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A21=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A21=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A21,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A21=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A21,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A21,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A21=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A21,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A21,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A21=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A21=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A21=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A21=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A21=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A21=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A21,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A22=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A22=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A22=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A22=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A22,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A22=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A22,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A22,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A22=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A22,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A22,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A22=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A22=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A22=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A22=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A22=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A22=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A22,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A23=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A23=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A23=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A23=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A23,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A23=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A23,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A23,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A23=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A23,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A23,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A23=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A23=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A23=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A23=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A23=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A23=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A23,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A24=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A24=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A24=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A24=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A24,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A24=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A24,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A24,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A24=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A24,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A24,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A24=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A24=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A24=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A24=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A24=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A24=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A24,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A25=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A25=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A25=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A25=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A25,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A25=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A25,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A25,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A25=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A25,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A25,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A25=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A25=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A25=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A25=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A25=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A25=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A25,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A26=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A26=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A26=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A26=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A26,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A26=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A26,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A26,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A26=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A26,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A26,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A26=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A26=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A26=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A26=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A26=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A26=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A26,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A27=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A27=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A27=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A27=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A27,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A27=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A27,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A27,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A27=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A27,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A27,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A27=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A27=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A27=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A27=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A27=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A27=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A27,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A28=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A28=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A28=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A28=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A28,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A28=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A28,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A28,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A28=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A28,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A28,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A28=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A28=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A28=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A28=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A28=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A28=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A28,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A29=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A29=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A29=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A29=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A29,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A29=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A29,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A29,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A29=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A29,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A29,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A29=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A29=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A29=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A29=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A29=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A29=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A29,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A30=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A30=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A30=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A30=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A30,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A30=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A30,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A30,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A30=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A30,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A30,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A30=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A30=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A30=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A30=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A30=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A30=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A30,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A31=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A31=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A31=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A31=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A31,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A31=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A31,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A31,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A31=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A31,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A31,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A31=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A31=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A31=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A31=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A31=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A31=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A31,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A32=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A32=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A32=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A32=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A32,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A32=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A32,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A32,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A32=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A32,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A32,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A32=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A32=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A32=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A32=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A32=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A32=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A32,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A33=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A33=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A33=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A33=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A33,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A33=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A33,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A33,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A33=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A33,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A33,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A33=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A33=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A33=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A33=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A33=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A33=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A33,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A34=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A34=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A34=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A34=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A34,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A34=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A34,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A34,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A34=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A34,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A34,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A34=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A34=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A34=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A34=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A34=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A34=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A34,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A35=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A35=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A35=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A35=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A35,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A35=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A35,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A35,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A35=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A35,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A35,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A35=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A35=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A35=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A35=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A35=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A35=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A35,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A36=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A36=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A36=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A36=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A36,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A36=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A36,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A36,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A36=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A36,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A36,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A36=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A36=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A36=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A36=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A36=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A36=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A36,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A37=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A37=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A37=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A37=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A37,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A37=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A37,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A37,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A37=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A37,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A37,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A37=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A37=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A37=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A37=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A37=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A37=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A37,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A38=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A38=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A38=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A38=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A38,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A38=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A38,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A38,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A38=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A38,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A38,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A38=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A38=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A38=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A38=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A38=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A38=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A38,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A39=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A39=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A39=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A39=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A39,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A39=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A39,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A39,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A39=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A39,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A39,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A39=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A39=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A39=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A39=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A39=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A39=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A39,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+],
+[
+"",
+"=IF($A40=\"\",\"\",IFERROR(INDEX('Plan semanal'!$A$2:$A$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A40=\"\",\"\",IFERROR(INDEX('Plan semanal'!$C$2:$C$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"=IF($A40=\"\",\"\",IFERROR(INDEX('Plan semanal'!$D$2:$D$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0)),\"\"))",
+"",
+"=IF($A40=\"\",\"\",IFERROR(INDEX(Ideas!$AM$2:$AM$1000,MATCH($A40,Ideas!$A$2:$A$1000,0))&\"\",\"\"))",
+"=IF($A40=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A40,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AN$2:$AN$1000,MATCH($A40,Ideas!$A$2:$A$1000,0)),\"▶ Ver video\")),\"\"))",
+"=IF($A40=\"\",\"\",IFERROR(IF(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A40,Ideas!$A$2:$A$1000,0))=\"\",\"\",HYPERLINK(INDEX(Ideas!$AH$2:$AH$1000,MATCH($A40,Ideas!$A$2:$A$1000,0)),\"Ver en Instagram\")),\"\"))",
+"=IF($A40=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$R$2:$R$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$R$2:$R$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A40=\"\",\"\",IFERROR(IF(INDEX('Plan semanal'!$S$2:$S$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))=\"\",\"Lo elige producción\",INDEX('Plan semanal'!$S$2:$S$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))&IF(AND(INDEX('Plan semanal'!$V$2:$V$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))=\"\",INDEX('Plan semanal'!$O$2:$O$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))=\"\"),\" (por confirmar)\",\"\")),\"\"))",
+"=IF($A40=\"\",\"\",IFERROR(INDEX('Plan semanal'!$H$2:$H$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A40=\"\",\"\",IFERROR(INDEX('Plan semanal'!$T$2:$T$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A40=\"\",\"\",IFERROR(INDEX('Plan semanal'!$U$2:$U$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))&\"\",\"\"))",
+"=IF($A40=\"\",\"\",IFERROR(INDEX('Plan semanal'!$E$2:$E$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))&IF(INDEX('Plan semanal'!$F$2:$F$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))=\"\",\"\",\". Fuente: \"&INDEX('Plan semanal'!$F$2:$F$400,MATCH($A40,'Plan semanal'!$B$2:$B$400,0))),\"\"))"
+]
+],
+"Variables": [
+[
+"Grupo",
+"Variable",
+"Clave",
+"Valor",
+"Cómo llenarla",
+"Quién la usa",
+"Obligatoria"
+],
+[
+"Marca",
+"Nombre de la marca",
+"marca_nombre",
+"Marca Demo",
+"El nombre que ve la gente.",
+"Todo",
+"Sí"
+],
+[
+"Marca",
+"Prefijo de las piezas",
+"marca_prefijo",
+"DEMO",
+"De 2 a 5 letras mayúsculas. Numera cada pieza: DEMO-0001. No se cambia después.",
+"Todo",
+"Sí"
+],
+[
+"Marca",
+"Qué es la marca",
+"marca_descripcion",
+"Marca de ejemplo que ayuda a pequeños negocios a organizar sus ventas.",
+"Una o dos frases.",
+"Ideas",
+"Sí"
+],
+[
+"Marca",
+"Oferta",
+"marca_oferta",
+"Curso corto y plantillas para organizar pedidos",
+"Lo que vende.",
+"Ideas",
+"Sí"
+],
+[
+"Marca",
+"Sitio web",
+"marca_web",
+"https://example.com",
+"Opcional.",
+"Ideas",
+"No"
+],
+[
+"Marca",
+"Zona horaria",
+"marca_zona",
+"America/Bogota",
+"Como America/Bogota o America/New_York.",
+"Todo",
+"Sí"
+],
+[
+"Público",
+"Cliente ideal 1",
+"icp_1",
+"Dueños de negocios pequeños que venden por mensajes y no llevan registro de sus pedidos.",
+"Edad, lugar, qué hace y qué le duele.",
+"Ideas",
+"Sí"
+],
+[
+"Público",
+"Cliente ideal 2",
+"icp_2",
+"Personas que empiezan a vender desde la casa.",
+"Opcional.",
+"Ideas",
+"No"
+],
+[
+"Público",
+"Cliente ideal 3",
+"icp_3",
+"",
+"Opcional.",
+"Ideas",
+"No"
+],
+[
+"Público",
+"A quién no le hablamos",
+"icp_excluido",
+"Empresas grandes con equipo de ventas propio.",
+"Opcional.",
+"Ideas",
+"No"
+],
+[
+"Estrategia",
+"Objetivo de la etapa",
+"objetivo",
+"Etapa de reconocimiento: que la gente se detenga, dé like y siga la cuenta. Todavía no se vende.",
+"Qué debe lograr el contenido ahora.",
+"Ideas y analista",
+"Sí"
+],
+[
+"Estrategia",
+"Nombre de la campaña",
+"campana",
+"Reconocimiento de marca",
+"Sale en el Calendario.",
+"Producción",
+"No"
+],
+[
+"Estrategia",
+"Qué se investiga",
+"investigacion_temas",
+"Noticias, informes y herramientas útiles para negocios pequeños, fechas comerciales y cambios en las redes que usan para vender.",
+"Temas, noticias y fechas que le sirven al cliente ideal.",
+"Ideas",
+"Sí"
+],
+[
+"Estrategia",
+"CTA",
+"cta",
+"Un solo CTA por pieza: seguir o dar like, con una razón concreta.",
+"Qué se le pide a la gente. En esta versión: seguir o dar like.",
+"Ideas",
+"Sí"
+],
+[
+"Estrategia",
+"Ideas por corrida",
+"ideas_cantidad",
+"5 ideas nuevas cada día. No más de 2 del mismo tema.",
+"Cuántas por día y qué variedad.",
+"Ideas",
+"Sí"
+],
+[
+"Voz",
+"Tono",
+"tono",
+"Cercano y directo. Frases cortas, sin tecnicismos.",
+"Cómo habla la marca.",
+"Ideas y producción",
+"Sí"
+],
+[
+"Voz",
+"Prohibido",
+"prohibido",
+"Prometer ventas o resultados. Inventar datos, casos o testimonios. Usar guiones largos.",
+"Lo que nunca se dice ni se promete.",
+"Ideas y producción",
+"Sí"
+],
+[
+"Voz",
+"Palabras que no se usan",
+"palabras_prohibidas",
+"garantizado, dinero fácil, sin esfuerzo, últimos cupos",
+"Separadas por comas. Si una aparece, el video no se arma.",
+"Producción",
+"No"
+],
+[
+"Visual",
+"Color oscuro",
+"color_oscuro",
+"#17212B",
+"Fondos y textos. Va como #17212B.",
+"Producción",
+"Sí"
+],
+[
+"Visual",
+"Color principal",
+"color_principal",
+"#1F7A5C",
+"Con texto blanco encima: que contraste.",
+"Producción",
+"Sí"
+],
+[
+"Visual",
+"Color de acento",
+"color_acento",
+"#B23A5A",
+"",
+"Producción",
+"Sí"
+],
+[
+"Visual",
+"Color de acento 2",
+"color_acento_2",
+"#E8505B",
+"",
+"Producción",
+"Sí"
+],
+[
+"Visual",
+"Color de acento 3",
+"color_acento_3",
+"#E08A1E",
+"",
+"Producción",
+"Sí"
+],
+[
+"Visual",
+"Fuente de títulos",
+"fuente_titulos",
+"Montserrat",
+"Una de fontsource.org, como Montserrat.",
+"Producción",
+"Sí"
+],
+[
+"Visual",
+"Fuente de textos",
+"fuente_textos",
+"Inter",
+"Una de fontsource.org, como Inter.",
+"Producción",
+"Sí"
+],
+[
+"Visual",
+"Cómo son las imágenes",
+"visual_imagenes",
+"Fotos realistas de negocios pequeños. Sin rostros: manos, productos y espacios. Una imagen hecha con IA nunca se presenta como prueba.",
+"Estilo de las fotos y lo que no se muestra.",
+"Producción",
+"Sí"
+],
+[
+"Visual",
+"Videos de referencia",
+"visual_referencias",
+"",
+"Enlace a una carpeta de Drive con los videos.",
+"Producción",
+"No"
+],
+[
+"Visual",
+"Carpeta de identidad",
+"identidad_carpeta",
+"",
+"Enlace a la carpeta de Drive con stickers y logos.",
+"Producción",
+"No"
+],
+[
+"Personajes",
+"Personaje 1",
+"personaje_1",
+"Luz",
+"Quien presenta.",
+"Producción",
+"Sí"
+],
+[
+"Personajes",
+"Voz del personaje 1",
+"personaje_1_voz",
+"VOZ_DE_EJEMPLO_1",
+"El voice_id de ElevenLabs.",
+"Producción",
+"Sí"
+],
+[
+"Personajes",
+"Personaje 2",
+"personaje_2",
+"Teo",
+"Opcional. Se alterna con el 1.",
+"Producción",
+"No"
+],
+[
+"Personajes",
+"Voz del personaje 2",
+"personaje_2_voz",
+"VOZ_DE_EJEMPLO_2",
+"El voice_id de ElevenLabs.",
+"Producción",
+"No"
+],
+[
+"Personajes",
+"Personaje cliente",
+"personaje_cliente",
+"Don Carlos",
+"Quien dice la objeción. No explica la solución.",
+"Producción",
+"No"
+],
+[
+"Personajes",
+"Voz del cliente",
+"personaje_cliente_voz",
+"VOZ_DE_EJEMPLO_3",
+"El voice_id de ElevenLabs.",
+"Producción",
+"No"
+],
+[
+"Redes",
+"Redes activas",
+"redes",
+"Instagram",
+"El publicador de esta versión solo envía a Instagram.",
+"Publicador",
+"Sí"
+],
+[
+"Redes",
+"Cuenta autorizada",
+"red_cuenta",
+"@marca.demo",
+"Con @. Es la única donde se publica.",
+"Publicador",
+"Sí"
+],
+[
+"Redes",
+"Hora de publicación",
+"red_hora",
+"12:00",
+"En 24 horas, como 12:00.",
+"Todo",
+"Sí"
+],
+[
+"Redes",
+"ID de la cuenta de Instagram",
+"ig_id",
+"10000000000000001",
+"Número de 17 dígitos. Sale en Meta Developers. No es una clave.",
+"Publicador",
+"Sí"
+],
+[
+"Redes",
+"ID de la app de Meta",
+"meta_app_id",
+"2000000000000002",
+"No es una clave.",
+"Publicador",
+"Sí"
+],
+[
+"Redes",
+"Imagen de prueba",
+"imagen_prueba",
+"ID_DE_UNA_IMAGEN_JPEG_EN_DRIVE",
+"ID en Drive de un JPEG entre 4:5 y 1.91:1.",
+"Publicador",
+"Sí"
+],
+[
+"Control",
+"Quién aprueba",
+"aprobador",
+"Nombre Apellido",
+"Nombre y apellido. Solo esa persona pone 🟢.",
+"Todo",
+"Sí"
+],
+[
+"Conexiones",
+"Base de ideas",
+"id_base",
+"ID_DE_LA_BASE_DE_IDEAS",
+"El código largo del enlace de esta hoja.",
+"Todo",
+"Sí"
+],
+[
+"Conexiones",
+"Calendario Editorial",
+"id_calendario",
+"ID_DEL_CALENDARIO_EDITORIAL",
+"El código largo del enlace de la otra hoja.",
+"Todo",
+"Sí"
+],
+[
+"Conexiones",
+"Carpeta principal",
+"id_carpeta_principal",
+"ID_DE_LA_CARPETA_PRINCIPAL",
+"ID de la carpeta de Drive.",
+"Todo",
+"No"
+],
+[
+"Conexiones",
+"Carpeta 02_Produccion",
+"id_carpeta_produccion",
+"ID_DE_02_PRODUCCION",
+"ID de la carpeta.",
+"Producción",
+"Sí"
+],
+[
+"Conexiones",
+"Carpeta 03_Calendario",
+"id_carpeta_publicaciones",
+"ID_DE_03_CALENDARIO",
+"ID de la carpeta.",
+"Producción",
+"Sí"
+]
+],
+"Ideas": [
+[
+"ID",
+"Fecha",
+"Idea general",
+"Hook principal",
+"Hook alterno 1",
+"Hook alterno 2",
+"Objeción del cliente",
+"Contexto",
+"Desarrollo",
+"Solución con IA",
+"Demostración en pantalla",
+"CTA",
+"Caption",
+"Guía",
+"Objetivo de campaña",
+"Métrica principal",
+"Territorio",
+"Perfil del ICP",
+"Dolor",
+"Servicio",
+"Presentador",
+"Plataforma",
+"Formato",
+"Duración",
+"Recursos visuales",
+"Dato clave",
+"Fuente",
+"Enlace",
+"ID investigación",
+"Vigencia",
+"Puntaje",
+"Estado",
+"Comentario del aprobador",
+"Enlace publicado",
+"Likes",
+"Seguidores nuevos",
+"Compartidos",
+"Fecha de publicación",
+"Avance",
+"Video final",
+"Estilo",
+"Personaje",
+"Costo máximo",
+"Tipo de hook",
+"Advertencias"
+]
+],
+"Plan semanal": [
+[
+"Fecha de publicación",
+"ID idea",
+"Hook",
+"Mensaje",
+"Dato aprobado",
+"Fuente",
+"Presentador",
+"CTA",
+"Caption propuesto",
+"Advertencias",
+"Decisión",
+"Palabras del aprobador",
+"Fecha de la decisión",
+"ID decisión",
+"Content ID",
+"Estado",
+"Nota",
+"Estilo",
+"Personaje",
+"Costo máximo",
+"Hora",
+"Asignación"
+]
+],
+"Presupuesto": [
+[
+"Concepto",
+"Valor",
+"Unidad",
+"Qué hace"
+],
+[
+"Producción",
+"Bloqueada",
+"Automática, Bajo demanda o Bloqueada",
+"Automática: produce cada día las ideas aprobadas, dentro de los topes. Bajo demanda: solo con una orden. Bloqueada: no produce nada. Empieza bloqueada."
+],
+[
+"ElevenLabs por video",
+"",
+"créditos",
+"Tope de voz por pieza, contando reintentos. Vacío: no se produce. Referencia: 1000."
+],
+[
+"ElevenLabs por mes",
+"",
+"créditos",
+"Tope de voz por mes. Vacío: no se produce. Referencia: 25000 para una pieza al día."
+],
+[
+"Magnific por video",
+"",
+"créditos",
+"Tope de fotos por pieza. Con 0 solo se reutilizan fotos. Vacío: no se produce. Referencia: 150."
+],
+[
+"Magnific por mes",
+"",
+"créditos",
+"Tope de fotos por mes. Vacío: no se produce. Referencia: 4500."
+],
+[
+"Saldo mínimo ElevenLabs",
+"",
+"créditos",
+"El sistema se detiene antes de bajar de este saldo."
+],
+[
+"Saldo mínimo Magnific",
+"",
+"créditos",
+"El sistema se detiene antes de bajar de este saldo."
+],
+[
+"Intentos máximos",
+"2",
+"intentos",
+"Veces que se intenta una pieza antes de marcarla como Fallida."
+],
+[],
+[
+"Consumo de este mes",
+"",
+"",
+"Se calcula solo, a partir de la pestaña Créditos."
+],
+[
+"ElevenLabs gastado",
+"=SUMIFS('Créditos'!$E$2:$E$2000,'Créditos'!$C$2:$C$2000,\"ElevenLabs\",'Créditos'!$A$2:$A$2000,\">\"&EOMONTH(TODAY(),-1),'Créditos'!$A$2:$A$2000,\"<=\"&EOMONTH(TODAY(),0))",
+"créditos"
+],
+[
+"ElevenLabs disponible",
+"=IF(B4=\"\",\"Sin tope puesto\",B4-B12)",
+"créditos",
+"Lo que falta para llegar al tope mensual."
+],
+[
+"Magnific gastado",
+"=SUMIFS('Créditos'!$E$2:$E$2000,'Créditos'!$C$2:$C$2000,\"Magnific\",'Créditos'!$A$2:$A$2000,\">\"&EOMONTH(TODAY(),-1),'Créditos'!$A$2:$A$2000,\"<=\"&EOMONTH(TODAY(),0))",
+"créditos"
+],
+[
+"Magnific disponible",
+"=IF(B6=\"\",\"Sin tope puesto\",B6-B14)",
+"créditos",
+"Lo que falta para llegar al tope mensual."
+]
+],
+"Créditos": [
+[
+"Fecha",
+"ID producción",
+"Servicio",
+"Concepto",
+"Créditos",
+"ID de la generación",
+"Saldo después",
+"Nota"
+]
+],
+"Investigación": [
+[
+"ID",
+"Fecha de corrida",
+"Fecha del dato",
+"Tema",
+"Hallazgo",
+"Por qué le sirve al cliente",
+"Límites del dato",
+"Verificación",
+"Fuente",
+"Enlace",
+"Usado en"
+]
+],
+"Instrucciones": [
+[
+"Tema",
+"Regla que siguen los agentes de ideas (V1)"
+],
+[
+"Objetivo del sistema",
+"=Variables!$D$12"
+],
+[
+"Hasta dónde llega V1",
+"V1 busca las mejores ideas posibles, sin pensar en cómo se producirán. No propone cómo se verá una idea, quién la presenta ni en qué formato. Una idea buena no se descarta por parecer difícil de producir (DEC-004)."
+],
+[
+"Ideas por corrida",
+"=Variables!$D$16"
+],
+[
+"Qué es la marca",
+"=Variables!$D$4&\" Oferta: \"&Variables!$D$5"
+],
+[
+"Perfil 1",
+"=Variables!$D$8"
+],
+[
+"Perfil 2",
+"=Variables!$D$9&\"\""
+],
+[
+"Perfil 3",
+"=Variables!$D$10&\"\""
+],
+[
+"A quién no le hablamos",
+"=Variables!$D$11&\"\""
+],
+[
+"Agente 1: qué investiga",
+"=Variables!$D$14"
+],
+[
+"Agente 1: filtro",
+"Un hallazgo entra si el cliente ideal se detendría a verlo y se lo mandaría a alguien como él. Se descartan política partidista y noticias sin efecto en su día a día."
+],
+[
+"Agente 1: antigüedad",
+"Prioridad a los últimos 7 días. Hasta 90 días si es un informe con datos fuertes. Mirar las fechas comerciales de las próximas 6 semanas. No repetir hallazgos de la pestaña Investigación."
+],
+[
+"Agente 1: verificación",
+"Abrir la página de origen antes de anotar una cifra. Registrar fecha, alcance, muestra y límites. Una denuncia o un testimonio se presenta como tal, nunca como medición."
+],
+[
+"Agente 2: estructura",
+"La noticia es la excusa, el cliente ideal es el tema. Objeción, cambio de perspectiva, contexto con su fuente, qué puede hacer y CTA. Un solo dolor y una sola solución por idea. Se cuenta en menos de un minuto."
+],
+[
+"Agente 2: hooks",
+"3 hooks por idea con mecanismos distintos (Dato, Pregunta, Contradicción, Situación, Demostración). Máximo 12 palabras. Un niño de 10 años debe entenderlos."
+],
+[
+"Agente 2: CTA",
+"=Variables!$D$15"
+],
+[
+"Agente 2: cifras",
+"Una cifra entra porque ayuda a entender algo. Toda cifra lleva Dato clave, Fuente y Enlace, y el caption termina con la fuente. Una idea sin cifras también es válida."
+],
+[
+"Tono",
+"=Variables!$D$17"
+],
+[
+"Prohibido",
+"=Variables!$D$18"
+],
+[
+"Palabras que no se usan",
+"=Variables!$D$19&\"\""
+],
+[
+"Piezas ya hechas, no repetir",
+"Ninguna todavía."
+],
+[
+"Puntaje (0 a 100)",
+"Fuerza del hook 35, dolor reconocible 25, potencial de like, compartir o seguir 25, actualidad 15. Menos de 75 se reescribe; con fecha, 85 o más. Es una estimación, no una predicción."
+],
+[
+"Estados",
+"Las ideas nuevas entran siempre en 🟡 PENDIENTE. Solo quien aprueba pone 🟢 o 🔴. El avance lo escribe el sistema."
+],
+[
+"Aprendizaje",
+"Leer los comentarios, los estados, los resultados y lo que el analista dejó para V1 en Reportes. Un resultado puede deberse a otra cosa: es una pista, no una orden."
+],
+[
+"Prioridad entre reglas",
+"Los ajustes activos de la pestaña Ajustes mandan sobre estas reglas. Si dos se contradicen, vale el más reciente."
+],
+[
+"Ideas a pedido",
+"Las ideas con una P en el número (IDEA-20270115-P01) se pidieron con el comando Investiga. No cuentan para la cantidad diaria."
+]
+],
+"Ajustes": [
+[
+"Fecha",
+"Ajuste",
+"Aplica a",
+"Estado"
+],
+[
+"2027-01-01",
+"El color de la columna Estado basta: 🟢 produce, agenda y publica solo; 🟡 no hace nada; 🔴 no se hace. Nunca preguntar quién aprobó. Claude nunca aprueba por su cuenta (DEC-002).",
+"Todo el sistema",
+"Activo"
+],
+[
+"2027-01-01",
+"Parámetros de control: cada agente lee solo su fila de la pestaña Parámetros antes de trabajar y deja constancia del Código. V1 en Observaciones de Corridas; V2 en la Acción de Ejecuciones.",
+"Todo el sistema",
+"Activo"
+]
+],
+"Listas": [
+[
+"Objetivo de campaña",
+"Territorio",
+"Perfil del ICP",
+"Servicio"
+],
+[
+"Reconocimiento",
+"A. Dolor principal",
+"Perfil 1",
+"s1 Oferta principal"
+],
+[
+"Seguidores",
+"B. Cómo se hace hoy",
+"Perfil 2",
+"s2 Otra oferta"
+],
+[
+"Likes",
+"C. Competencia y alternativas",
+"Perfil 3"
+],
+[
+"Compartidos",
+"D. Vender mejor",
+"Todos"
+],
+[
+"Guardados",
+"E. Cifras del sector, con fuente"
+],
+[
+"Comentarios y leads",
+"F. Historias reales"
+],
+[
+"Llevar a la oferta",
+"G. Herramientas útiles"
+]
+],
+"Corridas": [
+[
+"Fecha",
+"Hallazgos agregados",
+"Ideas agregadas",
+"Ajustes aplicados",
+"Observaciones"
+]
+],
+"Parámetros": [
+[
+"Agente",
+"Reglas que aplica en su próxima corrida"
+],
+[
+"V1",
+"=\"PARÁMETROS PARA V1. Leer antes de investigar. Creatividad \"&B8&\"/10: esa proporción de ideas usa un ángulo nuevo. ICP \"&B9&\"/10: esa proporción le habla al cliente ideal; el resto explora otro público (Todos en Perfil del ICP). Comercial \"&B11&\"/10: de 1 a 3 solo se invita a seguir o dar like; de 4 a 6 se puede nombrar la oferta; de 7 en adelante se invita a contactar. Tendencias \"&B12&\"/10: esa proporción parte de algo de los últimos 30 días. No cambian los topes, las fuentes ni las ideas ya aprobadas.\""
+],
+[
+"V2",
+"=\"PARÁMETROS PARA V2. Leer antes de escribir las escenas. Creatividad \"&B8&\"/10: esa proporción de escenas es nueva frente a las dos piezas anteriores del mismo estilo. Diversidad \"&B10&\"/10: con 7 o más no se repite personaje seguido ni fondo, transición o cierre de las últimas 4 piezas. La idea aprobada manda. No cambian los topes ni el control de calidad.\""
+],
+[
+"Código",
+"=B8&\"-\"&B9&\"-\"&B10&\"-\"&B11&\"-\"&B12"
+],
+[
+"Actualizado"
+],
+[],
+[
+"Parámetro",
+"Nivel",
+"Definido por",
+"Estado",
+"Nivel 1",
+"Nivel 10"
+],
+[
+"Nivel de creatividad",
+"5",
+"Plantilla",
+"POR VALIDAR",
+"Repite lo que ya funcionó",
+"Casi todo es nuevo"
+],
+[
+"Nivel de percepción del ICP",
+"8",
+"Plantilla",
+"POR VALIDAR",
+"Explora otros públicos",
+"Solo cliente ideal"
+],
+[
+"Diversidad audiovisual",
+"7",
+"Plantilla",
+"POR VALIDAR",
+"Pocos cambios",
+"Todo cambia entre piezas"
+],
+[
+"Intención comercial",
+"2",
+"Plantilla",
+"POR VALIDAR",
+"Solo reconocimiento",
+"Invita a contactar"
+],
+[
+"Adaptación a tendencias",
+"5",
+"Plantilla",
+"POR VALIDAR",
+"Temas permanentes",
+"Casi todo actual"
+],
+[],
+[
+"Historial de cambios"
+],
+[
+"Cuándo",
+"Quién",
+"Código antes",
+"Código nuevo",
+"Motivo"
+]
+],
+"Estilos": [
+[
+"Estilo",
+"Uso",
+"Por semana",
+"Días preferidos",
+"Módulo del motor",
+"Qué ideas cuenta bien",
+"Nota"
+],
+[
+"Stickers hablando",
+"Habitual",
+"2",
+"lunes, jueves",
+"stickers",
+"Una situación, una objeción o un paso a paso en pantallas conocidas.",
+"El día es una preferencia: producción reorganiza si otro estilo cuenta mejor la idea."
+],
+[
+"Kurzgesagt",
+"Habitual",
+"3",
+"martes, viernes, domingo",
+"kurzgesagt",
+"Cómo funciona algo o por qué pasa, con una metáfora dibujada.",
+"Sin espacio ni planetas."
+],
+[
+"Vox",
+"Habitual",
+"2",
+"miércoles, sábado",
+"vox",
+"Una cifra real y lo que significa. Pide dato y fuente.",
+"La fuente va en el video y en el caption."
+]
+],
+"Reglas de producción": [
+[
+"Tema",
+"Regla que sigue producción (V2)"
+],
+[
+"La idea manda",
+"V2 recibe la idea aprobada y le busca la forma que mejor la cuente. Nunca cambia la idea para que quepa en un estilo. Si solo se puede contar cambiando el mensaje, pide otra autorización (DEC-004)."
+],
+[
+"Agregar un estilo",
+"Una carpeta en modulos/ del motor, con su guía, y una fila en Estilos como Experimento. Se usa cuando su muestra está en 🟢 en Laboratorio."
+],
+[
+"Personajes",
+"Se alternan de forma pareja. También puede ir sin personaje si la pieza se entiende mejor así. El personaje cliente dice la objeción y no explica la solución."
+],
+[
+"Visual",
+"=Variables!$D$27"
+],
+[
+"Videos de referencia",
+"=Variables!$D$28&\"\""
+],
+[
+"Diversidad y marca",
+"Los estilos se ven distintos, no son variaciones de una plantilla. Los colores y el logo van sutiles."
+],
+[
+"Créditos",
+"Los topes están en Presupuesto y cada gasto en Créditos. Sin topes puestos no se produce nada."
+]
+],
+"Laboratorio": [
+[
+"Semana",
+"Estilo",
+"Hipótesis",
+"Qué pasa si se aprueba",
+"Muestra",
+"Decisión",
+"Métrica",
+"Resultado",
+"Conclusión"
+]
+],
+"Producción": [
+[
+"ID producción",
+"Fecha",
+"ID idea",
+"Hook",
+"Estado",
+"Paso actual",
+"Intentos",
+"Puntaje de selección",
+"Por qué se eligió",
+"Presentador",
+"Duración (s)",
+"Carpeta en Drive",
+"Guion",
+"Storyboard",
+"Caption",
+"Video",
+"Subtítulos",
+"Proyecto fuente",
+"Recursos",
+"Control de calidad",
+"Resultado de calidad",
+"Registro de créditos",
+"Créditos ElevenLabs",
+"Créditos Magnific",
+"IDs de voz",
+"Último error",
+"Inicio",
+"Última actualización",
+"Modo",
+"IDs de fotos",
+"Orden",
+"Versión"
+]
+],
+"Métricas": [
+[
+"Medido en",
+"Publication ID",
+"ID externo",
+"Enlace",
+"Origen",
+"Visualizaciones",
+"Alcance",
+"Likes",
+"Comentarios",
+"Compartidos",
+"Guardados",
+"Seguidores nuevos",
+"Tiempo medio (ms)",
+"Tasa de salto (%)",
+"Seguidores de la cuenta",
+"Publicaciones de la cuenta",
+"Publicado el",
+"Título"
+]
+],
+"Reportes": [
+[
+"Fecha",
+"Desde",
+"Hasta",
+"Muestra",
+"Qué funciona",
+"Qué no funciona",
+"Por qué podría ser",
+"Qué hacer",
+"Parámetro sugerido",
+"Confianza",
+"Origen",
+"Modelo",
+"Para V1: idea y hook",
+"Para V2: estilo, personaje y ejecución"
+]
+]
+},
+"calendario": {
+"Calendario": [
+[
+"Publication ID",
+"Content ID",
+"Tipo de registro",
+"Título",
+"Plataforma",
+"Cuenta de destino",
+"Formato",
+"Fecha de publicación",
+"Hora",
+"Zona horaria",
+"Estado",
+"Aprobación",
+"Responsable de aprobación",
+"Fecha de aprobación",
+"Versión del contenido",
+"Versión aprobada del contenido",
+"Idea de origen",
+"ID producción",
+"Campaña",
+"Objetivo",
+"Caption",
+"CTA",
+"Hashtags",
+"Guía interactiva",
+"Carpeta del paquete",
+"Archivo multimedia",
+"Portada",
+"Archivo del caption",
+"Metadata vigente",
+"Siguiente acción",
+"Publicado el",
+"ID externo",
+"URL de publicación",
+"Intentos",
+"Último error",
+"Última actualización",
+"Destino autorizado",
+"Fecha y hora autorizadas",
+"Huella aprobada",
+"Programación",
+"Validación",
+"Versión de la metadata"
+]
+],
+"Ejecuciones": [
+[
+"ID ejecución",
+"Fecha y hora",
+"Responsable",
+"Tipo de registro",
+"Content ID",
+"Publication ID",
+"Etapa",
+"Acción",
+"Estado anterior",
+"Estado nuevo",
+"Resultado",
+"Error",
+"Archivo o enlace",
+"Siguiente acción"
+],
+[
+"EJ-20270101-001",
+"2027-01-01 00:00",
+"Plantilla",
+"REAL",
+"",
+"",
+"",
+"Se creó el Calendario Editorial desde la plantilla",
+"",
+"",
+"OK",
+"",
+"",
+"Seguir INSTALAR_CON_CLAUDE.md"
+]
+],
+"Decisiones": [
+[
+"ID",
+"Fecha",
+"Decisión",
+"Quién",
+"Aplica a",
+"Estado",
+"Origen",
+"Tipo",
+"Content ID",
+"Publication ID",
+"Versión del contenido",
+"Huella aprobada",
+"Destinos autorizados",
+"Modo"
+],
+[
+"DEC-001",
+"2027-01-01",
+"Aprobar la idea autoriza producir, programar y publicar sin otra aprobación, si la pieza respeta la ficha. Un cambio sustancial pide otra autorización.",
+"Plantilla",
+"Todo el sistema",
+"Vigente",
+"Plantilla",
+"Regla"
+],
+[
+"DEC-002",
+"2027-01-01",
+"Cada idea se aprueba por separado y el color de la hoja basta. No se pregunta quién aprobó ni se pide confirmación en el chat. Claude nunca aprueba por su cuenta.",
+"Plantilla",
+"Todo el sistema",
+"Vigente",
+"Plantilla",
+"Regla"
+],
+[
+"DEC-003",
+"2027-01-01",
+"El contenido alterna tres estilos: Stickers hablando, Kurzgesagt y Vox. Los días son una preferencia.",
+"Plantilla",
+"Todo el sistema",
+"Vigente",
+"Plantilla",
+"Regla"
+],
+[
+"DEC-004",
+"2027-01-01",
+"El agente de ideas propone sin pensar en cómo se producirá. Producción le busca la forma a la idea aprobada, sin cambiar su mensaje.",
+"Plantilla",
+"Todo el sistema",
+"Vigente",
+"Plantilla",
+"Regla"
+],
+[
+"DEC-005",
+"2027-01-01",
+"Solo se publica en Instagram y en la cuenta autorizada. Con más de 2 horas de retraso no sale. Ninguna clave se guarda en hojas, Drive o chats.",
+"Plantilla",
+"Todo el sistema",
+"Vigente",
+"Plantilla",
+"Regla"
+]
+],
+"Estado del proyecto": [
+[
+"Grupo",
+"Elemento",
+"Estado o valor",
+"Siguiente acción",
+"Enlace",
+"Actualizado"
+],
+[
+"Interruptor",
+"Publicación automática",
+"APAGADA",
+"Solo la enciende quien aprueba, al final de la instalación"
+],
+[
+"Interruptor",
+"Candado de producción",
+"LIBRE",
+"Lo toma y lo suelta cada corrida. Se vence solo a los 150 minutos. No editar a mano"
+],
+[
+"Contador",
+"Próximo Content ID",
+"XXX-0001",
+"El primer número. Cambiar XXX por el prefijo de la marca"
+],
+[
+"Instalación",
+"Paso actual",
+"0 de 9",
+"Seguir INSTALAR_CON_CLAUDE.md"
+],
+[
+"Paquete",
+"agente_ideas.zip",
+"Sin subir",
+"Anotar ID y huella (sha256)"
+],
+[
+"Paquete",
+"motor.zip",
+"Sin subir",
+"Anotar ID y huella (sha256)"
+],
+[
+"Automatización",
+"Ideas diarias",
+"Sin crear"
+],
+[
+"Automatización",
+"Ideas semanales",
+"Sin crear"
+],
+[
+"Automatización",
+"Producción",
+"Sin crear"
+],
+[
+"Automatización",
+"Analista semanal",
+"Sin crear"
+],
+[
+"Herramienta",
+"Publicador de Instagram",
+"Sin instalar"
+],
+[
+"Herramienta",
+"Disparador",
+"Sin instalar. Opcional"
+]
+],
+"Listas": [
+[
+"Estado",
+"Qué significa",
+"Plataforma",
+"Código",
+"Cuenta autorizada",
+"Conexión",
+"Formato",
+"Etapa de producción",
+"Aprobación",
+"Resultado",
+"Sí o No",
+"Tipo de registro"
+],
+[
+"IDEA",
+"Idea registrada",
+"Instagram",
+"IG",
+"Por definir",
+"Sin conectar",
+"Reel",
+"01 Investigación",
+"Pendiente",
+"OK",
+"Sí",
+"REAL"
+],
+[
+"IN_PRODUCTION",
+"Contenido en producción",
+"Facebook",
+"FB",
+"Por definir",
+"Fuera de alcance",
+"Carrusel",
+"02 Idea y hooks",
+"Aprobada",
+"ERROR",
+"No",
+"TEST"
+],
+[
+"REVIEW",
+"Pendiente de revisión humana",
+"TikTok",
+"TT",
+"Por definir",
+"Fuera de alcance",
+"Historia",
+"03 Guion",
+"Cambios pedidos",
+"PENDIENTE"
+],
+[
+"APPROVED",
+"Versión aprobada por el responsable",
+"YouTube",
+"YT",
+"Por definir",
+"Fuera de alcance",
+"Video corto",
+"04 Storyboard y prompts",
+"Rechazada",
+"BLOQUEADO"
+],
+[
+"READY",
+"Archivos y metadatos verificados",
+"LinkedIn",
+"LI",
+"Por definir",
+"Fuera de alcance",
+"Imagen",
+"05 Audio",
+"Simulada"
+],
+[
+"SCHEDULED",
+"No se usa en la fase de Instagram",
+"X",
+"X",
+"Por definir",
+"Fuera de alcance",
+"Texto",
+"06 Imágenes"
+],
+[
+"PUBLISHING",
+"Publicación en proceso",
+"Threads",
+"TH",
+"Por definir",
+"Fuera de alcance",
+"Video",
+"07 Video"
+],
+[
+"PUBLISHED",
+"Publicación confirmada con enlace o ID externo",
+"",
+"",
+"",
+"",
+"",
+"08 Caption y CTA"
+],
+[
+"FAILED",
+"Error de publicación",
+"",
+"",
+"",
+"",
+"",
+"09 Control de calidad"
+],
+[
+"CANCELLED",
+"Publicación cancelada",
+"",
+"",
+"",
+"",
+"",
+"10 Paquete de publicación"
+],
+[
+"QUEUED",
+"En la cola del publicador. Solo lo pone él"
+]
+]
+}
+}

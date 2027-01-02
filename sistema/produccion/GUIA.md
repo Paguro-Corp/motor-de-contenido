@@ -1,5 +1,5 @@
 # Operación automática de {{marca_nombre}}: guía de producción
-Versión de plantilla 1.1. Es la guía de V2. Mandan las reglas DEC-001 a DEC-004. Responsable: {{aprobador}}.
+Motor {{version_motor}}. Es la guía de V2. Mandan las reglas DEC-001 a DEC-004. Responsable: {{aprobador}}.
 
 ## Variables de la marca
 Antes que nada: leer `Variables!A1:G80` de la Base de ideas con `_save_result_to_file` y ejecutar `python3 marca.py actualizar RESPUESTA`. Así un cambio de tono, colores, personajes u hora vale desde esta corrida. Si dice ALTO, no seguir: explica qué falta o qué dato exige reconstruir los paquetes.
@@ -41,7 +41,7 @@ Las columnas Enlace publicado, Fecha de publicación, Avance y Video final de Id
 Quién arranca la producción: el Disparador (Apps Script de la Base de ideas) al cambiar un color, y la tarea programada cada hora como respaldo.
 
 ## Simulacro
-Si `agenda` trae ideas en «simulacro» (empiezan por TEST-), son pruebas: no se asigna Content ID, no se gasta, no se crea nada en Drive ni en Calendario. Hacer `motor.py preparar`, `motor.py ensayo ejemplo_plan.json` (las voces del ejemplo vencen), `motor.py render` y `motor.py medir` (con voz de relleno falla solo la medida de música: es normal), una sola vez para todas. Después escribir «Prueba terminada» en la columna Estado de Plan semanal de cada una y una fila TEST en Ejecuciones con el resultado.
+Si `agenda` trae ideas en «simulacro» (empiezan por TEST-), son pruebas: no se asigna Content ID, no se gasta, no se crea nada en Drive ni en Calendario. Hacer `motor.py preparar`, `motor.py ensayo ejemplo_plan.json` (las voces del ejemplo vencen; sin personajes, `motor.py preparada EJEMPLO-SIN-PERSONAJES` y `ensayo plan.json`), `motor.py render` y `motor.py medir` (con voz de relleno falla solo la medida de música: es normal), una sola vez para todas. Después escribir «Prueba terminada» en la columna Estado de Plan semanal de cada una y una fila TEST en Ejecuciones con el resultado.
 
 ## Producción de una pieza, en orden
 0. `python3 motor.py preparar`. Hora real de {{marca_zona}} con la herramienta de hora: AHORA = AAAA-MM-DDTHH:MM.

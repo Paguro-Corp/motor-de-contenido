@@ -124,7 +124,7 @@ Repite todo en **otro proyecto de Claude**. Cada marca tiene sus hojas, sus carp
 
 ## ¿Vienes de la 1.0?
 
-Lee [docs/ACTUALIZAR.md](docs/ACTUALIZAR.md). Nada se actualiza solo.
+Lee [docs/VERSIONES.md](docs/VERSIONES.md). Nada se actualiza solo y no pierdes tus datos.
 
 ## Con Claude Code
 

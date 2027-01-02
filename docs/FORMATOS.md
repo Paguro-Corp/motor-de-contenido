@@ -24,7 +24,7 @@ La idea escoge el formato y el estilo. Nunca al revés.
 
 **Ninguno muestra producto real, espacios reales ni personas.** Una marca que dependa de eso no debe adaptarse a ellos: pausa los estilos y suma el suyo.
 
-Vox trae sus propias letras de periódico: no usa la fuente de títulos de la marca. Si el color de acento es oscuro, el resaltado sobre el titular pierde contraste: revísalo en el ensayo.
+Vox trae letras de periódico. Con `"letras":"marca"` en el plan usa la fuente de títulos de la marca. Con un acento oscuro, el resaltado se aclara solo para que el titular se lea.
 
 ## Sumar un estilo
 1. Carpeta en `sistema/produccion/modulos/<clave>/` con `modulo.json` y `GUIA.md`.

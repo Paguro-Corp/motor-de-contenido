@@ -11,7 +11,7 @@ Raíz del repositorio: la carpeta que contiene `skills/`, `herramientas/` y `sis
 - Un paso a la vez. Haz tú todo lo que puedas con los conectores; a la persona pídele solo decisiones, clics en sitios donde solo ella entra y claves, que pega ella misma y nunca en el chat.
 - Al terminar cada paso, comprueba, anota en Estado del proyecto la fila «Paso actual» («4 de 9») y di qué sigue. Para retomar, lee esa fila.
 - No enciendas nada que gaste o publique antes del paso 9.
-- Si la marca ya existe, no la reinstales: pregunta si quiere seguir, cambiar una variable o crear otra marca.
+- Si la marca ya existe, no la reinstales: pregunta si quiere seguir, cambiar una variable, actualizar la versión (`docs/VERSIONES.md`) o crear otra marca.
 
 ## 1. Cuentas y conexiones
 Comprueba qué conectores hay: Google Drive, Google Sheets, ElevenLabs y Magnific. Pide conectar los que falten. Meta, Supabase y Apps Script son del paso 8. Explica antes los costos de `docs/CONEXIONES.md`: créditos de ElevenLabs y Magnific, plan de Claude con tareas programadas y licencia de Remotion.
@@ -38,10 +38,10 @@ Sigue `docs/IDENTIDAD.md`. Si la marca no usa personajes, basta `logo`, `logo_da
 
 ## 6. Construir y subir
 1. `python3 herramientas/construir.py marca.json --identidad CARPETA`.
-2. Ensayo sin gasto con el motor construido: `motor.py preparar`, `motor.py ensayo ejemplo_plan.json`, `motor.py fotogramas`. Muestra la hoja de imágenes: ahí se ven colores, fuentes y personajes. Corrige hasta que le guste.
+2. Ensayo sin gasto con el motor construido: `motor.py preparar`, `motor.py ensayo ejemplo_plan.json`, `motor.py fotogramas`. Si la marca no usa personajes: `motor.py preparada EJEMPLO-SIN-PERSONAJES <PREFIJO>-0001` y `motor.py ensayo plan.json` en lugar del ejemplo. Muestra la hoja de imágenes: ahí se ven colores, fuentes y personajes. Corrige hasta que le guste.
 3. Subir `paquetes/agente_ideas.zip` y `paquetes/motor.zip` a `04_Paquetes`, sin conversión. El conector recibe unos 7 MB por archivo.
 4. Repetir `construir.py` con `--paquetes ID_IDEAS ID_MOTOR`. Las huellas deben ser las mismas.
-5. Anotar ID y huella en Estado del proyecto.
+5. Anotar ID y huella en Estado del proyecto. Crear `instalacion.json` con `versiones.py anotar` y subirlo a `04_Paquetes`: dice qué versión tiene la marca y permite volver atrás (`docs/VERSIONES.md`).
 6. Entregar `instrucciones_del_proyecto.md` y pedirle a la persona que pegue su texto completo en las instrucciones del proyecto de Claude. Repetirlo si más adelante cambian el nombre, la cuenta, la hora o quién aprueba.
 
 ## 7. Tareas automáticas

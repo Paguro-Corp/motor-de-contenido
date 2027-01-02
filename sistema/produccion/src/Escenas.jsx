@@ -208,9 +208,9 @@ const Cierre = ({ e, a }) => {
     <div style={{ opacity: a.opacity }}>
       <Img src={staticFile("logo_dark.webp")} style={{ position: "absolute", left: 390, top: 215, width: 300 }} />
       <div style={{ position: "absolute", left: 130, top: 370, width: 820, background: "#fff", borderRadius: 34, padding: "40px 40px 44px", boxShadow: "0 30px 60px rgba(0,0,0,.4)", fontFamily: FX, transform: `translateY(${a.y}px)`, textAlign: "center" }}>
-        <div style={{ fontSize: 44, fontWeight: 700, color: C.base, lineHeight: 1.2 }}>{e.texto}</div>
+        <div style={{ fontSize: 44, fontWeight: 700, color: C.base, lineHeight: 1.2, textWrap: "balance" }}>{e.texto}</div>
         {boton
-          ? <div style={{ marginTop: 34, display: "inline-block", background: hecho ? (e.accion === "like" ? C.rosa : C.base) : C.azul, color: "#fff", fontSize: 48, fontWeight: 700, padding: "24px 74px", borderRadius: 24, transform: `scale(${t >= e.t ? Pop(t, e.t + 0.35, 0.28) : 1})` }}>{hecho ? boton[1] : boton[0]}</div>
+          ? <div style={{ marginTop: 34, display: "inline-block", background: e.color === "acento" ? C.fucsia : hecho ? (e.accion === "like" ? C.rosa : C.base) : C.azul, color: "#fff", fontSize: 48, fontWeight: 700, padding: "24px 74px", borderRadius: 24, transform: `scale(${t >= e.t ? Pop(t, e.t + 0.35, 0.28) : 1})` }}>{hecho ? boton[1] : boton[0]}</div>
           : <div style={{ marginTop: 34, background: "#EEF1F5", borderRadius: 40, padding: "24px 34px", fontSize: 46, fontWeight: 700, color: C.base, textAlign: "left" }}><Escribe texto={e.palabra || ""} t0={e.t} t1={e.t + 0.5} /></div>}
       </div>
     </div>
@@ -246,14 +246,14 @@ const ChatNota = ({ e, a }) => {
   const t = useT();
   return (
     <div style={{ opacity: a.opacity }}>
-      <Tarjeta y={205} h={600} dy={a.y} fondo={WA.fondo}>
+      <Tarjeta y={205} h={e.sin_nota ? 770 : 600} dy={a.y} fondo={WA.fondo}>
         <WAHeader nombre={e.titulo} sub="en línea" />
         <div style={{ padding: "26px 28px", display: "flex", flexDirection: "column", gap: 18 }}>
           {e.mensajes.map((m, i) => <Burbuja key={i} t0={m.t} yo={m.yo} hora={m.hora} ancho={560} ticks={m.yo ? { azul: m.t + 0.4 } : null}><span style={{ fontSize: 44 }}>{m.texto}</span></Burbuja>)}
-          {t >= e.fin.t && <div style={{ ...aparece(t, e.fin.t), alignSelf: "center", background: C.base, color: "#fff", fontSize: 32, fontWeight: 600, padding: "12px 28px", borderRadius: 999 }}>{e.fin.texto}</div>}
+          {e.fin && t >= e.fin.t && <div style={{ ...aparece(t, e.fin.t), alignSelf: "center", background: C.base, color: "#fff", fontSize: 32, fontWeight: 600, padding: "12px 28px", borderRadius: 999 }}>{e.fin.texto}</div>}
         </div>
       </Tarjeta>
-      <NotaVoz t0={e.t0 + 0.05} t1={e.t1 - 0.1} y={840} foto={`stickers/${CL.clave}_neutral.webp`} nombre={`${e.nombre || CL.nombre} · nota de voz`} />
+      {!e.sin_nota && <NotaVoz t0={e.t0 + 0.05} t1={e.t1 - 0.1} y={840} foto={`stickers/${CL.clave}_neutral.webp`} nombre={`${e.nombre || CL.nombre} · nota de voz`} />}
     </div>
   );
 };
@@ -263,10 +263,10 @@ const FotoDato = ({ e, a }) => {
   const t = useT();
   return (
     <Tarjeta y={215} h={760} op={a.opacity} dy={a.y} fondo="#fff">
-      <div style={{ height: 690, overflow: "hidden", position: "relative" }}>
-        <Img src={staticFile(e.src)} style={{ width: 820, height: 690, objectFit: "cover", objectPosition: "50% 72%", transform: `scale(${interpolate(t, [e.t0, e.t1], [1.02, 1.16], clamp)})` }} />
-        <div style={{ position: "absolute", left: 28, bottom: 26, display: "flex", flexDirection: "column", gap: 14, alignItems: "flex-start" }}>
-          {e.chips.map((c, i) => t >= c.t && <div key={i} style={{ background: i ? C.fucsia : C.base, color: "#fff", fontSize: i ? 40 : 56, fontWeight: 700, padding: "14px 28px", borderRadius: 18, transform: `scale(${Pop(t, c.t, 0.25)})`, transformOrigin: "left bottom" }}>{c.texto}</div>)}
+      <div style={{ height: e.fuente ? 690 : 760, overflow: "hidden", position: "relative" }}>
+        <Img src={staticFile(e.src)} style={{ width: 820, height: e.fuente ? 690 : 760, objectFit: "cover", objectPosition: "50% 72%", transform: `scale(${interpolate(t, [e.t0, e.t1], [1.02, 1.16], clamp)})` }} />
+        <div style={{ position: "absolute", left: 28, right: 28, bottom: 26, display: "flex", flexDirection: "column", gap: 14, alignItems: "flex-start" }}>
+          {e.chips.map((c, i) => (c.ya || t >= c.t) && <div key={i} style={{ background: i ? C.fucsia : C.base, color: "#fff", fontSize: i ? 40 : 56, fontWeight: 700, padding: "14px 28px", borderRadius: 18, transform: `scale(${c.ya ? 1 : Pop(t, c.t, 0.25)})`, transformOrigin: "left bottom" }}>{c.texto}</div>)}
         </div>
       </div>
       <Fuente>{e.fuente}</Fuente>
@@ -524,7 +524,30 @@ const Cajas = ({ e, a }) => {
   );
 };
 
-export const TIPOS = { cajas: Cajas, contador: Contador, ficha: FichaProducto, cartel: Cartel, post_comentarios: PostComentarios, capas: CapasZapato, precio_opciones: PrecioOpciones, dos_cuentas: DosCuentas, chat_nota: ChatNota, foto_dato: FotoDato, paquetes: Paquetes, suma: Suma, chat_foto: ChatFoto, chat: ChatWA, notificaciones: Notificaciones, nota_voz: NotaDeVoz, lista: Lista, cifra: Cifra, calendario: Calendario, asistente: Asistente, comparacion: Comparacion, foto: FotoGrande, publicaciones: Publicaciones, metricas: Metricas, comentarios: PublicacionConComentarios, editor: EditorVideo, cierre: Cierre };
+// tres grupos sobre una foto: se enciende uno a la vez y después recibe su decisión. {src, titulo, paso?, items: [3 {texto, t | ya: true | espera: true, decision: {texto, t}}]}
+const Montones = ({ e, a }) => {
+  const t = useT(), n = e.items.length, w = 820 / n, sale = (x) => x.ya || (!x.espera && t >= x.t), activo = e.items.reduce((m, x, i) => (sale(x) && !x.ya ? i : m), -1);
+  return (
+    <Tarjeta y={215} h={760} op={a.opacity} dy={a.y} fondo={C.base}>
+      <Cabecera paso={e.paso}>{e.titulo}</Cabecera>
+      <div style={{ position: "absolute", top: 96, left: 0, right: 0, bottom: 0, overflow: "hidden" }}>
+        <Img src={staticFile(e.src)} style={{ width: 820, height: 664, objectFit: "cover", objectPosition: e.pos || "50% 60%" }} />
+        {e.items.map((x, i) => {
+          const pas = sale(x), on = activo === i, dec = x.decision && (x.ya || (pas && t >= x.decision.t));
+          return (
+            <div key={i} style={{ position: "absolute", left: i * w, top: 0, width: w, height: 664, background: claro(C.base, on ? 0 : activo < 0 ? 0.12 : 0.62), borderRight: i < n - 1 ? "3px solid rgba(255,255,255,.75)" : "none", boxSizing: "border-box", boxShadow: on ? `inset 0 0 0 8px ${C.fucsia}` : "none" }}>
+              <div style={{ position: "absolute", left: 14, top: 14, width: 62, height: 62, borderRadius: 31, background: pas ? C.fucsia : claro(C.base, 0.8), color: "#fff", fontSize: 36, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</div>
+              {pas && <div style={{ ...(x.ya ? {} : aparece(t, x.t)), position: "absolute", left: 10, right: 10, bottom: 118, background: "#fff", color: C.base, borderRadius: 14, padding: "12px 8px", fontSize: 33, fontWeight: 700, lineHeight: 1.12, textAlign: "center", textWrap: "balance" }}>{x.texto}</div>}
+              {dec && <div style={{ position: "absolute", left: 10, right: 10, bottom: 18, background: C.fucsia, color: "#fff", borderRadius: 14, padding: "12px 6px", fontSize: 33, fontWeight: 700, lineHeight: 1.12, textAlign: "center", transform: `scale(${x.ya ? 1 : Pop(t, x.decision.t, 0.28)})` }}>{x.decision.texto}</div>}
+            </div>
+          );
+        })}
+      </div>
+    </Tarjeta>
+  );
+};
+
+export const TIPOS = { montones: Montones, cajas: Cajas, contador: Contador, ficha: FichaProducto, cartel: Cartel, post_comentarios: PostComentarios, capas: CapasZapato, precio_opciones: PrecioOpciones, dos_cuentas: DosCuentas, chat_nota: ChatNota, foto_dato: FotoDato, paquetes: Paquetes, suma: Suma, chat_foto: ChatFoto, chat: ChatWA, notificaciones: Notificaciones, nota_voz: NotaDeVoz, lista: Lista, cifra: Cifra, calendario: Calendario, asistente: Asistente, comparacion: Comparacion, foto: FotoGrande, publicaciones: Publicaciones, metricas: Metricas, comentarios: PublicacionConComentarios, editor: EditorVideo, cierre: Cierre };
 
 export const Escena = ({ e }) => {
   const a0 = useEntrada(e.t0, e.tipo === "cierre" ? null : e.t1 + 0.05);

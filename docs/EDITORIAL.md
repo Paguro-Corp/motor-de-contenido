@@ -25,11 +25,11 @@ Ocho criterios de 0 a 10 y cinco objetivos con pesos propios.
 
 | Para | Pesa más |
 |---|---|
-| Reconocimiento | Hook, novedad, problema reconocible |
-| Comunidad | Problema reconocible, empuje a participar |
-| Educación | Utilidad |
-| Consideración | Problema reconocible, credibilidad |
-| Ventas | Cercanía con la oferta, problema, credibilidad |
+| Reconocimiento | Curiosidad, identificación, originalidad |
+| Comunidad | Curiosidad, identificación |
+| Educación | Relevancia |
+| Consideración | Investigación |
+| Ventas | Identificación, coherencia con el objetivo |
 
 Para que el puntaje sirva:
 - Un 5 es lo normal. Cada nivel está descrito en la hoja.
@@ -37,7 +37,14 @@ Para que el puntaje sirva:
 - El total lo calcula el código. Nadie lo escribe a mano.
 - Si casi todas sacan lo mismo, la evaluación se devuelve.
 
-**Su límite:** las notas las pone Claude. Ayudan a comparar; no predicen ventas ni alcance. El reporte semanal las contrasta con los resultados reales.
+**Quien escribe no califica.** Un evaluador aparte recibe las ideas a ciegas: sin autor, sin notas y en otro orden. Mandan sus notas.
+
+**Hablar de inteligencia artificial no suma ni resta.** Se habla de ella cuando le sirve a la audiencia, a la oferta y al mensaje.
+
+## Evaluación humana
+En esa pestaña, cualquiera del equipo pone una nota de 0 a 10 **sin mirar el puntaje**. `ideas.py contrastar` dice si el sistema ordena las ideas como las personas. Con menos de 20 notas es una pista. Si no coinciden, se ajustan los criterios, no las notas de las personas.
+
+**Su límite:** el evaluador también es Claude. Ayuda a comparar; no predice ventas ni alcance. Eso lo dicen las personas y las métricas.
 
 ## Parámetros
 | Parámetro | Efecto | Lo comprueba el código |

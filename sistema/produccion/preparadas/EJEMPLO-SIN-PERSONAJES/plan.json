@@ -1,0 +1,118 @@
+{
+ "id": "DEMO-0003",
+ "estilo": "Vox",
+ "letras": "marca",
+ "avatar": "narrador",
+ "produccion": "PROD-20270101-03",
+ "titulo": "Anotas los pedidos en papelitos",
+ "version": "1",
+ "direccion": "[warm]",
+ "clave": [
+  "papelitos",
+  "30",
+  "cuaderno",
+  "foto"
+ ],
+ "frases": [
+  {
+   "texto": "Anotas los pedidos en papelitos."
+  },
+  {
+   "texto": "¿Cuántos se pierden?"
+  },
+  {
+   "texto": "Casi uno de cada tres."
+  },
+  {
+   "texto": "Es un ejemplo con cifras inventadas: se pierden [30|treinta] de cada [100|cien]."
+  },
+  {
+   "texto": "Desde hoy, junta los papelitos en un solo lugar."
+  },
+  {
+   "texto": "Un cuaderno, siempre en la misma mesa."
+  },
+  {
+   "texto": "Y una foto al final del día."
+  },
+  {
+   "texto": "En cada pedido anota tres cosas: quién pidió, qué pidió y cuándo se entrega."
+  },
+  {
+   "texto": "Síguenos para más ideas para tu negocio."
+  }
+ ],
+ "escenas": [
+  {
+   "desde": "f1",
+   "tipo": "gancho"
+  },
+  {
+   "desde": "f3",
+   "tipo": "dato"
+  },
+  {
+   "desde": "f5",
+   "tipo": "mesa"
+  },
+  {
+   "desde": "f8",
+   "tipo": "gestos"
+  },
+  {
+   "desde": "f9",
+   "tipo": "cierre"
+  }
+ ],
+ "sfx": [
+  {
+   "f": "papel",
+   "en": "f2:pierden"
+  },
+  {
+   "f": "golpe",
+   "en": "f4:30"
+  },
+  {
+   "f": "papel",
+   "en": "f6:cuaderno"
+  },
+  {
+   "f": "papel",
+   "en": "f7:foto"
+  }
+ ],
+ "pantalla": [
+  "Pedidos en papelitos",
+  "¿Cuántos se pierden?",
+  "CASI UNO DE CADA TRES",
+  "30 de cada 100 se pierden",
+  "Cifra inventada",
+  "Solo para el ejemplo",
+  "UN SOLO LUGAR",
+  "JÚNTALOS",
+  "UN CUADERNO",
+  "Y UNA FOTO",
+  "QUIÉN PIDIÓ",
+  "QUÉ PIDIÓ",
+  "CUÁNDO SE ENTREGA",
+  "Más ideas para tu negocio",
+  "SÍGUENOS"
+ ],
+ "ejemplos": [
+  "30"
+ ],
+ "accion": "seguir",
+ "portada": {
+  "en": "f2:pierden",
+  "mas": 0.4,
+  "titulo": [
+   "¿Cuántos se pierden?"
+  ],
+  "y": 1400
+ },
+ "fuente": "Cifra inventada, solo para el ejemplo",
+ "cta": "Síguenos para más ideas para tu negocio",
+ "caption": "Un cuaderno y una foto al final del día.\n\nSíguenos para más ideas para tu negocio.\n\nFuente: cifra inventada, solo para el ejemplo. Voz hecha con IA.\n\n#TuMarca",
+ "hashtags": "#TuMarca"
+}

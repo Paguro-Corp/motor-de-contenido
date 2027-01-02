@@ -125,3 +125,20 @@ def mezcla(ideas,h,hoy):
         tope=(max(1,h.nivel('protagonismo de la ia',5))-1)*10
         if ia*100/len(en)>tope: r['avisos'].append(f'La IA es el tema de {ia} de {len(en)}; lo pedido es hasta {tope} %')
     return r
+
+# ---- Evaluación separada: quien escribe la idea no la califica
+VISIBLE=['Hook principal','Idea general','Contexto','Desarrollo','Solución','CTA','Caption','Objetivo de campaña','Perfil del ICP','Dato clave','Fuente','Enlace']
+def rangos(v):
+    o=sorted(range(len(v)),key=lambda k:v[k]);r=[0]*len(v);i=0
+    while i<len(o):
+        j=i
+        while j+1<len(o) and v[o[j+1]]==v[o[i]]: j+=1
+        for k in range(i,j+1): r[o[k]]=(i+j)/2
+        i=j+1
+    return r
+def acuerdo(a,b):
+    """Correlación de orden (Spearman), de -1 a 1. Con menos de 5 pares no dice nada."""
+    if len(a)<5: return None
+    x,y=rangos(a),rangos(b);mx,my=sum(x)/len(x),sum(y)/len(y);d=(sum((p-mx)**2 for p in x)*sum((q-my)**2 for q in y))**.5
+    return round(sum((p-mx)*(q-my) for p,q in zip(x,y))/d,2) if d else None
+def lectura(r): return 'Faltan datos' if r is None else 'Ordenan parecido' if r>=.6 else 'Coinciden a medias' if r>=.3 else 'No coinciden: revisar criterios antes de confiar en el puntaje'
