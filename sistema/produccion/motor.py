@@ -5,6 +5,7 @@
  preparada IDEA CONTENT-ID        copia las escenas y el plan ya listos de preparadas/IDEA, con su Content ID. Deja plan.json
  ensayo plan.json               tiempos calculados y voz en silencio, para armar y revisar las escenas SIN gastar créditos
  armar plan.json voz1.json ...  descarga las voces y calcula tiempos, subtítulos, música y efectos
+ storyboard plan.json           guion y storyboard en texto, con los tiempos del ensayo. Deja salida/guion_y_storyboard.md. No gasta
  fotogramas [segundos ...]      hoja de imágenes para revisar (sin segundos: 3 por escena)
  render                         portada.jpg, maestro.mp4 y video.mp4 (unos 5 minutos)
  maestro | codificar            lo mismo que render, en dos tandas, si un equipo lento pasa de 10 minutos
@@ -284,6 +285,21 @@ def sonido(dur,seed):
         ef('golpe',np.sin(2*np.pi*(95*tp-60*tp**2))*np.exp(-tp*24)+.35*n*np.exp(-tp*70))
         n=np.convolve(rng.normal(size=len(tp)),np.ones(5)/5,'same');ef('marcador',n*np.sin(np.pi*np.minimum(tp/.3,1))**.6*(1+.4*np.sin(2*np.pi*58*tp)))
 
+def rotulos(o):
+    """Los textos que se ven en una escena del plan."""
+    if isinstance(o,dict):
+        for k,v in o.items():
+            if k in('texto','titulo','linea','chico','grande') and isinstance(v,str): yield v
+            elif isinstance(v,(dict,list)): yield from rotulos(v)
+    elif isinstance(o,list):
+        for v in o: yield from rotulos(v)
+def storyboard(f):
+    p=leer_plan(f);ensayo(f);r=leer(R+'/src/data/reel.json');caps=leer(R+'/src/data/captions.json');L=[f"# {p['id']}: {p.get('titulo','')}",'',f"Estilo: {est(p)}. Presenta: {p['avatar']}. Dura unos {r['duracion']:.0f} segundos. Tiempos calculados, sin voz real.",'','## Guion','',' '.join(fichas(q['texto'])[1] for q in p['frases']),'','## Storyboard','','| # | Segundos | Se oye | Se ve |','|---|---|---|---|']
+    for n,(e,o) in enumerate(zip(r['escenas'],p['escenas']),1):
+        oye=''.join(c['text'] for c in caps if e['t0']-.02<=c['startMs']/1000<e['t1']-.02).strip();ve=' · '.join(dict.fromkeys(rotulos(o)))
+        L.append(f"| {n} | {e['t0']:.1f} a {e['t1']:.1f} | {oye} | {e['tipo'].replace('_',' ')}{': '+ve if ve else ''} |")
+    if p.get('pantalla'): L+=['','**Textos en pantalla:** '+' · '.join(p['pantalla'])]
+    L+=['','## Caption','',p.get('caption',''),'',f"**CTA:** {p.get('cta','')}"];os.makedirs(S,exist_ok=True);open(S+'guion_y_storyboard.md','w',encoding='utf-8').write('\n'.join(L)+'\n');print('Listo: salida/guion_y_storyboard.md')
 def navegador():
     for n in('google-chrome','chromium','chromium-browser','chrome'):
         if shutil.which(n): return shutil.which(n)
@@ -431,6 +447,7 @@ if __name__=='__main__':
         elif a[0]=='armar': armar(a[1],a[2:])
         elif a[0]=='preparada': preparada(a[1],a[2])
         elif a[0]=='ensayo': ensayo(a[1])
+        elif a[0]=='storyboard': storyboard(a[1])
         elif a[0]=='cuadros': cuadros()
         elif a[0]=='fotogramas': fotogramas(a[1:])
         elif a[0]=='medir': sys.exit(0 if medir() else 1)

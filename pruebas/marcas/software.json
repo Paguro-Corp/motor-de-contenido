@@ -1,0 +1,117 @@
+{
+ "que_es": "Empresa que le vende a empresas y sí habla de inteligencia artificial",
+ "punto_de_partida": "Dar a conocer",
+ "variables": {
+  "marca_zona": "America/Bogota",
+  "idioma": "es-CO",
+  "aprobador": "Ana Ejemplo",
+  "red_hora": "12:00",
+  "ideas_cantidad": "Las que hagan falta para las fechas vacías, más una reserva corta. Mejor pocas y buenas.",
+  "geografia": "Colombia",
+  "fuente_textos": "Inter",
+  "marca_nombre": "Cuadre",
+  "marca_prefijo": "CUA",
+  "marca_descripcion": "Programa de facturación y cierre de mes para contadores independientes.",
+  "marca_oferta": "Suscripción mensual con prueba gratis",
+  "icp_1": "Contadores independientes que llevan varias empresas y cierran el mes de noche.",
+  "objetivo": "Que los contadores independientes conozcan Cuadre y prueben un cierre.",
+  "investigacion_temas": "Calendario tributario, trabajo de los contadores, automatización de tareas repetidas.",
+  "cta": "Una sola acción por pieza.",
+  "tono": "Directo y con humor seco, de colega.",
+  "prohibido": "Dar asesoría tributaria. Prometer ahorros sin una cuenta hecha.",
+  "palabras_prohibidas": "revolucionario, mágico",
+  "temas_prioritarios": "Cierre de mes, clientes que no mandan papeles",
+  "color_oscuro": "#14161F",
+  "color_principal": "#3B4BC8",
+  "color_acento": "#0E7C66",
+  "color_acento_2": "#15997E",
+  "color_acento_3": "#E3B23C",
+  "fuente_titulos": "Sora",
+  "visual_imagenes": "Escritorios reales, pantallas con datos inventados y señalados como ejemplo.",
+  "voz_narrador": "VOZ_POR_ELEGIR"
+ },
+ "publico": [
+  {
+   "Nombre corto": "Contador independiente",
+   "Situación": "Lleva ocho empresas pequeñas y trabaja solo",
+   "Conocimiento tecnológico": "Medio",
+   "Familiaridad con IA": "La usa a veces",
+   "Dolores": "Los clientes mandan las facturas el último día, cuadra de noche",
+   "Deseos": "Cerrar temprano, tomar más clientes sin contratar",
+   "Objeciones": "Ya tengo mi Excel"
+  }
+ ],
+ "parametros": {
+  "Protagonismo de la IA": 6,
+  "Complejidad del lenguaje": 6
+ },
+ "cta": {
+  "comentar": true,
+  "seguir": true,
+  "guardar": true
+ },
+ "territorios": [
+  "A. Cierre de mes",
+  "B. Clientes difíciles",
+  "C. Automatizar sin miedo"
+ ],
+ "ideas": [
+  {
+   "ID": "IDEA-20270104-01",
+   "Hook principal": "El cliente que manda 40 facturas el día 30",
+   "Idea general": "Pedir las facturas por semana y con una fecha fija reparte el trabajo del mes",
+   "Contexto": "Casi todo llega junto al final",
+   "CTA": "Cuéntanos en los comentarios cuál es tu peor día 30",
+   "Caption": "Semana uno, semana dos, semana tres. Cuéntanos en los comentarios cuál es tu peor día 30. Fuente: Ejemplo de la marca",
+   "Objetivo de campaña": "Conversaciones",
+   "Perfil del ICP": "Contador independiente",
+   "Dolor": "Los clientes mandan las facturas el último día",
+   "Territorio": "B. Clientes difíciles",
+   "Veredicto": "Hacerla",
+   "Notas": {
+    "gancho": 7,
+    "dolor": 8,
+    "utilidad": 6,
+    "novedad": 6,
+    "claridad": 8,
+    "confianza": 4,
+    "accion": 8,
+    "oferta": 7
+   },
+   "Evaluada": "aparte",
+   "Evidencia": {},
+   "Motivo": "Es la escena exacta que un contador vive cada mes",
+   "Debilidad": "La salida depende de que el cliente quiera",
+   "Dato clave": "Ejemplo inventado: 40 facturas",
+   "Fuente": "Ejemplo de la marca",
+   "Enlace": "https://example.com/ejemplo"
+  },
+  {
+   "ID": "IDEA-20270104-02",
+   "Hook principal": "¿Le confiarías tu cierre a una IA?",
+   "Idea general": "Una IA puede clasificar facturas, y el contador revisa y firma",
+   "Contexto": "Hay miedo a que reemplace su criterio",
+   "CTA": "Síguenos para ver un cierre de verdad",
+   "Caption": "La IA ordena. Tú decides. Síguenos para ver un cierre de verdad.",
+   "Objetivo de campaña": "Seguidores",
+   "Perfil del ICP": "Contador independiente",
+   "Dolor": "Cuadra de noche",
+   "Territorio": "C. Automatizar sin miedo",
+   "Veredicto": "Corregir",
+   "Notas": {
+    "gancho": 7,
+    "dolor": 7,
+    "utilidad": 6,
+    "novedad": 6,
+    "claridad": 8,
+    "confianza": 5,
+    "accion": 7,
+    "oferta": 8
+   },
+   "Evaluada": "aparte",
+   "Evidencia": {},
+   "Debilidad": "La pregunta se ha hecho muchas veces y suena a anuncio",
+   "Arreglo": "Empezar mostrando una factura mal clasificada y quién la corrige"
+  }
+ ]
+}

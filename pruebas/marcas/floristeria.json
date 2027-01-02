@@ -1,0 +1,123 @@
+{
+ "que_es": "Comercio de barrio, sin personajes, quiere pedidos por chat",
+ "punto_de_partida": "Vender",
+ "variables": {
+  "marca_zona": "America/Bogota",
+  "idioma": "es-CO",
+  "aprobador": "Ana Ejemplo",
+  "red_hora": "12:00",
+  "ideas_cantidad": "Las que hagan falta para las fechas vacías, más una reserva corta. Mejor pocas y buenas.",
+  "geografia": "Colombia",
+  "fuente_textos": "Inter",
+  "marca_nombre": "Flores Clarita",
+  "marca_prefijo": "FLO",
+  "marca_descripcion": "Floristería de barrio que arma ramos por encargo.",
+  "marca_oferta": "Ramos para cumpleaños, aniversarios y fechas especiales, con domicilio en el barrio",
+  "icp_1": "Personas que quieren quedar bien con un detalle y se acuerdan a última hora.",
+  "objetivo": "Que la gente del barrio pida sus ramos por chat antes de cada fecha.",
+  "investigacion_temas": "Fechas para regalar, cuidado de flores, costumbres de regalo y precios de temporada.",
+  "cta": "Una sola acción por pieza, con una razón concreta.",
+  "tono": "Cálido, de vecina. Frases cortas.",
+  "prohibido": "Prometer que una flor dura más de lo que dura. Inventar clientes o testimonios.",
+  "palabras_prohibidas": "garantizado, baratísimo",
+  "temas_excluidos": "funerales famosos",
+  "color_oscuro": "#2B1B2E",
+  "color_principal": "#7A2E5D",
+  "color_acento": "#B0413E",
+  "color_acento_2": "#C85C7A",
+  "color_acento_3": "#E0A030",
+  "fuente_titulos": "Poppins",
+  "visual_imagenes": "Flores reales sobre mesas de madera, luz de ventana, manos sin rostro.",
+  "voz_narrador": "VOZ_POR_ELEGIR"
+ },
+ "publico": [
+  {
+   "Nombre corto": "Regala a última hora",
+   "Situación": "Trabaja todo el día y se acuerda de la fecha esa misma mañana",
+   "Contexto geográfico y comercial": "Vive o trabaja cerca, pide por chat",
+   "Consciencia del problema": "Lo siente cada vez",
+   "Conocimiento tecnológico": "Básico",
+   "Familiaridad con IA": "Ninguna",
+   "Lenguaje": "Cercano, con ejemplos de la casa",
+   "Dolores": "Se le olvidan las fechas, no sabe qué flor escoger, le da pena preguntar el precio",
+   "Deseos": "Quedar bien, no complicarse",
+   "Objeciones": "Las flores se mueren rápido, sale muy caro",
+   "Palabras que usa": "ramo, detalle, domicilio",
+   "Palabras que no entiende": "follaje, peonía, poscosecha"
+  }
+ ],
+ "cta": {
+  "escribir": "https://example.com/chat",
+  "guardar": true,
+  "compartir": true
+ },
+ "territorios": [
+  "A. Fechas que se olvidan",
+  "B. Cómo escoger",
+  "C. Cuidado en casa",
+  "D. Historias del barrio"
+ ],
+ "servicios": [
+  "Ramos por encargo",
+  "Domicilio en el barrio"
+ ],
+ "objetivos": {
+  "Pedidos por chat": "Ventas"
+ },
+ "ideas": [
+  {
+   "ID": "IDEA-20270104-01",
+   "Hook principal": "¿Qué fecha se te va a olvidar este mes?",
+   "Idea general": "Anotar hoy tres fechas y pedir el ramo una semana antes evita el afán",
+   "Contexto": "Casi todos los pedidos llegan el mismo día",
+   "CTA": "Escríbenos por el chat y apartamos tu fecha",
+   "Caption": "Cumpleaños, aniversario y el día que nadie recuerda. Escríbenos por el chat y apartamos tu fecha.",
+   "Objetivo de campaña": "Pedidos por chat",
+   "Perfil del ICP": "Regala a última hora",
+   "Dolor": "Se le olvidan las fechas",
+   "Territorio": "A. Fechas que se olvidan",
+   "Veredicto": "Hacerla",
+   "Notas": {
+    "gancho": 7,
+    "dolor": 8,
+    "utilidad": 7,
+    "novedad": 6,
+    "claridad": 8,
+    "confianza": 5,
+    "accion": 8,
+    "oferta": 8
+   },
+   "Evaluada": "aparte",
+   "Evidencia": {},
+   "Motivo": "Le nombra un olvido que le pasa cada mes y la salida es pedir ya",
+   "Debilidad": "Otras floristerías podrían decir algo parecido"
+  },
+  {
+   "ID": "IDEA-20270104-02",
+   "Hook principal": "El ramo que duró 9 días en la cocina de Marta",
+   "Idea general": "Cortar el tallo en diagonal y cambiar el agua cada dos días alarga la vida de las flores",
+   "Contexto": "La gente cree que las flores se mueren rápido",
+   "CTA": "Guárdalo para tu próximo ramo",
+   "Caption": "Un corte y agua limpia. Guárdalo para tu próximo ramo.",
+   "Objetivo de campaña": "Guardados",
+   "Perfil del ICP": "Regala a última hora",
+   "Dolor": "Las flores se mueren rápido",
+   "Territorio": "C. Cuidado en casa",
+   "Veredicto": "Descartar",
+   "Notas": {
+    "gancho": 6,
+    "dolor": 5,
+    "utilidad": 6,
+    "novedad": 4,
+    "claridad": 7,
+    "confianza": 2,
+    "accion": 5,
+    "oferta": 5
+   },
+   "Evaluada": "aparte",
+   "Evidencia": {},
+   "Debilidad": "Cuenta un caso con nombre y días que nadie ha comprobado",
+   "_espera": "falta"
+  }
+ ]
+}

@@ -6,7 +6,7 @@ from types import SimpleNamespace as N
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import calendario as K
 from marca import M,llano
-APR=M["aprobador"];CUENTA=M["red_cuenta"];RED=M.red;HORA=M["red_hora"]
+APR=M["aprobador"];CUENTA=M.get("red_cuenta","");RED=M.red;HORA=M["red_hora"]
 CAL=M['id_calendario'];BASE=M['id_base']
 PLAN=['Fecha de publicación','ID idea','Hook','Mensaje','Dato aprobado','Fuente','Presentador','CTA','Caption propuesto','Advertencias','Decisión','Palabras del aprobador','Fecha de la decisión','ID decisión','Content ID','Estado','Nota']
 IDEA=['ID idea','Hook','Mensaje','Dato aprobado','Fuente','CTA','Caption propuesto']   # lo que el responsable aprueba (DEC-004)

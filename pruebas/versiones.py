@@ -17,13 +17,15 @@ c['Calendario'].append(['PUB-1','DEMO-0001']);c['Decisiones'].append(['DEC-040',
 x=copia(H);p=V.plan('1.0.0',x);d=V.aplicar(copia(H),p)
 ver('La actualización no cambia ningún dato de la marca',not V.perdidos(H,d,p),V.perdidos(H,d,p))
 ver('Las ideas viejas siguen completas y en su fila',[f[:n] for f in d['base']['Ideas'][1:6]]==H['base']['Ideas'][1:6])
-ver('Agrega las tres pestañas y las columnas al final',{'Público','CTA','Puntaje'}<=set(d['base']) and d['base']['Ideas'][0][-7:][0]=='Origen' and d['base']['Ideas'][0][:n]==H['base']['Ideas'][0][:n])
+ver('Agrega las tres pestañas y las columnas al final',{'Público','CTA','Puntaje'}<=set(d['base']) and d['base']['Ideas'][0][-8:][0]=='Origen' and d['base']['Ideas'][0][-1]=='Recomendación' and d['base']['Ideas'][0][:n]==H['base']['Ideas'][0][:n])
 ver('Un objetivo propio no recibe puntaje inventado: se avisa',not(len(d['base']['Listas'][1])>4 and d['base']['Listas'][1][4]) and any('propio' in m for m in p['revisar_a_mano']))
 ver('El nivel que puso la marca se conserva',d['base']['Parámetros'][7][1]=='9')
 v={f[2]:f[3] if len(f)>3 else '' for f in d['base']['Variables'] if len(f)>2}
 ver('Variables conserva lo propio y suma lo nuevo',v['marca_nombre']=='Marca Real' and v['nota_propia']=='No tocar' and v.get('puntaje_minimo')=='65')
+ver('La columna del evaluador llega a Aprobar semana sin tocar las demás',d['base']['Aprobar semana'][6][14]=='Qué opina el evaluador' and 'Recomendación' in d['base']['Aprobar semana'][7][14] and d['base']['Aprobar semana'][6][:14]==H['base']['Aprobar semana'][6])
+z=copia(H);z['base']['Aprobar semana'][6]+=['Notas de la marca'];pz=V.plan('1.0.0',z);ver('Si la marca ya usaba esa columna, no se pisa',not pz['formulas_despues'] and any('ya tiene datos' in a for a in pz['revisar_a_mano']),pz['revisar_a_mano'])
 ver('Queda escrita la versión instalada',any(len(f)>2 and f[1]=='Versión instalada' and f[2]==V.CENTRAL for f in d['calendario']['Estado del proyecto']))
-q=V.plan(V.CENTRAL,copia(d));ver('Repetir la actualización no hace nada',not q['escribir_en_este_orden'] and not q['pestanas_nuevas'],q)
+q=V.plan(V.CENTRAL,copia(d));ver('Repetir la actualización no hace nada',not q['escribir_en_este_orden'] and not q['formulas_despues'] and not q['pestanas_nuevas'],q)
 y=copia(H);y['base']['Ideas'][3]+=['dato suelto']
 try: V.plan('1.0.0',y);ver('Un dato sin encabezado detiene la actualización',False)
 except V.Alto as z: ver('Un dato sin encabezado detiene la actualización','sin encabezado' in str(z))

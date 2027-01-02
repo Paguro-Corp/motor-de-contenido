@@ -1,0 +1,262 @@
+{
+ "que_es": "Causa social con un personaje y sin nada que vender",
+ "punto_de_partida": "Hacer comunidad",
+ "variables": {
+  "marca_zona": "America/Bogota",
+  "idioma": "es-CO",
+  "aprobador": "Ana Ejemplo",
+  "red_hora": "12:00",
+  "ideas_cantidad": "Las que hagan falta para las fechas vacías, más una reserva corta. Mejor pocas y buenas.",
+  "geografia": "Colombia",
+  "fuente_textos": "Inter",
+  "marca_nombre": "Huellas Amigas",
+  "marca_prefijo": "HUE",
+  "marca_descripcion": "Fundación que busca hogar para perros y gatos adultos.",
+  "marca_oferta": "Adopción acompañada y hogares de paso",
+  "icp_1": "Personas que quieren una mascota y piensan primero en un cachorro.",
+  "objetivo": "Que más personas consideren adoptar un animal adulto.",
+  "investigacion_temas": "Convivencia con mascotas, costos reales, adaptación y fechas en que aumentan los abandonos.",
+  "cta": "Una sola acción por pieza.",
+  "tono": "Alegre y honesto. Sin lástima.",
+  "prohibido": "Mostrar maltrato. Culpar a quien no puede adoptar. Pedir plata en una pieza de comunidad.",
+  "palabras_prohibidas": "pobrecito, última oportunidad",
+  "color_oscuro": "#1E2A20",
+  "color_principal": "#2F6B3C",
+  "color_acento": "#A8482B",
+  "color_acento_2": "#C7623F",
+  "color_acento_3": "#E2A93B",
+  "fuente_titulos": "Baloo 2",
+  "visual_imagenes": "Animales tranquilos en casas normales.",
+  "personaje_1": "Lola",
+  "personaje_1_voz": "VOZ_POR_ELEGIR"
+ },
+ "publico": [
+  {
+   "Nombre corto": "Quiere un cachorro",
+   "Situación": "Vive en apartamento y trabaja de día",
+   "Dolores": "No sabe si tendrá tiempo, teme que un adulto no se adapte",
+   "Deseos": "Compañía tranquila, no empezar de cero",
+   "Objeciones": "Un adulto ya trae mañas"
+  }
+ ],
+ "territorios": [
+  "A. Mitos",
+  "B. Primeros días",
+  "C. Historias"
+ ],
+ "ideas": [
+  {
+   "ID": "IDEA-20270104-01",
+   "Hook principal": "Un cachorro te despierta a las 3. Él ya no.",
+   "Idea general": "Un perro adulto ya duerme de noche y su carácter se conoce antes de adoptar",
+   "Contexto": "Mucha gente descarta a los adultos sin pensarlo",
+   "CTA": "Cuéntanos en los comentarios cómo duerme el tuyo",
+   "Caption": "Con un adulto sabes quién llega a tu casa. Cuéntanos en los comentarios cómo duerme el tuyo. Fuente: Experiencia de la fundación",
+   "Objetivo de campaña": "Conversaciones",
+   "Perfil del ICP": "Quiere un cachorro",
+   "Dolor": "No sabe si tendrá tiempo",
+   "Territorio": "A. Mitos",
+   "Veredicto": "Hacerla",
+   "Notas": {
+    "gancho": 8,
+    "dolor": 8,
+    "utilidad": 7,
+    "novedad": 8,
+    "claridad": 9,
+    "confianza": 5,
+    "accion": 8,
+    "oferta": 8
+   },
+   "Evaluada": "aparte",
+   "Evidencia": {
+    "gancho": "te despierta a las 3",
+    "dolor": "duerme de noche",
+    "novedad": "su carácter se conoce antes de adoptar",
+    "claridad": "sabes quién llega a tu casa",
+    "accion": "cómo duerme el tuyo",
+    "oferta": "Un perro adulto ya duerme de noche"
+   },
+   "Motivo": "Voltea la razón por la que escogen cachorro con algo que cualquiera entiende",
+   "Debilidad": "No todos los adultos duermen toda la noche: conviene decir «casi siempre»",
+   "Dato clave": "3 de la mañana, como ejemplo",
+   "Fuente": "Experiencia de la fundación",
+   "Enlace": "https://example.com/adopcion"
+  },
+  {
+   "ID": "IDEA-20270104-02",
+   "Hook principal": "Adopta con inteligencia artificial",
+   "Idea general": "Una IA escoge la mascota por ti",
+   "Contexto": "Es novedoso",
+   "CTA": "Síguenos para conocerla",
+   "Caption": "La IA escoge. Síguenos para conocerla.",
+   "Objetivo de campaña": "Seguidores",
+   "Perfil del ICP": "Quiere un cachorro",
+   "Dolor": "No sabe cuál escoger",
+   "Territorio": "A. Mitos",
+   "Veredicto": "Descartar",
+   "Notas": {
+    "gancho": 4,
+    "dolor": 2,
+    "utilidad": 2,
+    "novedad": 4,
+    "claridad": 5,
+    "confianza": 1,
+    "accion": 3,
+    "oferta": 1
+   },
+   "Evaluada": "aparte",
+   "Evidencia": {},
+   "Debilidad": "No resuelve ninguna duda real de quien quiere adoptar",
+   "_espera": "IA"
+  }
+ ],
+ "guion": {
+  "id": "HUE-9001",
+  "avatar": "P1",
+  "titulo": "Un cachorro te despierta a las 3. Él ya no.",
+  "clave": [
+   "cachorro",
+   "adulto",
+   "carácter",
+   "tres"
+  ],
+  "frases": [
+   {
+    "texto": "Un cachorro te despierta a las tres.",
+    "gesto": "sorpresa"
+   },
+   {
+    "texto": "Él ya no.",
+    "gesto": "guino"
+   },
+   {
+    "texto": "Un perro adulto casi siempre duerme de noche.",
+    "gesto": "feliz"
+   },
+   {
+    "texto": "Sabe esperar y ya conoce la calle.",
+    "gesto": "neutral"
+   },
+   {
+    "texto": "Y lo mejor: su carácter ya se conoce.",
+    "gesto": "feliz"
+   },
+   {
+    "texto": "Antes de adoptar puedes preguntar si es tranquilo, si le gustan los niños, si se queda solo.",
+    "gesto": "duda"
+   },
+   {
+    "texto": "Con un cachorro, eso lo descubres después.",
+    "gesto": "sorpresa"
+   },
+   {
+    "texto": "Con un adulto, sabes quién llega a tu casa.",
+    "gesto": "feliz"
+   },
+   {
+    "texto": "Cuéntanos en los comentarios cómo duerme el tuyo.",
+    "gesto": "guino"
+   }
+  ],
+  "escenas": [
+   {
+    "desde": "f1",
+    "tipo": "lista",
+    "titulo": "A las 3 de la mañana",
+    "items": [
+     {
+      "texto": "Cachorro: llora",
+      "en": "cachorro",
+      "estado": "no"
+     },
+     {
+      "texto": "Adulto: duerme",
+      "en": "f2:no",
+      "estado": "si"
+     }
+    ]
+   },
+   {
+    "desde": "f3",
+    "tipo": "lista",
+    "titulo": "Un perro adulto",
+    "items": [
+     {
+      "texto": "Duerme de noche",
+      "en": "duerme",
+      "estado": "si"
+     },
+     {
+      "texto": "Sabe esperar",
+      "en": "esperar",
+      "estado": "si"
+     },
+     {
+      "texto": "Conoce la calle",
+      "en": "calle",
+      "estado": "si"
+     }
+    ]
+   },
+   {
+    "desde": "f5",
+    "tipo": "lista",
+    "titulo": "Pregunta antes de adoptar",
+    "items": [
+     {
+      "texto": "¿Es tranquilo?",
+      "en": "tranquilo",
+      "estado": "si"
+     },
+     {
+      "texto": "¿Le gustan los niños?",
+      "en": "niños",
+      "estado": "si"
+     },
+     {
+      "texto": "¿Se queda solo?",
+      "en": "solo",
+      "estado": "si"
+     }
+    ]
+   },
+   {
+    "desde": "f7",
+    "tipo": "lista",
+    "titulo": "¿Cuándo lo sabes?",
+    "items": [
+     {
+      "texto": "Cachorro: después",
+      "en": "después",
+      "estado": "no"
+     },
+     {
+      "texto": "Adulto: desde hoy",
+      "en": "quién",
+      "estado": "si"
+     }
+    ]
+   },
+   {
+    "desde": "f9",
+    "tipo": "cierre",
+    "accion": "comentar",
+    "texto": "¿Cómo duerme el tuyo?",
+    "en": "comentarios",
+    "son": "click"
+   }
+  ],
+  "portada": {
+   "linea": "Un cachorro te despierta",
+   "chico": "a las 3.",
+   "grande": "Él ya no",
+   "gesto": "sorpresa"
+  },
+  "cta": "Cuéntanos en los comentarios cómo duerme el tuyo",
+  "hashtags": "#AdoptaAdulto",
+  "fuente": "",
+  "enlace": "",
+  "ejemplos": [],
+  "caption": "Con un adulto sabes quién llega a tu casa.\n\nCuéntanos en los comentarios cómo duerme el tuyo."
+ }
+}

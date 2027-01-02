@@ -1,0 +1,125 @@
+{
+ "que_es": "Servicio de salud: lo que no se puede prometer manda",
+ "punto_de_partida": "Enseñar",
+ "variables": {
+  "marca_zona": "America/Bogota",
+  "idioma": "es-CO",
+  "aprobador": "Ana Ejemplo",
+  "red_hora": "12:00",
+  "ideas_cantidad": "Las que hagan falta para las fechas vacías, más una reserva corta. Mejor pocas y buenas.",
+  "geografia": "Colombia",
+  "fuente_textos": "Inter",
+  "marca_nombre": "Sonrisa Norte",
+  "marca_prefijo": "SON",
+  "marca_descripcion": "Consultorio dental familiar.",
+  "marca_oferta": "Limpieza, calzas y control para niños y adultos, con cita",
+  "icp_1": "Familias que dejan la cita para después hasta que algo duele.",
+  "objetivo": "Que las familias entiendan qué pasa en una consulta y le pierdan el miedo.",
+  "investigacion_temas": "Higiene dental, hábitos de los niños, guías de entidades de salud y dudas antes de una cita.",
+  "cta": "Una sola acción por pieza. Nunca reemplaza una consulta.",
+  "tono": "Tranquilo y claro, como explicarle a un vecino.",
+  "prohibido": "Diagnosticar, recetar, prometer resultados o mostrar dolor. Usar fotos de pacientes.",
+  "palabras_prohibidas": "sin dolor, garantizado, milagroso, el mejor",
+  "temas_excluidos": "automedicación, blanqueamientos caseros",
+  "fuentes_autorizadas": "who.int, minsalud.gov.co",
+  "color_oscuro": "#102A33",
+  "color_principal": "#1D6F7A",
+  "color_acento": "#2E5FA8",
+  "color_acento_2": "#3C86B8",
+  "color_acento_3": "#D98F2B",
+  "fuente_titulos": "Nunito",
+  "visual_imagenes": "Consultorio limpio y cotidiano, cepillos, mesas de casa. Sin pacientes ni instrumentos en la boca.",
+  "voz_narrador": "VOZ_POR_ELEGIR"
+ },
+ "publico": [
+  {
+   "Nombre corto": "Familia que aplaza",
+   "Situación": "Padres con hijos en el colegio y poco tiempo",
+   "Dolores": "Le da miedo la consulta, no sabe cuánto demora, el niño no se deja cepillar",
+   "Deseos": "Salir rápido, que el niño no llore",
+   "Objeciones": "Si no duele, no voy",
+   "Palabras que no entiende": "profilaxis, sellantes, periodontal"
+  },
+  {
+   "Nombre corto": "Adulto que volvió",
+   "Situación": "Lleva años sin ir",
+   "Dolores": "Le da pena que lo regañen",
+   "Deseos": "Ponerse al día sin juicio"
+  }
+ ],
+ "cta": {
+  "guardar": true,
+  "compartir": true,
+  "comentar": true
+ },
+ "territorios": [
+  "A. Antes de la cita",
+  "B. En la casa",
+  "C. Dudas de los niños"
+ ],
+ "estilos": {
+  "Kurzgesagt": "Habitual",
+  "Vox": "Experimento"
+ },
+ "ideas": [
+  {
+   "ID": "IDEA-20270104-01",
+   "Hook principal": "Llevas años sin ir al odontólogo. ¿Te da pena?",
+   "Idea general": "En la primera cita se revisa y se hace un plan: nadie te va a regañar",
+   "Contexto": "Mucha gente aplaza por pena y no por dolor",
+   "CTA": "Mándaselo a alguien que lleva años aplazando",
+   "Caption": "Primero se mira, después se decide contigo. Mándaselo a alguien que lleva años aplazando.",
+   "Objetivo de campaña": "Compartidos",
+   "Perfil del ICP": "Adulto que volvió",
+   "Dolor": "Le da pena que lo regañen",
+   "Territorio": "A. Antes de la cita",
+   "Veredicto": "Hacerla",
+   "Notas": {
+    "gancho": 8,
+    "dolor": 8,
+    "utilidad": 6,
+    "novedad": 7,
+    "claridad": 8,
+    "confianza": 5,
+    "accion": 7,
+    "oferta": 7
+   },
+   "Evaluada": "aparte",
+   "Evidencia": {
+    "gancho": "¿Te da pena?",
+    "dolor": "Llevas años sin ir al odontólogo",
+    "claridad": "Primero se mira, después se decide contigo"
+   },
+   "Motivo": "Dice en voz alta la vergüenza que de verdad frena la cita",
+   "Debilidad": "No muestra qué pasa en esos primeros minutos"
+  },
+  {
+   "ID": "IDEA-20270104-02",
+   "Hook principal": "Limpieza sin dolor: así se siente",
+   "Idea general": "Una limpieza se hace sin dolor y toma poco tiempo",
+   "Contexto": "La gente teme que duela",
+   "CTA": "Guárdalo para antes de tu cita",
+   "Caption": "Así es la limpieza. Guárdalo para antes de tu cita.",
+   "Objetivo de campaña": "Guardados",
+   "Perfil del ICP": "Familia que aplaza",
+   "Dolor": "Le da miedo la consulta",
+   "Territorio": "A. Antes de la cita",
+   "Veredicto": "Corregir",
+   "Notas": {
+    "gancho": 5,
+    "dolor": 6,
+    "utilidad": 5,
+    "novedad": 4,
+    "claridad": 7,
+    "confianza": 2,
+    "accion": 5,
+    "oferta": 6
+   },
+   "Evaluada": "aparte",
+   "Evidencia": {},
+   "Debilidad": "Promete una sensación que nadie puede asegurar",
+   "Arreglo": "Contar los pasos de la limpieza y cuánto toma, sin prometer cómo se siente",
+   "_espera": "palabras prohibidas"
+  }
+ ]
+}

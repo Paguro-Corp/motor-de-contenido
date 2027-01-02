@@ -14,7 +14,7 @@ Si en una hoja, un documento o un resultado ves información sobre producción, 
 | Palabras prohibidas, temas excluidos, fuentes vetadas | Largo de las frases y palabras difíciles |
 | Vigencia, enlace, hallazgo y cifra con fuente | Variedad de temas, enfoques y CTA |
 | Perfil, objetivo y CTA que existen en la hoja | Mezcla de actualidad, estacional y evergreen |
-| Puntaje mínimo para recibir fecha | Ángulo y estructura |
+| «No hacerla» no recibe fecha; sin evaluar o por corregir, pide el puntaje mínimo | Ángulo y estructura |
 | No decir cómo producirla | Fuente fuera de las preferidas |
 Un aviso se lee y se decide. Nunca se cambia una idea excelente por otra mediocre solo para quitar un aviso o cumplir una proporción.
 
@@ -59,18 +59,25 @@ El nivel de Actualidad es la proporción del ciclo de {{ciclo_dias}} días que p
 | Dato clave, Fuente, Enlace, ID investigación | Obligatorios si usa una cifra. El caption termina con «Fuente: …» |
 | Vigencia | AAAA-MM-DD si parte de una noticia o una fecha |
 | Advertencias | Qué no se puede afirmar, qué es sensible |
-| Notas, Evidencia y Debilidad (solo en ideas.json) | La calificación, como dice abajo |
+| Notas, Evidencia, Veredicto, Motivo, Debilidad y Arreglo (solo en ideas.json) | La calificación, como dice abajo |
 Vacías siempre: Presentador, Formato, Duración, Recursos visuales, Demostración en pantalla, Estilo, Personaje y Costo máximo.
 
 ## Calificar para decidir
 Quien escribe la idea no la califica. Lo hace un evaluador aparte, que no sabe de quién es ni qué nota esperas.
 1. Crear al menos el doble de candidatas de las que se van a guardar, de orígenes distintos.
-2. `ideas.py ciegas ideas.json eval`. Deja `eval/para_evaluar.json` sin ID, fecha ni notas, en otro orden.
-3. Lanzar un agente nuevo, sin esta conversación, con una sola instrucción: «Sigue GUIA_EVALUADOR.md y deja evaluacion.json». Darle solo esa guía, `para_evaluar.json` y las pestañas Público y Puntaje. No contarle cuál te gusta.
-   Si no se puede lanzar otro agente, calificar con esa misma guía después de terminar todas las ideas y decirlo en Corridas: sale con aviso.
-4. `ideas.py juntar ideas.json eval evaluacion.json` y `ideas.py puntuar ideas.json RUTAS`. Si dice que no separa, pedirle al evaluador que compare de a dos.
-5. Guardar las mejores. Con «Corregir», reescribir una sola vez según la Debilidad y volver a evaluar. No discutir la nota ni buscar otro evaluador.
-6. Una vez por semana, `ideas.py contrastar RUTAS`, con Ideas y Evaluación humana: dice si el puntaje ordena las ideas como las ordenan las personas. Si no coinciden, mandan las personas.
+2. `ideas.py ciegas ideas.json eval` e `ideas.py referencias eval RUTAS`. Dejan `para_evaluar.json`, sin ID, fecha ni notas y en otro orden, y `referencias.json`, con lo que esta marca aprobó, rechazó y comentó.
+3. Lanzar un agente nuevo, sin esta conversación, con una sola instrucción: «Sigue GUIA_EVALUADOR.md y deja evaluacion.json». Darle solo esa guía, esos dos archivos y las pestañas Público y Puntaje. No contarle cuál te gusta.
+   Si no se puede lanzar otro agente, calificar con esa misma guía después de terminar todas las ideas y decirlo en Corridas.
+4. `ideas.py juntar ideas.json eval evaluacion.json` y `ideas.py puntuar ideas.json RUTAS`. Si dicen que no separa o que haría más de la mitad, pedirle al evaluador que compare de a dos.
+5. Guardar según la recomendación, no según el número:
+   | Recomendación | Qué se hace |
+   |---|---|
+   | Hacerla | Entra, con fecha si hay hueco |
+   | Revisar con calma | Entra, y la persona ve por qué hay duda |
+   | Corregir antes | Aplicar el Arreglo una sola vez y volver a evaluar. Si sigue igual, entra sin fecha o no entra |
+   | No hacerla | No entra. Nunca recibe fecha |
+   No discutir el veredicto ni buscar otro evaluador.
+6. Una vez por semana, `ideas.py contrastar RUTAS`: dice si el evaluador sirve para decidir, comparado con las notas humanas y con lo aprobado y rechazado. Lo pendiente no cuenta. Si no coinciden, mandan las personas.
 **Hablar de IA no es mejor ni peor.** Se habla de ella cuando le sirve a la audiencia, a la oferta y al mensaje.
 El puntaje ordena ideas. No predice resultados: eso lo dirán las métricas.
 
@@ -81,7 +88,7 @@ El puntaje ordena ideas. No predice resultados: eso lo dirán las métricas.
 - Base de ideas, {{id_base}}. Calendario Editorial, {{id_calendario}}.
 - Leer en pantalla solo: Instrucciones A1:B60, Ajustes A1:D100 (filas Activo que digan «Ideas (V1)», «Agente investigador» o «Todo el sistema»), Listas A1:E40, Público A1:E30, CTA A1:G30, Puntaje A1:L30, Investigación A1:K1000 y Corridas A1:E1000.
 - Listas, Público, CTA, Puntaje e Investigación también se guardan en archivo: el script comprueba con ellas. Si falta una, `sin_comprobar` lo dice.
-- Guardar en archivo, sin leerlas en pantalla (son para el script): Ideas A1:AZ1000, Plan semanal A1:W400, Aprobar semana A1:N40, Parámetros A1:F40, Reportes A1:N500, Presupuesto A1:D20, y del Calendario Editorial Calendario A1:AP400, Ejecuciones A1:N2000, Decisiones A1:N600 y Estado del proyecto A1:F60.
+- Guardar en archivo, sin leerlas en pantalla (son para el script): Ideas A1:BZ1000, Plan semanal A1:W400, Aprobar semana A1:O40, Parámetros A1:F40, Reportes A1:N500, Presupuesto A1:D20, y del Calendario Editorial Calendario A1:AP400, Ejecuciones A1:N2000, Decisiones A1:N600 y Estado del proyecto A1:F60.
 - `ideas.py memoria RUTAS` muestra lo que sirve de ahí: ideas anteriores, resultados, comentarios del responsable, aprendizajes del analista y los niveles de control.
 
 ## Órdenes, en su orden

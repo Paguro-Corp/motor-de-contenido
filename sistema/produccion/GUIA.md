@@ -22,7 +22,7 @@ Qué hacer: no producir o no programar, poner «Reautorizar» en la columna Esta
 
 ## Archivos y hojas
 - Calendario Editorial: {{id_calendario}} (Calendario A1:AP400, Ejecuciones A1:N2000, Decisiones A1:N600, Listas A1:L30, Estado del proyecto A1:F60).
-- Base de ideas: {{id_base}} (Aprobar semana A1:N40, Ideas A1:AZ1000, Plan semanal A1:W400, Estilos A1:H30, Laboratorio A1:I100, Parámetros A1:F40, Presupuesto A1:D20, Créditos A1:H1000, Producción A1:AF400, Ajustes A1:D100, Reglas de producción A1:B40).
+- Base de ideas: {{id_base}} (Aprobar semana A1:O40, Ideas A1:BZ1000, Plan semanal A1:W400, Estilos A1:H30, Laboratorio A1:I100, Parámetros A1:F40, Presupuesto A1:D20, Créditos A1:H1000, Producción A1:AF400, Ajustes A1:D100, Reglas de producción A1:B40).
 - 02_Produccion: {{id_carpeta_produccion}}. 03_Calendario: {{id_carpeta_publicaciones}}, con una carpeta por año, mes (01_Enero) y día.
 - Leer las pestañas con `_save_result_to_file: true` y pasar esas rutas (RUTAS) a `registrar.py`. Leerlas de nuevo justo antes de cada orden que vaya a escribir.
 - Escribir con update_values en el rango exacto que da el script y en su orden. Después, releer.

@@ -27,6 +27,7 @@ La idea escoge el formato y el estilo. Nunca al revés.
 Vox trae letras de periódico. Con `"letras":"marca"` en el plan usa la fuente de títulos de la marca. Con un acento oscuro, el resaltado se aclara solo para que el titular se lea.
 
 ## Sumar un estilo
+El paso a paso, con su plantilla y su comprobación, está en [NUEVO_ESTILO.md](NUEVO_ESTILO.md). En resumen:
 1. Carpeta en `sistema/produccion/modulos/<clave>/` con `modulo.json` y `GUIA.md`.
 2. En `modulo.json`: `familia` («escenas», «pieza» o «cuadros3d»), `personaje` (obligatorio u opcional), `cuenta_bien`, `no_sirve`, `pide` (cifra, fuente) y `fotos` (máximo por pieza).
 3. Una muestra con `motor.py ensayo`, su fila en Laboratorio y tu 🟢.

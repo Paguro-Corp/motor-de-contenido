@@ -17,6 +17,8 @@ Todo lo que distingue una marca de otra está en la pestaña **Variables** de su
 | Control | `aprobador` | Nombre y apellido de quien pone 🟢 |
 | Conexiones | `id_base`, `id_calendario`, `id_carpeta_principal`, `id_carpeta_produccion`, `id_carpeta_publicaciones` | El código largo del enlace de Drive |
 
+En la hoja, la columna **Obligatoria** dice cuándo hace falta cada una: «Sí» para tener ideas, «Para producir» o «Para publicar».
+
 ## Qué obliga a reconstruir
 | Cambio | Qué hay que hacer |
 |---|---|

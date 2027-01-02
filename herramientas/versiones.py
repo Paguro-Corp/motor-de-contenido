@@ -46,13 +46,22 @@ def hojas(rutas):
         cal=h in('Calendario','Ejecuciones','Decisiones','Estado del proyecto') or (h=='Listas' and 'Objetivo de campaña' not in v[0])
         x['calendario' if cal else 'base'][h]=v
     return x
+_P={}
 def plantilla(l):
+    """Las hojas en blanco. Se leen una sola vez: abrir el archivo toma varios segundos."""
+    if l not in _P: _P[l]=abrir_plantilla(l)
+    return {t:[list(f) for f in v] for t,v in _P[l].items()}
+def abrir_plantilla(l):
     import openpyxl
     w=openpyxl.load_workbook(R+'/plantillas/'+{'base':'Base_de_ideas','calendario':'Calendario_Editorial'}[l]+'.xlsx')
     return {t.title:[['' if c.value is None else str(c.value) for c in f] for f in t.iter_rows()] for t in w}
+def columna(s):
+    n=0
+    for q in s: n=n*26+ord(q)-64
+    return n
 def celda(v,f,c): return str(v[f][c]) if f<len(v) and c<len(v[f]) else ''
 def plan(desde,x):
-    ms=migraciones(desde);esc=[];nue=[];mano=[];P={l:plantilla(l) for l in('base','calendario')}
+    ms=migraciones(desde);esc=[];nue=[];mano=[];form=[];P={l:plantilla(l) for l in('base','calendario')}
     for m in ms:
         for l,ts in m['pestanas_nuevas'].items():
             nue+=[dict(libro=l,pestana=t,copiar_de='plantillas') for t in ts if t not in x[l]]
@@ -84,14 +93,23 @@ def plan(desde,x):
                         mano.append(f"Parámetros: insertar {len(nuevas)} filas debajo de la {u}, para no pisar el historial: {', '.join(f[0] for f in nuevas)}");continue
                 else: u=max(i for i,f in enumerate(v) if any(f))+1
                 a=max(len([c for c in f if c]) and max(i for i,c in enumerate(f) if c)+1 for f in nuevas);esc.append(dict(libro=l,range=f"'{t}'!A{u+1}",values=[f[:a] for f in nuevas]))
+        for l,ts in m.get('celdas_vacias',{}).items():   # un bloque nuevo de la plantilla, solo si ese lugar está vacío
+            for t,g in ts.items():
+                q=re.match(r'([A-Z]+)(\d+):([A-Z]+)(\d+)',g);a,b=columna(q[1]),columna(q[3]);f0,f1=int(q[2]),int(q[4]);v=x[l].get(t)
+                if v is None: mano.append(f'{t}: no se leyó. Copiar {g} de la plantilla si está vacío');continue
+                ya=[[celda(v,f-1,c-1) for c in range(a,b+1)] for f in range(f0,f1+1)];pl=[[celda(P[l][t],f-1,c-1) for c in range(a,b+1)] for f in range(f0,f1+1)]
+                if any(any(f) for f in ya):
+                    if [f[0] for f in ya[:1]]!=[f[0] for f in pl[:1]]: mano.append(f'{t}: {g} ya tiene datos de la marca. Poner ese bloque en otra columna, si se quiere')
+                    continue
+                form.append(dict(libro=l,range=f"'{t}'!{g}",values=pl))
         mano+=m.get('revisar_a_mano',[])
     for f,fila in enumerate(x['calendario'].get('Estado del proyecto',[])):
         if len(fila)>2 and fila[1]=='Versión instalada' and fila[2]!=CENTRAL: esc.append(dict(libro='calendario',range=f"'Estado del proyecto'!C{f+1}",values=[[CENTRAL]],antes=fila[2]))
-    return dict(de=desde,a=CENTRAL,pasos=[f"{m['de']} a {m['a']}: {m['resumen']}" for m in ms],pestanas_nuevas=nue,escribir_en_este_orden=esc,revisar_a_mano=mano,para_volver=[m['volver'] for m in ms])
+    return dict(de=desde,a=CENTRAL,pasos=[f"{m['de']} a {m['a']}: {m['resumen']}" for m in ms],pestanas_nuevas=nue,escribir_en_este_orden=esc,formulas_despues=form,revisar_a_mano=mano,para_volver=[m['volver'] for m in ms])
 def aplicar(x,p):
     """Ensaya el plan en memoria, para comprobarlo antes de tocar una hoja."""
     for n in p['pestanas_nuevas']: x[n['libro']][n['pestana']]=plantilla(n['libro'])[n['pestana']]
-    for e in p['escribir_en_este_orden']:
+    for e in p['escribir_en_este_orden']+p.get('formulas_despues',[]):
         h,g=e['range'].split('!');v=x[e['libro']][h.strip("'")];m=re.match(r'([A-Z]+)(\d+)',g);c=0
         for q in m[1]: c=c*26+ord(q)-64
         for i,f in enumerate(e['values']):

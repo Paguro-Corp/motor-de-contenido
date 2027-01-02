@@ -19,7 +19,8 @@
     "Ángulo",
     "Acción del CTA",
     "Papel de la IA",
-    "Notas del puntaje"
+    "Notas del puntaje",
+    "Recomendación"
    ],
    "Plan semanal": [
     "Acción del CTA"
@@ -37,6 +38,11 @@
   "calendario": {
    "Decisiones": 0,
    "Estado del proyecto": 1
+  }
+ },
+ "celdas_vacias": {
+  "base": {
+   "Aprobar semana": "O7:O40"
   }
  },
  "nombres_nuevos": {

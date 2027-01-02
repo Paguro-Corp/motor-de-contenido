@@ -37,12 +37,24 @@ Para que el puntaje sirva:
 - El total lo calcula el código. Nadie lo escribe a mano.
 - Si casi todas sacan lo mismo, la evaluación se devuelve.
 
-**Quien escribe no califica.** Un evaluador aparte recibe las ideas a ciegas: sin autor, sin notas y en otro orden. Mandan sus notas.
+## El evaluador
+**Quien escribe no califica.** Un agente aparte recibe las ideas a ciegas: sin autor, sin notas y en otro orden. Recibe también ejemplos de lo que la marca aprobó, rechazó y comentó.
+
+Primero dice si la haría, la corregiría o la descartaría. Después pone las notas. El sistema une las dos cosas:
+
+| Recomendación | Cuándo | Fecha |
+|---|---|---|
+| Hacerla | La haría, y dice por qué | Sí |
+| Revisar con calma | El veredicto y las notas se contradicen, o no está seguro | Sí, y lo ve la persona |
+| Corregir antes | Tiene arreglo, y dice cuál | Solo si llega al puntaje mínimo |
+| No hacerla | No le importa a esta persona | No |
+
+El veredicto pesa más que el número. Si haría más de la mitad, la evaluación se devuelve: así no ayuda a escoger.
 
 **Hablar de inteligencia artificial no suma ni resta.** Se habla de ella cuando le sirve a la audiencia, a la oferta y al mensaje.
 
 ## Evaluación humana
-En esa pestaña, cualquiera del equipo pone una nota de 0 a 10 **sin mirar el puntaje**. `ideas.py contrastar` dice si el sistema ordena las ideas como las personas. Con menos de 20 notas es una pista. Si no coinciden, se ajustan los criterios, no las notas de las personas.
+En esa pestaña, cualquiera del equipo pone una nota de 0 a 10 **sin mirar el puntaje**. `ideas.py contrastar` dice si el evaluador sirve para decidir: compara su orden con las notas humanas, y su recomendación con lo aprobado y lo rechazado. **Lo pendiente no cuenta:** esperar no es rechazar. Con menos de 20 notas es una pista. Si no coinciden, se ajustan los criterios, no las notas de las personas.
 
 **Su límite:** el evaluador también es Claude. Ayuda a comparar; no predice ventas ni alcance. Eso lo dicen las personas y las métricas.
 

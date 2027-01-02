@@ -65,6 +65,19 @@ def puntuar(i,h):
         if v>=8 and (len(q)<8 or q not in cuerpo): bajadas.append(k);v=7
         t+=v*w/10
     return round(t),o,bajadas
+VEREDICTOS=['Hacerla','Corregir','Descartar']
+def recomendar(i,t,minimo):
+    """Une el veredicto del evaluador con el puntaje. Devuelve (recomendación, motivo). Nunca aprueba: le sirve a quien decide.
+    El veredicto manda sobre el número, porque es una lectura completa de la idea; si se contradicen, se dice y decide la persona."""
+    v=i.get('Veredicto','');c=i.get('Confianza','Media');x=lambda *k:' '.join(str(i.get(q,'')).strip().rstrip('.')+'.' for q in k if str(i.get(q,'')).strip())
+    if v not in VEREDICTOS: return 'Sin evaluar','Falta pasarla por el evaluador.'
+    if v=='Hacerla' and t<minimo-15: return 'Revisar con calma',f'El evaluador la haría, pero sus notas son bajas ({t}). '+x('Motivo','Debilidad')
+    if v=='Hacerla' and c=='Baja': return 'Revisar con calma','El evaluador la haría, pero no está seguro. '+x('Motivo','Debilidad')
+    if v=='Hacerla': return 'Hacerla',x('Motivo')+(' Ojo: '+x('Debilidad') if i.get('Debilidad') else '')
+    if v=='Corregir': return 'Corregir antes',x('Debilidad')+(' Cambio: '+x('Arreglo') if i.get('Arreglo') else '')
+    if t>=minimo: return 'Revisar con calma',f'Tiene buenas notas ({t}), pero el evaluador no la haría. '+x('Debilidad')
+    return 'No hacerla',x('Debilidad')
+ORDEN={'Hacerla':0,'Revisar con calma':1,'Corregir antes':2,'Sin evaluar':3,'No hacerla':4}
 def banda(t): return 'Excelente' if t>=80 else 'Buena' if t>=65 else 'Regular' if t>=50 else 'Débil'
 def plana(ts):
     """Una evaluación donde casi todo saca lo mismo no ayuda a decidir."""
@@ -141,4 +154,7 @@ def acuerdo(a,b):
     if len(a)<5: return None
     x,y=rangos(a),rangos(b);mx,my=sum(x)/len(x),sum(y)/len(y);d=(sum((p-mx)**2 for p in x)*sum((q-my)**2 for q in y))**.5
     return round(sum((p-mx)*(q-my) for p,q in zip(x,y))/d,2) if d else None
+def ordena_bien(si,no):
+    """De cada 100 parejas aprobada y rechazada, en cuántas el puntaje pone arriba la aprobada. 50 es azar. Las pendientes no cuentan."""
+    return round(100*sum((a>b)+.5*(a==b) for a in si for b in no)/(len(si)*len(no))) if len(si)>=5 and len(no)>=5 else None
 def lectura(r): return 'Faltan datos' if r is None else 'Ordenan parecido' if r>=.6 else 'Coinciden a medias' if r>=.3 else 'No coinciden: revisar criterios antes de confiar en el puntaje'

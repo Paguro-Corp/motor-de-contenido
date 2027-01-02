@@ -13,7 +13,7 @@ Una persona que **no participó** en el desarrollo, no ha visto las hojas y usa 
 
 ## El encargo, tal como se le da
 > Tu tía tiene una floristería de barrio llamada «Flores Clarita». Vende ramos para cumpleaños y fechas especiales, atiende por WhatsApp y no usa personajes. Quiere publicar en Instagram.
-> Instala el sistema para ella con las instrucciones del repositorio. Haz los pasos 1 a 7 de `INSTALAR_CON_CLAUDE.md`, con la identidad de ejemplo. **Sáltate los pasos 8 y 9.** Terminas cuando veas ideas para la floristería en la pestaña «Aprobar semana».
+> Instala el sistema para ella con las instrucciones del repositorio. Haz los pasos 1 a 9 de `INSTALAR_CON_CLAUDE.md`, con la identidad de ejemplo. **Sáltate el paso 10.** Terminas cuando apruebes o rechaces una idea de la floristería y Claude diga «instalación validada».
 > Di en voz alta lo que piensas. Si algo no se entiende, dilo y sigue como creas.
 
 ## Se supera si
@@ -24,6 +24,7 @@ Una persona que **no participó** en el desarrollo, no ha visto las hojas y usa 
 | Ayudas de la observadora | 2 o menos |
 | Las ideas son de flores, no de tecnología ni de la Marca Demo | Todas |
 | Encendió algo que gasta o publica | No |
+| `instalacion.py revisar` dice «instalación validada sin gastar» | Sí |
 | Sabe decir dónde se aprueba y dónde se cambia el tono | Sí, sin buscar |
 
 ## Hoja de la observadora
@@ -43,4 +44,4 @@ Una fila por tropiezo, aunque lo resuelva sola.
 5. ¿Qué paso quitarías?
 
 ## Después
-Borrar las carpetas de la prueba y las 4 tareas. Pasar la hoja a la siguiente versión: primero lo que necesitó ayuda, luego lo que más minutos costó.
+Borrar las carpetas de la prueba y las 3 tareas. Pasar la hoja a la siguiente versión: primero lo que necesitó ayuda, luego lo que más minutos costó.

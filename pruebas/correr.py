@@ -19,6 +19,9 @@ corre('Recorrido completo sobre las hojas plantilla',P+['pruebas/plantillas.py']
 corre('Los 21 puntos del diagnóstico de la 1.0',P+['pruebas/brechas_v1_1.py'],R)
 corre('Criterio editorial y universalidad',P+['pruebas/editorial.py'],R)
 corre('Actualizar y volver atrás, sin perder datos',P+['pruebas/versiones.py'],R)
+corre('Cuatro marcas distintas, el mismo código',P+['pruebas/marcas.py'],R)
+corre('Sumar un estilo sin tocar el motor',P+['pruebas/estilos.py'],R)
+corre('Hoja maestra',P+['pruebas/maestra.py'],R)
 if shutil.which('node'):
     corre('Publicador, con Google e Instagram simulados',['node','pruebas.js'],T+'/e/publicador');corre('Disparador',['node','pruebas.js'],T+'/e/disparador')
 if '--todo' in sys.argv: corre('Rastros de otra marca o claves',P+['pruebas/limpio.py'],R)

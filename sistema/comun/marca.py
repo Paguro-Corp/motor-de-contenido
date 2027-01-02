@@ -7,11 +7,11 @@ Los valores viven en la pestaña «Variables» de la Base de ideas; marca.json e
 """
 import json,os,re,sys,unicodedata
 AQUI=os.path.dirname(os.path.abspath(__file__));RUTA=os.environ.get('MARCA_JSON') or os.path.join(AQUI,'marca.json')
-IDEAS=['marca_nombre','marca_prefijo','marca_descripcion','marca_oferta','marca_zona','aprobador','icp_1','objetivo','investigacion_temas','cta','ideas_cantidad','tono','prohibido','red_cuenta','red_hora','id_base','id_calendario']
+IDEAS=['marca_nombre','marca_prefijo','marca_descripcion','marca_oferta','marca_zona','aprobador','icp_1','objetivo','investigacion_temas','cta','ideas_cantidad','tono','prohibido','red_hora','id_base','id_calendario']
 # Con valor por defecto: una hoja de la 1.0 que no las tiene sigue funcionando igual.
 DEFECTO={'idioma':'es','duracion_min':'26','duracion_max':'62','ciclo_dias':'14','ventana_noticia':'30','reserva_max':'5','puntaje_minimo':'65'}
 NUMEROS=['duracion_min','duracion_max','ciclo_dias','ventana_noticia','reserva_max','puntaje_minimo']
-PRODUCIR=['color_oscuro','color_principal','color_acento','color_acento_2','color_acento_3','fuente_titulos','fuente_textos','visual_imagenes','id_carpeta_produccion','id_carpeta_publicaciones']
+PRODUCIR=['color_oscuro','color_principal','color_acento','color_acento_2','color_acento_3','fuente_titulos','fuente_textos','visual_imagenes','id_carpeta_produccion','id_carpeta_publicaciones','red_cuenta']
 PUBLICAR=['ig_id','meta_app_id','imagen_prueba']
 VACIO={'','por definir','pendiente'}
 # Datos que cambian qué cuenta publica, quién aprueba o dónde se escribe: no se aceptan a mitad de camino sin reconstruir los paquetes.
@@ -73,7 +73,7 @@ def actualizar(r):
     d=leer_tabla(j.get('values') or j.get('content',{}).get('values') or []);mal=errores(d)
     if mal: raise Falta('Variables con problemas:\n- '+'\n- '.join(mal))
     if os.path.isfile(RUTA):
-        a=cargar();d=para_ideas(d) if a.get('alcance')=='ideas' else d;c=[k for k in FIJAS if a.get(k) and a[k]!=d.get(k)]
+        a=cargar();d=para_ideas(d) if a.get('alcance')=='ideas' else d;c=[k for k in FIJAS if a.get(k)!=d.get(k) and (a.get(k) or (d.get(k) and a.get('alcance')!='ideas'))]   # poner por primera vez la cuenta también exige reconstruir el motor
         if c: raise Falta(f"Cambió {', '.join(c)}. Eso decide quién aprueba, qué cuenta publica o dónde se escribe: reconstruir los paquetes con herramientas/construir.py y actualizar las tareas")
     json.dump(d,open(RUTA,'w',encoding='utf-8'),ensure_ascii=False,indent=1);print(f"Variables de {d['marca_nombre']} al día: {sum(bool(v) for v in d.values())} con valor.")
 if __name__=='__main__':

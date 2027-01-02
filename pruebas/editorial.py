@@ -47,11 +47,31 @@ L=[idea(k,Puntaje='95',Debilidad='ninguna') for k in range(1,7)];r=m.ideas(L);o=
 ver('El evaluador no ve ID, puntaje, notas ni debilidad',not any(k in x for x in z for k in('ID','Puntaje','Notas','Evidencia','Debilidad','Fecha de publicación')) and 'IDEA-' not in J.dumps(z),z[0])
 ver('Las recibe en otro orden',list(cl.values())!=[i['ID'] for i in L],cl)
 J.dump([dict(codigo=c,Notas=dict.fromkeys(NOTAS,3+k),Evidencia={},Debilidad='floja') for k,c in enumerate(cl)][:5],open(m.T+'/ev/e.json','w'));ver('Si falta calificar una, se devuelve',alto(m.corre('i','ideas.py','juntar',r,m.T+'/ev',m.T+'/ev/e.json'),'no calificó'))
-J.dump([dict(codigo=c,Notas=dict.fromkeys(NOTAS,2+k),Evidencia={},Debilidad='floja') for k,c in enumerate(cl)],open(m.T+'/ev/e.json','w'));o=m.corre('i','ideas.py','juntar',r,m.T+'/ev',m.T+'/ev/e.json');q=J.load(open(r));ver('Mandan las notas del evaluador y se ven las diferencias',all(i['Evaluada']=='aparte' and i['Debilidad']=='floja' for i in q) and len(o['diferencias_de_3_o_mas'])>=1,o)
+E=lambda f:J.dump([dict(codigo=c,Notas=dict.fromkeys(NOTAS,2+k),Evidencia={},Debilidad='floja',**f(k)) for k,c in enumerate(cl)],open(m.T+'/ev/e.json','w'));jun=lambda:m.corre('i','ideas.py','juntar',r,m.T+'/ev',m.T+'/ev/e.json')
+E(lambda k:{});ver('Sin veredicto, la evaluación se devuelve',alto(jun(),'debe decir'))
+E(lambda k:dict(Veredicto='Descartar'));ver('Un «floja» no alcanza: la debilidad debe servir para decidir',alto(jun(),'frase que sirva'))
+HA=dict(Veredicto='Hacerla',Motivo='Le nombra algo que le pasó esta semana');DE=dict(Veredicto='Descartar');CO=dict(Veredicto='Corregir',Arreglo='Abrir con el cuaderno perdido y no con la pregunta')
+_E=E;E=lambda f:_E(f) or J.dump([{**z,'Debilidad':'floja porque no muestra ningún negocio'} for z in J.load(open(m.T+'/ev/e.json'))],open(m.T+'/ev/e.json','w'))
+E(lambda k:HA);ver('Un evaluador que haría todo no ayuda a escoger: se devuelve',alto(jun(),'no ayuda a escoger'))
+E(lambda k:CO if k<2 else DE if k<4 else HA);o=m.corre('i','ideas.py','juntar',r,m.T+'/ev',m.T+'/ev/e.json');q=J.load(open(r));ver('Mandan las notas del evaluador y se ven las diferencias',all(i['Evaluada']=='aparte' and i['Debilidad'].startswith('floja') for i in q) and len(o['diferencias_de_3_o_mas'])>=1,o)
+o=m.corre('i','ideas.py','puntuar',r);ver('Ordena por recomendación y dice por qué',[z['recomendacion'] for z in o['orden']]==['Hacerla','Hacerla','Corregir antes','Corregir antes','No hacerla','No hacerla'] and all(len(z['por_que'])>20 for z in o['orden']),o['orden'])
+X=dict(Evaluada='aparte',Debilidad='No muestra a quién le pasa');F={'Fecha de publicación':'2027-01-06'};alta=dict.fromkeys(NOTAS,7);baja=dict.fromkeys(NOTAS,4)
+o=P(m,[idea(Notas=baja,**X,**DE,**F)]);ver('«No hacerla» no recibe fecha',alto(o,'no la haría'),o)
+o=P(m,[idea(Notas=baja,**X,**CO,**F)]);ver('Por corregir y con nota baja, tampoco: dice qué cambiar',alto(o,'Primero corregir') and 'cuaderno perdido' in o,o)
+def rec(o): h=m.H['Ideas'][0];return next(c for c in o['escribir_en_este_orden'] if c['range'].startswith("'Ideas'!A"))['values'][0][h.index('Recomendación')]
+o=P(m,[idea(Notas=dict.fromkeys(NOTAS,6),**X,**HA,**F)]);ver('«Hacerla» entra aunque el número quede corto: el puntaje no descarta solo',isinstance(o,dict) and rec(o).startswith('Hacerla. Le nombra'),o)
+o=P(m,[idea(Notas=alta,**X,**DE,**F)]);ver('Si notas y veredicto se contradicen, decide la persona y se le dice',isinstance(o,dict) and rec(o).startswith('Revisar con calma'),o)
+ver('La persona lo ve en Aprobar semana','Recomendación' in m.H['Aprobar semana'][7][14] and m.H['Aprobar semana'][6][14]=='Qué opina el evaluador')
 o=m.corre('i','ideas.py','proponer',A,m.ideas([idea()]));ver('Una idea calificada por quien la escribió entra con aviso',any('evaluador' in a for v in o['avisos_creativos'].values() for a in v),o['avisos_creativos'])
 h=Marca();cab=h.H['Ideas'][0];h.H['Ideas']=[cab]+[[{'ID':f'I{k}','Puntaje':str(50+5*k),'Estado':'🟢 APROBADO' if k>3 else '🟡 PENDIENTE'}.get(c,'') for c in cab] for k in range(7)]
 h.H['Evaluación humana']=h.H['Evaluación humana'][:1]+[[f'I{k}','','Ana',str(9-k),'Sí','',''] for k in range(7)];o=h.corre('i','ideas.py','contrastar');ver('Detecta cuando el puntaje va al revés que las personas',o['acuerdo_de_orden']==-1 and 'No coinciden' in o['lectura'],o)
 h.H['Evaluación humana']=h.H['Evaluación humana'][:4];ver('Con pocas notas humanas no concluye',h.corre('i','ideas.py','contrastar')['lectura']=='Faltan datos')
+w=Marca();cab=w.H['Ideas'][0];T=lambda l:[cab]+[[x.get(c,'') for c in cab] for x in l]
+w.H['Ideas']=T([{'ID':f'I{k}','Hook principal':f'h{k}','Puntaje':str(40+5*k),'Recomendación':'Hacerla. x' if k>6 else 'No hacerla. x','Estado':'🟢 APROBADO' if k>5 else '🟡 PENDIENTE'} for k in range(12)]);o=w.corre('i','ideas.py','contrastar')
+ver('Sin rechazadas no mide aciertos: pendiente no es rechazada','Faltan datos' in o['aprobada_arriba_de_rechazada'] and o['sirve_para_decidir']=='Todavía no se sabe' and o['errores_que_mas_importan']['dijo_no_hacerla_y_se_aprobo']==1,o)
+q=w.corre('i','ideas.py','referencias',w.T+'/ref');z=J.load(open(w.T+'/ref/referencias.json'));ver('Las pendientes no entran como ejemplos de lo que no gusta',q['no_le_gustaron']==0 and q['le_gustaron']==6 and q['aviso'],q)
+w.H['Ideas']=T([{'ID':f'I{k}','Hook principal':f'h{k}','Puntaje':str(40+5*k),'Estado':'🟢 APROBADO' if k>5 else '🔴 RECHAZADO','Comentario del aprobador':'Muy genérica' if k==2 else ''} for k in range(12)]);o=w.corre('i','ideas.py','contrastar');ver('Con aprobadas y rechazadas dice si sirve para decidir',o['aprobada_arriba_de_rechazada'].startswith('100 ') and o['sirve_para_decidir'].startswith('Sí'),o)
+w.corre('i','ideas.py','referencias',w.T+'/ref');z=J.load(open(w.T+'/ref/referencias.json'));ver('El evaluador aprende del criterio: primero lo que tiene comentario',z['no_le_gustaron'][0]['comentario']=='Muy genérica',z['no_le_gustaron'][:1])
 a=idea(1,Notas=dict.fromkeys(NOTAS,6));b=idea(2,Notas=dict.fromkeys(NOTAS,6),**{'Idea general':'Dictarle los encargos a una IA evita que se pierdan'});o=punt(m,[a,b]);ver('Hablar de IA no suma ni resta puntos',o['orden'][0]['puntaje']==o['orden'][1]['puntaje'])
 # Mezcla por ciclo
 def ciclo(niv,noticias,total=10):

@@ -1,6 +1,31 @@
 # Cambios
 
-## 1.1.0, candidata, enero de 2027
+## 1.1.0, candidata 2, enero de 2027
+El motor es universal: recibe el contexto de cualquier marca sin cambiar su código.
+
+**Instalación**
+- Diez pasos. Los nueve primeros no gastan y solo piden Google.
+- `instalacion.py`: valida el contexto, llena las dos hojas, dice en qué paso va y avisa si algo se encendió sin terminar.
+- Cuatro puntos de partida: dar a conocer, enseñar, hacer comunidad y vender.
+- Ya no hace falta cuenta de Instagram para tener ideas.
+
+**Evaluador**
+- Dice si haría la idea, por qué y qué le cambiaría. El número queda en segundo lugar.
+- Aprende de lo aprobado, lo rechazado y los comentarios de la marca.
+- Su opinión se ve en Aprobar semana. No reciben fecha «No hacerla», ni «Corregir antes» con nota baja.
+- `contrastar` dice si sirve para decidir. Una idea pendiente ya no se confunde con una rechazada.
+
+**Varias marcas**
+- Hoja maestra, `maestra.py` y skill `administrar`.
+
+**Estilos**
+- `estilo.py` crea y comprueba un estilo sin tocar el motor.
+- `motor.py storyboard`: guion y storyboard en texto, sin gastar.
+
+**Documentos**
+- Guías de marca nueva, estilo nuevo y hoja maestra. Informe de limitaciones. Qué hacer si una actualización sale mal.
+
+## 1.1.0, candidata 1, enero de 2027
 **Ideas**
 - Filtro de entrada: detiene lo comprobable y solo avisa sobre lo creativo.
 - Mezcla de actualidad, estacional y evergreen, medida por ciclo.

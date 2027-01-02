@@ -1,4 +1,4 @@
-# Manual de uso
+# Manual de usuario
 
 Para quien aprueba. Se lee en 5 minutos.
 
@@ -12,7 +12,20 @@ Abre la **Base de ideas**, pestaña **Aprobar semana**, y pon el color de cada i
 | 🟡 PENDIENTE | Nada. Espera tu decisión |
 | 🔴 RECHAZADO | No se hace. Si ya estaba programado, se cancela |
 
-Antes de poner 🟢 mira cuatro cosas: el **hook**, el **mensaje**, el **dato con su fuente** y las **advertencias**.
+Antes de poner 🟢 mira cuatro cosas: el **hook**, el **mensaje**, el **dato con su fuente** y **qué opina el evaluador**.
+
+## Qué opina el evaluador
+
+Otro agente lee cada idea sin saber quién la escribió y te dice qué haría:
+
+| Dice | Qué significa | Tú |
+|---|---|---|
+| Hacerla | La publicaría mañana, y dice por qué | Si estás de acuerdo, 🟢 |
+| Corregir antes | Hay algo bueno, y dice qué cambiar | Pide el cambio, o apruébala así si te gusta |
+| Revisar con calma | Sus notas y su veredicto no coinciden | Decide tú: ahí tu criterio vale más |
+| No hacerla | No llega a tu hoja de la semana | Nada |
+
+Es una opinión, no una orden. **Cuando pongas 🔴, escribe por qué** en «Comentario del aprobador» de la pestaña Ideas: así aprende tu criterio. Dejar una idea en 🟡 no le dice nada.
 
 ¿Cambiaste de opinión? Cambia el color. Funciona hasta que empieza el envío a Instagram. Lo ya publicado se borra desde Instagram.
 
@@ -42,6 +55,7 @@ Abre un chat en el proyecto de tu marca y escribe:
 | `Reproduce DEMO-0007: la voz va muy rápido` | Lo corrige, sin pagar otra vez lo que sirve |
 | `Ajusta: menos humor en los hooks` | Lo aplica desde la próxima corrida |
 | `Mezcla` | Te dice cuánta actualidad y qué temas hay en las próximas fechas |
+| `¿Sirve el evaluador?` | Compara lo que recomendó con lo que tú decidiste y con las notas del equipo |
 | `Estado` | Te dice cómo va todo |
 | `Créditos` | Te dice cuánto has gastado |
 
@@ -61,6 +75,7 @@ No cambies el **prefijo**: numera todas tus piezas.
 | Más o menos noticias | **Parámetros**, Actualidad |
 | Que venda más, o menos | **Parámetros**, Intención comercial, y las acciones activas en **CTA** |
 | Que hable más sencillo | **Parámetros**, Complejidad del lenguaje |
+| Que el evaluador entienda tu gusto | Comenta los 🔴 y llena **Evaluación humana** |
 | Que entienda mejor a tu cliente | **Público**: escribe sus dolores y deseos con sus palabras |
 | Que premie otra cosa al calificar | **Puntaje**. Los pesos de cada objetivo suman 100 |
 | Que no toque un tema | **Variables**, Temas excluidos |

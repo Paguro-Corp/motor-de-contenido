@@ -1,131 +1,105 @@
-# Instalar con Claude, paso a paso
+# Manual de instalación, paso a paso con Claude
 
-Tú pegas un mensaje, Claude hace el trabajo y te dice qué sigue. Son 9 pasos. Puedes parar cuando quieras: el avance queda guardado en tu hoja.
+Tú pegas un mensaje, Claude hace el trabajo y te dice qué sigue. Son 10 pasos. Puedes parar cuando quieras: el avance queda guardado en tu hoja.
 
-**Hasta el paso 9 no se publica nada ni se hace ningún video de pago.** La única excepción es si le pides a Claude crear tus personajes en el paso 5: primero te dice cuánto cuesta.
+**Los pasos 1 a 9 no gastan créditos ni publican nada.** Solo necesitas Google Drive y Google Sheets. Las voces, las imágenes e Instagram se conectan en el paso 10, si algún día quieres producir.
 
 > 🔒 **Nunca pegues contraseñas, claves ni tokens en el chat.** Cuando haga falta una, Claude te dice en qué página pegarla.
 
-## Antes de empezar
+| Paso | Qué decides tú | Tiempo |
+|---|---|---|
+| 1. Contexto de la empresa | Quién es la marca y quién aprueba | 5 min |
+| 2. Cliente ideal y oferta | A quién le hablas y qué vendes | 10 min |
+| 3. Estrategia de contenido | Qué buscas y qué le pides a la gente | 5 min |
+| 4. Parámetros editoriales | Cuánta noticia, cuánta venta, qué tono | 5 min |
+| 5. Identidad visual | Colores, letras, logo y personajes, o ninguno | 10 min |
+| 6. Estilos | Cuáles respetan a tu marca | 2 min |
+| 7. Herramientas | Confirmar las hojas y las tareas | 15 min |
+| 8. Primeras ideas | Nada: las lees | 15 min |
+| 9. Aprobación | El color de cada idea | 5 min |
+| 10. Producción y publicación | Si enciendes, y cuánto gastar | Cuando quieras |
 
+Los tiempos son una estimación. Todavía no los ha medido una persona nueva.
+
+## Antes de empezar
 1. **Sube el plugin.** En claude.ai abre **Plugins**, **Add**, **Upload plugin**, y elige `dist/motor-de-contenido.plugin`. Si tu cuenta no muestra esa opción, adjunta ese mismo archivo en el chat y dilo en el primer mensaje.
 2. **Crea un proyecto** en Claude con el nombre de tu marca. Todo se hace dentro de él.
 3. **Conecta Google Drive y Google Sheets** en Plugins, con la cuenta de Google donde vivirá todo.
 
-## Paso 1. Cuentas y conexiones
-
-Pega esto en un chat nuevo del proyecto:
-
-```text
-Usa la skill «instalar» del plugin motor-de-contenido. Quiero montar el sistema para mi marca.
-Empieza por el paso 1: revisa qué conexiones tengo, dime cuáles faltan y cuánto cuesta cada una.
-Ve un paso a la vez y explícame como si no supiera de tecnología.
-```
-
-✅ Listo cuando Claude diga que Drive, Sheets, ElevenLabs y Magnific responden.
-
-## Paso 2. Comprobar el equipo
-
-```text
-Sigue con el paso 2: corre las pruebas del sistema y dime el resultado.
-```
-
-✅ Listo cuando diga **TODO BIEN**. No se conecta a nada y no gasta.
-
-## Paso 3. Contarle de tu marca
-
+## Pasos 1 a 4. Contar quién eres
 Si tienes manual de marca, sitio web o documentos, adjúntalos.
 
 ```text
-Paso 3: hazme la entrevista de marca. Lee primero lo que te adjunté y pregúntame solo lo que falte.
-Si dudo, propón tú una opción. Incluye mi público, qué le puedo pedir a la gente, mis objetivos y si uso personajes.
-Al final muéstrame la tabla completa para aprobarla.
+Usa la skill «instalar» del plugin motor-de-contenido. Quiero montar el sistema para mi marca.
+Haz los pasos 1 a 4: contexto, cliente ideal y oferta, estrategia y parámetros editoriales.
+Lee primero lo que te adjunté y pregúntame solo lo que falte. Si dudo, propón tú una opción.
+Ofréceme un punto de partida: dar a conocer, enseñar, hacer comunidad o vender.
+Al final muéstrame todo en una tabla para aprobarla. Explícame como si no supiera de tecnología.
 ```
 
 ✅ Listo cuando apruebes la tabla. Qué significa cada dato: [docs/VARIABLES.md](docs/VARIABLES.md). Cómo se deciden las ideas: [docs/EDITORIAL.md](docs/EDITORIAL.md).
 
-## Paso 4. Crear las carpetas y las hojas
-
+## Pasos 5 y 6. Cómo se ve
 ```text
-Paso 4: crea en mi Drive las carpetas y las dos hojas con las plantillas, llena Variables con lo que aprobé
-y dame los enlaces.
+Pasos 5 y 6: revisa mi logo, colores, letras y personajes, y dime qué falta.
+Dime qué estilos respetan mi marca y cuáles no. Haz un ensayo sin gastar y muéstrame las imágenes.
 ```
+
+¿No tienes personajes? Basta el logo. ¿Todavía no tienes logo? Di «usa la identidad de ejemplo» y sigue: sirve para ensayar, no para publicar. ¿Ningún estilo te sirve? Sigue igual: las ideas no dependen de eso.
+
+✅ Listo cuando veas tus colores y letras en las imágenes.
+
+## Paso 7. Herramientas
+```text
+Paso 7: crea en mi Drive las carpetas y las dos hojas ya llenas con lo que aprobé. Construye y sube mis paquetes,
+crea las tareas automáticas de ideas y dame el archivo instrucciones_del_proyecto.md.
+```
+
+**Ahora tú:** abre tu proyecto en Claude, busca las **instrucciones del proyecto** y pega ahí todo el texto de ese archivo. Es el system prompt de tu marca.
 
 ✅ Listo cuando abras las dos hojas y veas tu marca en la pestaña **Variables**.
 
-## Paso 5. Personajes, voces y logo
-
-Lo que ya tengas, súbelo a la carpeta `01_Identidad`.
-
+## Paso 8. Primeras ideas
 ```text
-Paso 5: revisa mi carpeta 01_Identidad y dime qué falta. Si no tengo personajes, propón dos,
-dime cuántos créditos cuesta crearlos y espera mi sí. Ayúdame también a escoger las voces.
+Paso 8: corre Ideas diarias una vez. Muéstrame qué propuso, qué descartó el evaluador y por qué.
 ```
 
-✅ Listo cuando estén los gestos de cada personaje, las voces y el logo en claro y oscuro. ¿Tu marca no usa personajes? Basta el logo y una voz. ¿Todavía no los tienes? Di «usa la identidad de ejemplo» y sigue: sirve para ensayar, no para publicar.
+✅ Listo cuando haya ideas en 🟡 en la pestaña **Aprobar semana**, con la opinión del evaluador al lado.
 
-## Paso 6. Armar tu versión
+## Paso 9. Aprobar
+Esto lo haces tú. En **Aprobar semana**, pon 🟢 o 🔴 a cada idea. Con 🔴, escribe por qué en «Comentario del aprobador» de la pestaña Ideas: así el evaluador aprende tu criterio.
 
 ```text
-Paso 6: construye los paquetes de mi marca, haz un ensayo sin gastar y muéstrame las imágenes.
-Dime también qué estilos respetan mi marca y cuáles no. Cuando me gusten, súbelos a 04_Paquetes y dame el archivo instrucciones_del_proyecto.md.
+Paso 9: revisa mi instalación completa y dime si está validada sin gastar.
 ```
 
-**Ahora tú:** abre tu proyecto en Claude, busca las **instrucciones del proyecto** y pega ahí todo el texto de ese archivo. Es el system prompt de tu marca: con él, cualquier chat del proyecto sabe qué hacer.
+✅ Listo cuando Claude diga **instalación validada**. Poner 🟢 no gasta: producción sigue bloqueada. **Puedes quedarte aquí** y usar solo las ideas.
 
-✅ Listo cuando veas tus colores, letras y personajes, te gusten, y las instrucciones estén pegadas.
-
-## Paso 7. Tareas automáticas
-
-```text
-Paso 7: crea las 4 tareas automáticas con los textos y horarios de mi marca. Arranca una vez las ideas
-y muéstrame lo que propuso.
-```
-
-✅ Listo cuando haya ideas en 🟡 en la pestaña **Aprobar semana**. Pon los colores que quieras: producción sigue bloqueada, así que no gasta.
-
-## Paso 8. Conectar Instagram
-
-El paso más largo. Necesitas una cuenta de Instagram **profesional y pública**.
+## Paso 10. Producir y publicar, cuando quieras
+El paso más largo. Necesitas ElevenLabs, Magnific, Supabase, Meta y una cuenta de Instagram **profesional y pública**. Costos: [docs/CONEXIONES.md](docs/CONEXIONES.md).
 
 ```text
-Paso 8: guíame para instalar el publicador. Un clic a la vez: Supabase, Meta y Apps Script.
-Dime siempre en qué casilla pego cada clave. Yo las pego, tú no las veas.
-```
-
-✅ Listo cuando los pasos 1 a 5 del publicador digan **BIEN**. Guía completa: [docs/PUBLICADOR.md](docs/PUBLICADOR.md).
-
-¿Quieres probar sin publicar? Salta este paso. El sistema hace los videos y los deja en Drive.
-
-## Paso 9. Prueba real y encendido
-
-```text
-Paso 9: revisa que no quede ningún dato de relleno. Dime qué topes de gasto pongo y por qué.
-Hagamos un solo video real, y cuando lo apruebe te digo si encendemos.
+Paso 10: quiero producir. Dime qué me falta conectar, cuánto cuesta y qué topes de gasto me recomiendas.
+Ayúdame a escoger las voces y crea la tarea de Producción. Después guíame con el publicador, un clic a la vez. Yo pego las claves, tú no las veas.
 ```
 
 Aquí decides tú, con tus manos:
-
 1. En **Presupuesto**, los 4 topes. Después, Producción en **Automática**.
-2. En **Aprobar semana**, una sola idea en 🟢.
-3. Cuando el video te guste, en Apps Script: `modo_LIVE`. En **Estado del proyecto**: Publicación automática en **ENCENDIDA**.
+2. En **Aprobar semana**, una sola idea en 🟢. Mira ese video completo.
+3. Cuando te guste, en Apps Script: `modo_LIVE`. En **Estado del proyecto**: Publicación automática en **ENCENDIDA**.
 
-✅ Listo cuando veas la primera publicación en Instagram.
+✅ Listo cuando veas la primera publicación en Instagram. Guía del publicador: [docs/PUBLICADOR.md](docs/PUBLICADOR.md).
 
 ## Si algo se corta
-
 ```text
-Sigue la instalación donde quedamos. Mira el Paso actual en Estado del proyecto.
+Sigue la instalación donde quedamos. Revisa en qué paso voy y qué falta.
 ```
 
-## Para montar otra marca
-
-Repite todo en **otro proyecto de Claude**. Cada marca tiene sus hojas, sus carpetas, sus tareas, su Supabase y su cuenta. Nada se comparte, salvo este repositorio.
-
-## ¿Vienes de la 1.0?
-
-Lee [docs/VERSIONES.md](docs/VERSIONES.md). Nada se actualiza solo y no pierdes tus datos.
+## Después
+- El día a día: [MANUAL_DE_USO.md](MANUAL_DE_USO.md).
+- Montar otra marca: [docs/NUEVA_MARCA.md](docs/NUEVA_MARCA.md). Cada una va en **otro proyecto de Claude**.
+- Ver todas tus marcas juntas: [docs/HOJA_MAESTRA.md](docs/HOJA_MAESTRA.md).
+- Actualizar o volver atrás: [docs/VERSIONES.md](docs/VERSIONES.md). Nada se actualiza solo y no pierdes tus datos.
 
 ## Con Claude Code
-
 Abre la carpeta del repositorio y escribe «instalar». `CLAUDE.md` le dice qué hacer. Los conectores y las tareas programadas se manejan desde claude.ai.

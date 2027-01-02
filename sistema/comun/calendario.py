@@ -43,7 +43,7 @@ IMAGEN = {"image/jpeg","image/jpg","image/png","image/gif"}
 CERRADOS = {"PUBLISHED","CANCELLED"}
 FIJOS = {"PUBLISHED","CANCELLED","PUBLISHING","SCHEDULED"}
 # Fase C: única red y cuenta autorizadas (DEC-005). Lo real no puede salir por otra.
-UNICA = {M.red:M["red_cuenta"]}
+UNICA = {M.red:M.get("red_cuenta") or "SIN CUENTA AUTORIZADA"}
 APR, PRE = M["aprobador"], M["marca_prefijo"]
 INTERNO, EN_COLA = "Solo calendario interno", "En cola del publicador"
 MB = 1024*1024
@@ -365,7 +365,7 @@ def o_programar(e, a):
     r["Tipo de registro"] = "TEST" if cid.startswith("TEST") else "REAL"
     if r["Tipo de registro"] == "TEST" and a.cuenta != "SIMULADA": raise Alto("Un TEST solo usa la cuenta SIMULADA.")
     if r["Tipo de registro"] == "REAL" and a.cuenta == "SIMULADA": raise Alto("La cuenta SIMULADA es solo para TEST.")
-    if r["Tipo de registro"] == "REAL" and UNICA and UNICA.get(a.plataforma) != a.cuenta: raise Alto("En esta fase solo se publica en Instagram, en la cuenta "+M["red_cuenta"]+".")
+    if r["Tipo de registro"] == "REAL" and UNICA and UNICA.get(a.plataforma) != a.cuenta: raise Alto("En esta fase solo se publica en Instagram, en la cuenta "+UNICA[M.red]+".")
     prev = [x for x in e.cal if x["Content ID"] == cid and x["Plataforma"] == a.plataforma]
     viva = [x for x in prev if x["Estado"] != "CANCELLED"]
     if viva and not a.repetir: raise Alto(f"Duplicado: {cid} ya está en {a.plataforma} como {viva[0]['Publication ID']} ({viva[0]['Estado']}, {viva[0]['Fecha de publicación']} {viva[0]['Hora']}). Para cambiar la fecha, usar reprogramar.")
